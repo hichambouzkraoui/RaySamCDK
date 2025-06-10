@@ -1,0 +1,12 @@
+{
+  "language": "typescript",
+  "app": "npx ts-node main.ts",
+  "projectId": "a2d41d60-08b0-4c71-9ccb-0249dc0a5a21",
+  "sendCrashReports": "false",
+  "terraformProviders": [
+    "hashicorp/azurerm@~>3.0",
+    "hashicorp/google@~>4.0"
+  ],
+  "terraformModules": [],
+  "context": {}
+}
