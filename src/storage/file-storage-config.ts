@@ -1,11 +1,11 @@
 /**
  * Multi-Cloud CDK Library - File Storage Configuration
- * 
+ *
  * This file defines the configuration interfaces and types
  * for file storage abstractions across cloud providers.
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for File Storage (EFS, Azure Files, Cloud Filestore)
@@ -13,31 +13,31 @@ import { BaseResourceConfig } from "../core/types";
 export interface FileStorageConfig extends BaseResourceConfig {
   /** File system name */
   fileSystemName: string;
-  
+
   /** Performance mode */
   performanceMode?: FileStoragePerformanceMode;
-  
+
   /** Throughput mode */
   throughputMode?: FileStorageThroughputMode;
-  
+
   /** Provisioned throughput in MB/s */
   provisionedThroughputMbps?: number;
-  
+
   /** Storage class */
   storageClass?: FileStorageClass;
-  
+
   /** Encryption configuration */
   encryption?: FileStorageEncryption;
-  
+
   /** Backup configuration */
   backup?: FileStorageBackup;
-  
+
   /** Access points */
   accessPoints?: AccessPointConfig[];
-  
+
   /** Mount targets */
   mountTargets?: MountTargetConfig[];
-  
+
   /** Lifecycle policy */
   lifecyclePolicy?: FileStorageLifecyclePolicy;
 }
@@ -46,27 +46,27 @@ export interface FileStorageConfig extends BaseResourceConfig {
  * File storage performance modes
  */
 export enum FileStoragePerformanceMode {
-  GENERAL_PURPOSE = "general-purpose",
-  MAX_IO = "max-io"
+  GENERAL_PURPOSE = 'general-purpose',
+  MAX_IO = 'max-io',
 }
 
 /**
  * File storage throughput modes
  */
 export enum FileStorageThroughputMode {
-  BURSTING = "bursting",
-  PROVISIONED = "provisioned"
+  BURSTING = 'bursting',
+  PROVISIONED = 'provisioned',
 }
 
 /**
  * File storage classes
  */
 export enum FileStorageClass {
-  STANDARD = "standard",
-  INFREQUENT_ACCESS = "infrequent-access",
-  PREMIUM = "premium",
-  HOT = "hot",
-  COOL = "cool"
+  STANDARD = 'standard',
+  INFREQUENT_ACCESS = 'infrequent-access',
+  PREMIUM = 'premium',
+  HOT = 'hot',
+  COOL = 'cool',
 }
 
 /**
@@ -75,10 +75,10 @@ export enum FileStorageClass {
 export interface FileStorageEncryption {
   /** Enable encryption at rest */
   atRest: boolean;
-  
+
   /** Enable encryption in transit */
   inTransit: boolean;
-  
+
   /** KMS key ID for encryption at rest */
   kmsKeyId?: string;
 }
@@ -89,13 +89,13 @@ export interface FileStorageEncryption {
 export interface FileStorageBackup {
   /** Enable automatic backups */
   enabled: boolean;
-  
+
   /** Backup schedule */
   schedule?: BackupSchedule;
-  
+
   /** Backup retention period in days */
   retentionDays?: number;
-  
+
   /** Backup vault name */
   vaultName?: string;
 }
@@ -106,10 +106,10 @@ export interface FileStorageBackup {
 export interface BackupSchedule {
   /** Schedule expression (cron format) */
   scheduleExpression: string;
-  
+
   /** Backup window start time */
   startWindowMinutes?: number;
-  
+
   /** Backup completion window in hours */
   completionWindowHours?: number;
 }
@@ -120,16 +120,16 @@ export interface BackupSchedule {
 export interface AccessPointConfig {
   /** Access point name */
   name: string;
-  
+
   /** Path */
   path: string;
-  
+
   /** POSIX user */
   posixUser?: PosixUser;
-  
+
   /** Root directory */
   rootDirectory?: RootDirectory;
-  
+
   /** Access point policy */
   policy?: string;
 }
@@ -140,10 +140,10 @@ export interface AccessPointConfig {
 export interface PosixUser {
   /** User ID */
   uid: number;
-  
+
   /** Group ID */
   gid: number;
-  
+
   /** Secondary group IDs */
   secondaryGids?: number[];
 }
@@ -154,15 +154,15 @@ export interface PosixUser {
 export interface RootDirectory {
   /** Path */
   path: string;
-  
+
   /** Creation info */
   creationInfo?: {
     /** Owner user ID */
     ownerUid: number;
-    
+
     /** Owner group ID */
     ownerGid: number;
-    
+
     /** Permissions */
     permissions: string;
   };
@@ -174,10 +174,10 @@ export interface RootDirectory {
 export interface MountTargetConfig {
   /** Subnet ID */
   subnetId: string;
-  
+
   /** Security group IDs */
   securityGroupIds?: string[];
-  
+
   /** IP address */
   ipAddress?: string;
 }
@@ -188,7 +188,7 @@ export interface MountTargetConfig {
 export interface FileStorageLifecyclePolicy {
   /** Transition to infrequent access */
   transitionToIA?: LifecycleTransition;
-  
+
   /** Transition to primary storage class */
   transitionToPrimaryStorageClass?: LifecycleTransition;
 }
@@ -207,40 +207,40 @@ export interface LifecycleTransition {
 export interface FileStorageOutput {
   /** File system ID */
   fileSystemId: string;
-  
+
   /** File system name */
   fileSystemName: string;
-  
+
   /** File system ARN */
   arn: string;
-  
+
   /** DNS name */
   dnsName: string;
-  
+
   /** Performance mode */
   performanceMode: string;
-  
+
   /** Throughput mode */
   throughputMode: string;
-  
+
   /** Storage class */
   storageClass: string;
-  
+
   /** Encryption status */
   encrypted: boolean;
-  
+
   /** File system state */
   state: string;
-  
+
   /** Size in bytes */
   sizeInBytes?: number;
-  
+
   /** Access point ARNs */
   accessPointArns: string[];
-  
+
   /** Mount target IDs */
   mountTargetIds: string[];
-  
+
   /** Creation time */
   createTime: string;
 }
@@ -254,9 +254,9 @@ export const DEFAULT_FILE_STORAGE_CONFIG: Partial<FileStorageConfig> = {
   storageClass: FileStorageClass.STANDARD,
   encryption: {
     atRest: true,
-    inTransit: true
+    inTransit: true,
   },
   backup: {
-    enabled: false
-  }
+    enabled: false,
+  },
 };

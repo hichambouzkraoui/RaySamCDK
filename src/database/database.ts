@@ -1,29 +1,29 @@
 /**
  * Multi-Cloud CDK Library - Database
- * 
+ *
  * This file contains the main Database class that abstracts
  * relational databases across AWS RDS, Azure SQL Database, and GCP Cloud SQL.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
-import { 
-  DatabaseConfig, 
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
+import {
+  DatabaseConfig,
   DatabaseOutput,
   DatabaseInstanceClass,
-  DEFAULT_DATABASE_CONFIG 
-} from "./database-config";
-import { DEFAULT_REGIONS } from "../core/instance-mappings";
+  DEFAULT_DATABASE_CONFIG,
+} from './database-config';
+import { DEFAULT_REGIONS } from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsDatabase } from "./providers/aws-database";
-import { AzureDatabase } from "./providers/azure-database";
-import { GcpDatabase } from "./providers/gcp-database";
+import { AwsDatabase } from './providers/aws-database';
+import { AzureDatabase } from './providers/azure-database';
+import { GcpDatabase } from './providers/gcp-database';
 
 /**
  * Multi-cloud database abstraction
- * 
+ *
  * This class provides a unified interface for creating relational databases
  * across AWS RDS, Azure SQL Database, and GCP Cloud SQL.
  */
@@ -37,7 +37,7 @@ export class Database extends BaseResource {
       ...DEFAULT_DATABASE_CONFIG,
       ...config,
       // Ensure region is set
-      region: config.region || DEFAULT_REGIONS[config.provider]
+      region: config.region || DEFAULT_REGIONS[config.provider],
     } as DatabaseConfig;
 
     super(scope, id, mergedConfig);
@@ -48,62 +48,64 @@ export class Database extends BaseResource {
    */
   protected validateConfig(): void {
     super.validateConfig();
-    
+
     // Get the config from the base class
     const config = this.config as DatabaseConfig;
-    
+
     // Validate instance name
     if (!config.instanceName) {
-      throw new Error("Database instance name is required");
+      throw new Error('Database instance name is required');
     }
-    
+
     // Validate instance name format (basic validation)
     const instanceNameRegex = /^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$/;
     if (config.instanceName.length < 1 || config.instanceName.length > 63) {
-      throw new Error("Database instance name must be between 1 and 63 characters");
+      throw new Error('Database instance name must be between 1 and 63 characters');
     }
-    
+
     if (!instanceNameRegex.test(config.instanceName)) {
-      throw new Error("Database instance name must start with a letter and contain only letters, numbers, and hyphens");
+      throw new Error(
+        'Database instance name must start with a letter and contain only letters, numbers, and hyphens'
+      );
     }
-    
+
     // Validate master username
     if (!config.masterUsername) {
-      throw new Error("Master username is required");
+      throw new Error('Master username is required');
     }
-    
+
     // Validate allocated storage
     if (config.allocatedStorageGb < 20) {
-      throw new Error("Allocated storage must be at least 20 GB");
+      throw new Error('Allocated storage must be at least 20 GB');
     }
-    
+
     if (config.maxAllocatedStorageGb && config.maxAllocatedStorageGb <= config.allocatedStorageGb) {
-      throw new Error("Maximum allocated storage must be greater than allocated storage");
+      throw new Error('Maximum allocated storage must be greater than allocated storage');
     }
-    
+
     // Validate backup retention period
     if (config.backup?.retentionPeriod !== undefined) {
       if (config.backup.retentionPeriod < 0 || config.backup.retentionPeriod > 35) {
-        throw new Error("Backup retention period must be between 0 and 35 days");
+        throw new Error('Backup retention period must be between 0 and 35 days');
       }
     }
-    
+
     // Validate monitoring interval
     if (config.monitoring?.monitoringInterval !== undefined) {
       const validIntervals = [0, 1, 5, 10, 15, 30, 60];
       if (!validIntervals.includes(config.monitoring.monitoringInterval)) {
-        throw new Error("Monitoring interval must be one of: 0, 1, 5, 10, 15, 30, 60 seconds");
+        throw new Error('Monitoring interval must be one of: 0, 1, 5, 10, 15, 30, 60 seconds');
       }
     }
-    
+
     // Validate Performance Insights retention period
     if (config.performanceInsights?.retentionPeriod !== undefined) {
       const validRetentions = [7, 731];
       if (!validRetentions.includes(config.performanceInsights.retentionPeriod)) {
-        throw new Error("Performance Insights retention period must be 7 or 731 days");
+        throw new Error('Performance Insights retention period must be 7 or 731 days');
       }
     }
-    
+
     // Validate parameter group parameters
     if (config.parameterGroup?.parameters) {
       config.parameterGroup.parameters.forEach((param, index) => {
@@ -115,7 +117,7 @@ export class Database extends BaseResource {
         }
       });
     }
-    
+
     // Validate read replicas
     if (config.readReplicas) {
       config.readReplicas.forEach((replica, index) => {
@@ -124,10 +126,10 @@ export class Database extends BaseResource {
         }
       });
     }
-    
+
     // Validate subnet requirements for non-public databases
     if (!config.publiclyAccessible && (!config.subnetIds || config.subnetIds.length < 2)) {
-      console.warn("Non-public databases should have at least 2 subnet IDs for high availability");
+      console.warn('Non-public databases should have at least 2 subnet IDs for high availability');
     }
   }
 
@@ -141,17 +143,17 @@ export class Database extends BaseResource {
     // Create provider-specific database
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerDatabase = new AwsDatabase(this, "aws-rds", config);
+        this.providerDatabase = new AwsDatabase(this, 'aws-rds', config);
         break;
-        
+
       case CloudProvider.AZURE:
-        this.providerDatabase = new AzureDatabase(this, "azure-sql", config);
+        this.providerDatabase = new AzureDatabase(this, 'azure-sql', config);
         break;
-        
+
       case CloudProvider.GCP:
-        this.providerDatabase = new GcpDatabase(this, "gcp-sql", config);
+        this.providerDatabase = new GcpDatabase(this, 'gcp-sql', config);
         break;
-        
+
       default:
         throw new Error(`Unsupported provider: ${this.provider}`);
     }
@@ -308,7 +310,9 @@ export class Database extends BaseResource {
     if ('restoreFromSnapshot' in this.providerDatabase) {
       return (this.providerDatabase as any).restoreFromSnapshot(snapshotId, newInstanceId);
     } else {
-      throw new Error(`Restore from snapshot operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Restore from snapshot operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -336,11 +340,11 @@ export class Database extends BaseResource {
 }
 
 // Re-export types for convenience
-export { CloudProvider } from "../core/types";
-export { 
-  DatabaseConfig, 
-  DatabaseOutput, 
+export { CloudProvider } from '../core/types';
+export {
+  DatabaseConfig,
+  DatabaseOutput,
   DatabaseEngine,
   DatabaseInstanceClass,
-  DatabaseStorageType
-} from "./database-config";
+  DatabaseStorageType,
+} from './database-config';

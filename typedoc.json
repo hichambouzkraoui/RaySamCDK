@@ -1,0 +1,97 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "out": "docs/generated",
+  "theme": "default",
+  "name": "Multi-Cloud CDK Library",
+  "includeVersion": true,
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "excludeExternals": true,
+  "readme": "README.md",
+  "includes": "./docs",
+  "media": "./docs/assets",
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/node_modules/**",
+    "**/dist/**"
+  ],
+  "externalPattern": [
+    "**/node_modules/**"
+  ],
+  "categorizeByGroup": true,
+  "defaultCategory": "Other",
+  "categoryOrder": [
+    "Core",
+    "Compute",
+    "Networking", 
+    "Storage",
+    "Database",
+    "Security",
+    "Machine Learning",
+    "Workflow",
+    "Notification",
+    "CDN",
+    "DNS",
+    "Queue",
+    "Load Balancer",
+    "CI/CD",
+    "Utilities",
+    "*"
+  ],
+  "sort": ["source-order"],
+  "kindSortOrder": [
+    "Project",
+    "Module",
+    "Namespace",
+    "Enum",
+    "Enum member",
+    "Class",
+    "Interface",
+    "Type alias",
+    "Constructor",
+    "Property",
+    "Variable",
+    "Function",
+    "Accessor",
+    "Method",
+    "Parameter",
+    "Other",
+    "Type parameter",
+    "Reference"
+  ],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  },
+  "searchInComments": true,
+  "searchInDocuments": true,
+  "cleanOutputDir": true,
+  "titleLink": "https://github.com/hichambouzkraoui/RaySamCDK",
+  "navigationLinks": {
+    "GitHub": "https://github.com/hichambouzkraoui/RaySamCDK",
+    "NPM": "https://www.npmjs.com/package/@raysamcdklib/multi-cloud-cdk",
+    "Issues": "https://github.com/hichambouzkraoui/RaySamCDK/issues"
+  },
+  "sidebarLinks": {
+    "Getting Started": "https://github.com/hichambouzkraoui/RaySamCDK#getting-started",
+    "Examples": "https://github.com/hichambouzkraoui/RaySamCDK/tree/main/examples",
+    "Contributing": "https://github.com/hichambouzkraoui/RaySamCDK/blob/main/CONTRIBUTING.md"
+  },
+  "hideGenerator": false,
+  "customCss": "./docs/custom.css",
+  "gaID": "",
+  "gitRevision": "main",
+  "gitRemote": "origin",
+  "sourceLinkTemplate": "https://github.com/hichambouzkraoui/RaySamCDK/blob/{gitRevision}/{path}#L{line}",
+  "plugin": [
+    "typedoc-plugin-markdown"
+  ],
+  "logLevel": "Info",
+  "treatWarningsAsErrors": false,
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": false
+  }
+}

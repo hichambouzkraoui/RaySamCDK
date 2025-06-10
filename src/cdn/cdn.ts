@@ -1,30 +1,30 @@
 /**
  * Multi-Cloud CDK Library - CDN
- * 
+ *
  * This file contains the main CDN class that abstracts
  * content delivery networks across AWS CloudFront, Azure CDN, and GCP Cloud CDN.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
-import { 
-  CdnConfig, 
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
+import {
+  CdnConfig,
   CdnOutput,
   InvalidationConfig,
   InvalidationOutput,
-  DEFAULT_CDN_CONFIG 
-} from "./cdn-config";
-import { DEFAULT_REGIONS } from "../core/instance-mappings";
+  DEFAULT_CDN_CONFIG,
+} from './cdn-config';
+import { DEFAULT_REGIONS } from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsCdn } from "./providers/aws-cdn";
-import { AzureCdn } from "./providers/azure-cdn";
-import { GcpCdn } from "./providers/gcp-cdn";
+import { AwsCdn } from './providers/aws-cdn';
+import { AzureCdn } from './providers/azure-cdn';
+import { GcpCdn } from './providers/gcp-cdn';
 
 /**
  * Multi-cloud CDN abstraction
- * 
+ *
  * This class provides a unified interface for creating CDN distributions
  * across AWS CloudFront, Azure CDN, and GCP Cloud CDN.
  */
@@ -42,8 +42,8 @@ export class Cdn extends BaseResource {
       // Merge default cache behavior
       defaultCacheBehavior: {
         ...DEFAULT_CDN_CONFIG.defaultCacheBehavior,
-        ...config.defaultCacheBehavior
-      }
+        ...config.defaultCacheBehavior,
+      },
     } as CdnConfig;
 
     super(scope, id, mergedConfig);
@@ -54,30 +54,32 @@ export class Cdn extends BaseResource {
    */
   protected validateConfig(): void {
     super.validateConfig();
-    
+
     // Get the config from the base class
     const config = this.config as CdnConfig;
-    
+
     // Validate distribution name
     if (!config.distributionName) {
-      throw new Error("Distribution name is required for CDN");
+      throw new Error('Distribution name is required for CDN');
     }
-    
+
     // Validate distribution name format (basic validation)
     const nameRegex = /^[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]$/;
     if (config.distributionName.length < 1 || config.distributionName.length > 128) {
-      throw new Error("Distribution name must be between 1 and 128 characters");
+      throw new Error('Distribution name must be between 1 and 128 characters');
     }
-    
+
     if (!nameRegex.test(config.distributionName)) {
-      throw new Error("Distribution name must start and end with alphanumeric characters and contain only letters, numbers, and hyphens");
+      throw new Error(
+        'Distribution name must start and end with alphanumeric characters and contain only letters, numbers, and hyphens'
+      );
     }
-    
+
     // Validate origins
     if (!config.origins || config.origins.length === 0) {
-      throw new Error("At least one origin is required for CDN distribution");
+      throw new Error('At least one origin is required for CDN distribution');
     }
-    
+
     config.origins.forEach((origin, index) => {
       if (!origin.id) {
         throw new Error(`Origin ${index} must have an ID`);
@@ -85,29 +87,34 @@ export class Cdn extends BaseResource {
       if (!origin.domainName) {
         throw new Error(`Origin ${origin.id} must have a domain name`);
       }
-      
+
       // Validate domain name format
-      const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
+      const domainRegex =
+        /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
       if (!domainRegex.test(origin.domainName)) {
         throw new Error(`Invalid domain name format for origin ${origin.id}: ${origin.domainName}`);
       }
     });
-    
+
     // Validate default cache behavior
     if (!config.defaultCacheBehavior) {
-      throw new Error("Default cache behavior is required for CDN distribution");
+      throw new Error('Default cache behavior is required for CDN distribution');
     }
-    
+
     if (!config.defaultCacheBehavior.targetOriginId) {
-      throw new Error("Default cache behavior must have a target origin ID");
+      throw new Error('Default cache behavior must have a target origin ID');
     }
-    
+
     // Validate that target origin exists
-    const targetOriginExists = config.origins.some(origin => origin.id === config.defaultCacheBehavior.targetOriginId);
+    const targetOriginExists = config.origins.some(
+      origin => origin.id === config.defaultCacheBehavior.targetOriginId
+    );
     if (!targetOriginExists) {
-      throw new Error(`Target origin ID ${config.defaultCacheBehavior.targetOriginId} not found in origins list`);
+      throw new Error(
+        `Target origin ID ${config.defaultCacheBehavior.targetOriginId} not found in origins list`
+      );
     }
-    
+
     // Validate cache behaviors
     if (config.cacheBehaviors) {
       config.cacheBehaviors.forEach((behavior, index) => {
@@ -117,15 +124,19 @@ export class Cdn extends BaseResource {
         if (!behavior.targetOriginId) {
           throw new Error(`Cache behavior ${index} must have a target origin ID`);
         }
-        
+
         // Validate that target origin exists
-        const behaviorOriginExists = config.origins.some(origin => origin.id === behavior.targetOriginId);
+        const behaviorOriginExists = config.origins.some(
+          origin => origin.id === behavior.targetOriginId
+        );
         if (!behaviorOriginExists) {
-          throw new Error(`Target origin ID ${behavior.targetOriginId} for cache behavior ${index} not found in origins list`);
+          throw new Error(
+            `Target origin ID ${behavior.targetOriginId} for cache behavior ${index} not found in origins list`
+          );
         }
       });
     }
-    
+
     // Validate custom error pages
     if (config.customErrorPages) {
       config.customErrorPages.forEach((errorPage, index) => {
@@ -137,34 +148,35 @@ export class Cdn extends BaseResource {
         }
       });
     }
-    
+
     // Validate aliases (CNAMEs)
     if (config.aliases) {
       config.aliases.forEach((alias, index) => {
-        const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
+        const domainRegex =
+          /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
         if (!domainRegex.test(alias)) {
           throw new Error(`Invalid alias domain name format at index ${index}: ${alias}`);
         }
       });
     }
-    
+
     // Validate TTL values
     if (config.defaultCacheBehavior.ttl) {
       const ttl = config.defaultCacheBehavior.ttl;
       if (ttl.minTtl !== undefined && ttl.minTtl < 0) {
-        throw new Error("Minimum TTL cannot be negative");
+        throw new Error('Minimum TTL cannot be negative');
       }
       if (ttl.defaultTtl !== undefined && ttl.defaultTtl < 0) {
-        throw new Error("Default TTL cannot be negative");
+        throw new Error('Default TTL cannot be negative');
       }
       if (ttl.maxTtl !== undefined && ttl.maxTtl < 0) {
-        throw new Error("Maximum TTL cannot be negative");
+        throw new Error('Maximum TTL cannot be negative');
       }
       if (ttl.minTtl !== undefined && ttl.defaultTtl !== undefined && ttl.minTtl > ttl.defaultTtl) {
-        throw new Error("Minimum TTL cannot be greater than default TTL");
+        throw new Error('Minimum TTL cannot be greater than default TTL');
       }
       if (ttl.defaultTtl !== undefined && ttl.maxTtl !== undefined && ttl.defaultTtl > ttl.maxTtl) {
-        throw new Error("Default TTL cannot be greater than maximum TTL");
+        throw new Error('Default TTL cannot be greater than maximum TTL');
       }
     }
   }
@@ -179,17 +191,17 @@ export class Cdn extends BaseResource {
     // Create provider-specific CDN distribution
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerCdn = new AwsCdn(this, "aws-cloudfront", config);
+        this.providerCdn = new AwsCdn(this, 'aws-cloudfront', config);
         break;
-        
+
       case CloudProvider.AZURE:
-        this.providerCdn = new AzureCdn(this, "azure-cdn", config);
+        this.providerCdn = new AzureCdn(this, 'azure-cdn', config);
         break;
-        
+
       case CloudProvider.GCP:
-        this.providerCdn = new GcpCdn(this, "gcp-cdn", config);
+        this.providerCdn = new GcpCdn(this, 'gcp-cdn', config);
         break;
-        
+
       default:
         throw new Error(`Unsupported provider: ${this.provider}`);
     }
@@ -286,7 +298,9 @@ export class Cdn extends BaseResource {
     if ('getInvalidationStatus' in this.providerCdn) {
       return (this.providerCdn as any).getInvalidationStatus(invalidationId);
     } else {
-      throw new Error(`Get invalidation status operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Get invalidation status operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -336,14 +350,14 @@ export class Cdn extends BaseResource {
 }
 
 // Re-export types for convenience
-export { CloudProvider } from "../core/types";
-export { 
-  CdnConfig, 
-  CdnOutput, 
+export { CloudProvider } from '../core/types';
+export {
+  CdnConfig,
+  CdnOutput,
   OriginType,
   ViewerProtocolPolicy,
   HttpMethod,
   PriceClass,
   InvalidationConfig,
-  InvalidationOutput
-} from "./cdn-config";
+  InvalidationOutput,
+} from './cdn-config';

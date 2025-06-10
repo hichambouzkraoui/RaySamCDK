@@ -1,0 +1,133 @@
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "hichambouzkraoui"
+    assignees:
+      - "hichambouzkraoui"
+    commit-message:
+      prefix: "deps"
+      prefix-development: "deps-dev"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "automated"
+    ignore:
+      # Ignore major version updates for critical dependencies
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "jest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "cdktf"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Group TypeScript-related updates
+      typescript:
+        patterns:
+          - "typescript"
+          - "@types/*"
+          - "ts-*"
+      # Group testing-related updates
+      testing:
+        patterns:
+          - "jest"
+          - "@jest/*"
+          - "jest-*"
+          - "@testing-library/*"
+      # Group linting-related updates
+      linting:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "eslint-*"
+          - "prettier"
+          - "@typescript-eslint/*"
+      # Group CDK-related updates
+      cdk:
+        patterns:
+          - "cdktf"
+          - "@cdktf/*"
+          - "constructs"
+      # Group AWS-related updates
+      aws:
+        patterns:
+          - "@aws-cdk/*"
+          - "aws-*"
+      # Group Azure-related updates
+      azure:
+        patterns:
+          - "@azure/*"
+          - "azure-*"
+      # Group Google Cloud-related updates
+      gcp:
+        patterns:
+          - "@google-cloud/*"
+          - "google-*"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "hichambouzkraoui"
+    assignees:
+      - "hichambouzkraoui"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "github-actions"
+      - "ci-cd"
+      - "automated"
+    groups:
+      # Group action updates by category
+      setup-actions:
+        patterns:
+          - "actions/setup-*"
+          - "actions/checkout"
+          - "actions/cache"
+      security-actions:
+        patterns:
+          - "github/codeql-action/*"
+          - "ossf/scorecard-action"
+          - "aquasecurity/trivy-action"
+          - "snyk/actions/*"
+      deployment-actions:
+        patterns:
+          - "peaceiris/actions-gh-pages"
+          - "softprops/action-gh-release"
+      notification-actions:
+        patterns:
+          - "8398a7/action-slack"
+          - "Ilshidur/action-discord"
+
+  # Enable version updates for Docker (if we add Dockerfile)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "hichambouzkraoui"
+    commit-message:
+      prefix: "docker"
+      include: "scope"
+    labels:
+      - "docker"
+      - "automated"

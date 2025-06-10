@@ -1,19 +1,19 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
 import {
   AnalyticsConfig,
   AnalyticsOutput,
   AnalyticsServiceType,
-  DEFAULT_ANALYTICS_CONFIG
-} from "./analytics-config";
-import { AwsAnalytics } from "./providers/aws-analytics";
-import { AzureAnalytics } from "./providers/azure-analytics";
-import { GcpAnalytics } from "./providers/gcp-analytics";
+  DEFAULT_ANALYTICS_CONFIG,
+} from './analytics-config';
+import { AwsAnalytics } from './providers/aws-analytics';
+import { AzureAnalytics } from './providers/azure-analytics';
+import { GcpAnalytics } from './providers/gcp-analytics';
 
 /**
  * Multi-cloud analytics service
- * 
+ *
  * Provides unified analytics capabilities across AWS, Azure, and GCP:
  * - Data warehousing (Redshift, Synapse Analytics, BigQuery)
  * - Data processing (EMR, HDInsight, Dataproc)
@@ -31,15 +31,15 @@ export class Analytics extends BaseResource {
       provider: config.provider,
       region: config.region,
       name: config.name,
-      tags: config.tags
+      tags: config.tags,
     };
-    
+
     super(scope, id, baseConfig);
-    
+
     // Merge with default configuration
     this.config = {
       ...DEFAULT_ANALYTICS_CONFIG,
-      ...config
+      ...config,
     };
 
     // Validate configuration
@@ -98,26 +98,28 @@ export class Analytics extends BaseResource {
   private validateAnalyticsConfig(config: AnalyticsConfig): void {
     // Validate required fields
     if (!config.serviceName || config.serviceName.trim().length === 0) {
-      throw new Error("Service name is required");
+      throw new Error('Service name is required');
     }
 
     if (!config.region || config.region.trim().length === 0) {
-      throw new Error("Region is required");
+      throw new Error('Region is required');
     }
 
     if (!config.analyticsType) {
-      throw new Error("Analytics type is required");
+      throw new Error('Analytics type is required');
     }
 
     // Validate service name format
     const namePattern = /^[a-zA-Z][a-zA-Z0-9-_]*$/;
     if (!namePattern.test(config.serviceName)) {
-      throw new Error("Service name must start with a letter and contain only letters, numbers, hyphens, and underscores");
+      throw new Error(
+        'Service name must start with a letter and contain only letters, numbers, hyphens, and underscores'
+      );
     }
 
     // Validate service name length
     if (config.serviceName.length < 3 || config.serviceName.length > 63) {
-      throw new Error("Service name must be between 3 and 63 characters");
+      throw new Error('Service name must be between 3 and 63 characters');
     }
 
     // Provider-specific validations
@@ -162,7 +164,7 @@ export class Analytics extends BaseResource {
       AnalyticsServiceType.QUICKSIGHT,
       AnalyticsServiceType.ATHENA,
       AnalyticsServiceType.GLUE,
-      AnalyticsServiceType.LAKE_FORMATION
+      AnalyticsServiceType.LAKE_FORMATION,
     ];
 
     if (config.analyticsType && !awsServiceTypes.includes(config.analyticsType)) {
@@ -172,37 +174,40 @@ export class Analytics extends BaseResource {
     // Validate Redshift-specific configuration
     if (config.analyticsType === AnalyticsServiceType.REDSHIFT && config.dataWarehouse) {
       if (!config.dataWarehouse.nodeType) {
-        throw new Error("Node type is required for Redshift");
+        throw new Error('Node type is required for Redshift');
       }
 
       if (!config.dataWarehouse.numberOfNodes || config.dataWarehouse.numberOfNodes < 1) {
-        throw new Error("Number of nodes must be at least 1 for Redshift");
+        throw new Error('Number of nodes must be at least 1 for Redshift');
       }
 
-      if (config.dataWarehouse.cluster?.clusterType === "multi-node" && config.dataWarehouse.numberOfNodes < 2) {
-        throw new Error("Multi-node Redshift cluster must have at least 2 nodes");
+      if (
+        config.dataWarehouse.cluster?.clusterType === 'multi-node' &&
+        config.dataWarehouse.numberOfNodes < 2
+      ) {
+        throw new Error('Multi-node Redshift cluster must have at least 2 nodes');
       }
     }
 
     // Validate EMR-specific configuration
     if (config.analyticsType === AnalyticsServiceType.EMR && config.dataProcessing) {
       if (!config.dataProcessing.cluster?.clusterName) {
-        throw new Error("Cluster name is required for EMR");
+        throw new Error('Cluster name is required for EMR');
       }
 
       if (!config.dataProcessing.cluster?.serviceRole) {
-        throw new Error("Service role is required for EMR");
+        throw new Error('Service role is required for EMR');
       }
 
       if (!config.dataProcessing.cluster?.jobFlowRole) {
-        throw new Error("Job flow role is required for EMR");
+        throw new Error('Job flow role is required for EMR');
       }
     }
 
     // Validate Kinesis-specific configuration
     if (config.analyticsType === AnalyticsServiceType.KINESIS && config.streaming) {
       if (!config.streaming.streams || config.streaming.streams.length === 0) {
-        throw new Error("At least one stream is required for Kinesis");
+        throw new Error('At least one stream is required for Kinesis');
       }
 
       config.streaming.streams.forEach((stream, index) => {
@@ -229,7 +234,7 @@ export class Analytics extends BaseResource {
       AnalyticsServiceType.POWER_BI,
       AnalyticsServiceType.DATA_FACTORY,
       AnalyticsServiceType.DATA_LAKE_ANALYTICS,
-      AnalyticsServiceType.DATA_LAKE_STORE
+      AnalyticsServiceType.DATA_LAKE_STORE,
     ];
 
     if (config.analyticsType && !azureServiceTypes.includes(config.analyticsType)) {
@@ -239,17 +244,30 @@ export class Analytics extends BaseResource {
     // Validate Synapse Analytics-specific configuration
     if (config.analyticsType === AnalyticsServiceType.SYNAPSE_ANALYTICS && config.dataWarehouse) {
       if (!config.dataWarehouse.database?.databaseName) {
-        throw new Error("Database name is required for Synapse Analytics");
+        throw new Error('Database name is required for Synapse Analytics');
       }
 
       if (!config.dataWarehouse.database?.masterUsername) {
-        throw new Error("Master username is required for Synapse Analytics");
+        throw new Error('Master username is required for Synapse Analytics');
       }
 
       if (config.dataWarehouse.database?.serviceObjective) {
-        const validObjectives = ["DW100c", "DW200c", "DW300c", "DW400c", "DW500c", "DW1000c", "DW1500c", "DW2000c", "DW2500c", "DW3000c"];
+        const validObjectives = [
+          'DW100c',
+          'DW200c',
+          'DW300c',
+          'DW400c',
+          'DW500c',
+          'DW1000c',
+          'DW1500c',
+          'DW2000c',
+          'DW2500c',
+          'DW3000c',
+        ];
         if (!validObjectives.includes(config.dataWarehouse.database.serviceObjective)) {
-          throw new Error(`Invalid service objective for Synapse Analytics: ${config.dataWarehouse.database.serviceObjective}`);
+          throw new Error(
+            `Invalid service objective for Synapse Analytics: ${config.dataWarehouse.database.serviceObjective}`
+          );
         }
       }
     }
@@ -257,11 +275,14 @@ export class Analytics extends BaseResource {
     // Validate HDInsight-specific configuration
     if (config.analyticsType === AnalyticsServiceType.HDINSIGHT && config.dataProcessing) {
       if (!config.dataProcessing.cluster?.clusterName) {
-        throw new Error("Cluster name is required for HDInsight");
+        throw new Error('Cluster name is required for HDInsight');
       }
 
-      if (config.dataProcessing.cluster?.clusterName.length < 3 || config.dataProcessing.cluster?.clusterName.length > 59) {
-        throw new Error("HDInsight cluster name must be between 3 and 59 characters");
+      if (
+        config.dataProcessing.cluster?.clusterName.length < 3 ||
+        config.dataProcessing.cluster?.clusterName.length > 59
+      ) {
+        throw new Error('HDInsight cluster name must be between 3 and 59 characters');
       }
     }
   }
@@ -276,7 +297,7 @@ export class Analytics extends BaseResource {
       AnalyticsServiceType.DATAPROC,
       AnalyticsServiceType.DATAFLOW,
       AnalyticsServiceType.LOOKER,
-      AnalyticsServiceType.DATAPREP
+      AnalyticsServiceType.DATAPREP,
     ];
 
     if (config.analyticsType && !gcpServiceTypes.includes(config.analyticsType)) {
@@ -286,34 +307,41 @@ export class Analytics extends BaseResource {
     // Validate BigQuery-specific configuration
     if (config.analyticsType === AnalyticsServiceType.BIGQUERY && config.dataWarehouse) {
       if (!config.dataWarehouse.database?.databaseName) {
-        throw new Error("Dataset name is required for BigQuery");
+        throw new Error('Dataset name is required for BigQuery');
       }
 
       // BigQuery dataset naming rules
       const datasetNamePattern = /^[a-zA-Z0-9_]+$/;
       if (!datasetNamePattern.test(config.dataWarehouse.database.databaseName)) {
-        throw new Error("BigQuery dataset name must contain only letters, numbers, and underscores");
+        throw new Error(
+          'BigQuery dataset name must contain only letters, numbers, and underscores'
+        );
       }
 
       if (config.dataWarehouse.database.databaseName.length > 1024) {
-        throw new Error("BigQuery dataset name must be 1024 characters or less");
+        throw new Error('BigQuery dataset name must be 1024 characters or less');
       }
     }
 
     // Validate Dataproc-specific configuration
     if (config.analyticsType === AnalyticsServiceType.DATAPROC && config.dataProcessing) {
       if (!config.dataProcessing.cluster?.clusterName) {
-        throw new Error("Cluster name is required for Dataproc");
+        throw new Error('Cluster name is required for Dataproc');
       }
 
       // Dataproc cluster naming rules
       const clusterNamePattern = /^[a-z]([a-z0-9-]*[a-z0-9])?$/;
       if (!clusterNamePattern.test(config.dataProcessing.cluster.clusterName)) {
-        throw new Error("Dataproc cluster name must start with lowercase letter and contain only lowercase letters, numbers, and hyphens");
+        throw new Error(
+          'Dataproc cluster name must start with lowercase letter and contain only lowercase letters, numbers, and hyphens'
+        );
       }
 
-      if (config.dataProcessing.cluster.clusterName.length < 1 || config.dataProcessing.cluster.clusterName.length > 54) {
-        throw new Error("Dataproc cluster name must be between 1 and 54 characters");
+      if (
+        config.dataProcessing.cluster.clusterName.length < 1 ||
+        config.dataProcessing.cluster.clusterName.length > 54
+      ) {
+        throw new Error('Dataproc cluster name must be between 1 and 54 characters');
       }
     }
   }
@@ -323,18 +351,21 @@ export class Analytics extends BaseResource {
    */
   private validateDataWarehouseConfig(config: any): void {
     if (config.numberOfNodes !== undefined && config.numberOfNodes < 1) {
-      throw new Error("Number of nodes must be at least 1");
+      throw new Error('Number of nodes must be at least 1');
     }
 
     if (config.cluster?.automatedSnapshotRetentionPeriod !== undefined) {
-      if (config.cluster.automatedSnapshotRetentionPeriod < 0 || config.cluster.automatedSnapshotRetentionPeriod > 35) {
-        throw new Error("Automated snapshot retention period must be between 0 and 35 days");
+      if (
+        config.cluster.automatedSnapshotRetentionPeriod < 0 ||
+        config.cluster.automatedSnapshotRetentionPeriod > 35
+      ) {
+        throw new Error('Automated snapshot retention period must be between 0 and 35 days');
       }
     }
 
     if (config.cluster?.port !== undefined) {
       if (config.cluster.port < 1150 || config.cluster.port > 65535) {
-        throw new Error("Port must be between 1150 and 65535");
+        throw new Error('Port must be between 1150 and 65535');
       }
     }
   }
@@ -351,7 +382,9 @@ export class Analytics extends BaseResource {
 
         if (stream.retentionPeriod !== undefined) {
           if (stream.retentionPeriod < 24 || stream.retentionPeriod > 8760) {
-            throw new Error(`Retention period must be between 24 hours and 8760 hours (1 year) for stream ${stream.streamName}`);
+            throw new Error(
+              `Retention period must be between 24 hours and 8760 hours (1 year) for stream ${stream.streamName}`
+            );
           }
         }
       });
@@ -363,14 +396,17 @@ export class Analytics extends BaseResource {
    */
   private validatePerformanceConfig(config: any): void {
     if (config.concurrency?.maxConcurrentQueries !== undefined) {
-      if (config.concurrency.maxConcurrentQueries < 1 || config.concurrency.maxConcurrentQueries > 1000) {
-        throw new Error("Max concurrent queries must be between 1 and 1000");
+      if (
+        config.concurrency.maxConcurrentQueries < 1 ||
+        config.concurrency.maxConcurrentQueries > 1000
+      ) {
+        throw new Error('Max concurrent queries must be between 1 and 1000');
       }
     }
 
     if (config.queryOptimization?.partitioning?.partitionSize !== undefined) {
       if (config.queryOptimization.partitioning.partitionSize < 1) {
-        throw new Error("Partition size must be at least 1");
+        throw new Error('Partition size must be at least 1');
       }
     }
   }
@@ -463,14 +499,24 @@ export class Analytics extends BaseResource {
   /**
    * Load data
    */
-  public async loadData(datasetName: string, tableName: string, data: any, options?: any): Promise<string> {
+  public async loadData(
+    datasetName: string,
+    tableName: string,
+    data: any,
+    options?: any
+  ): Promise<string> {
     return this.providerAnalytics.loadData(datasetName, tableName, data, options);
   }
 
   /**
    * Export data
    */
-  public async exportData(datasetName: string, tableName: string, destination: string, options?: any): Promise<string> {
+  public async exportData(
+    datasetName: string,
+    tableName: string,
+    destination: string,
+    options?: any
+  ): Promise<string> {
     return this.providerAnalytics.exportData(datasetName, tableName, destination, options);
   }
 

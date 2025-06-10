@@ -1,6 +1,6 @@
 /**
  * Multi-Cloud CDK Library - CI/CD Pipeline Configuration
- * 
+ *
  * This file defines the configuration interfaces and types
  * for CI/CD pipeline services across cloud providers:
  * - AWS: CodeBuild, CodeDeploy, CodePipeline
@@ -8,7 +8,7 @@
  * - GCP: Cloud Build, Cloud Deploy
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for CI/CD Pipeline Services
@@ -16,61 +16,61 @@ import { BaseResourceConfig } from "../core/types";
 export interface PipelineConfig extends BaseResourceConfig {
   /** Pipeline service type */
   pipelineType: PipelineServiceType;
-  
+
   /** Pipeline name */
   pipelineName: string;
-  
+
   /** Description of the pipeline */
   description?: string;
-  
+
   /** Source configuration */
   source: PipelineSourceConfig;
-  
+
   /** Build configuration */
   build?: PipelineBuildConfig;
-  
+
   /** Deploy configuration */
   deploy?: PipelineDeployConfig;
-  
+
   /** Test configuration */
   test?: PipelineTestConfig;
-  
+
   /** Environment configuration */
   environments?: PipelineEnvironmentConfig[];
-  
+
   /** Trigger configuration */
   triggers?: PipelineTriggerConfig;
-  
+
   /** Artifact configuration */
   artifacts?: PipelineArtifactConfig;
-  
+
   /** Security configuration */
   security?: PipelineSecurityConfig;
-  
+
   /** Notification configuration */
   notifications?: PipelineNotificationConfig;
-  
+
   /** Performance configuration */
   performance?: PipelinePerformanceConfig;
-  
+
   /** Cost optimization configuration */
   costOptimization?: PipelineCostOptimizationConfig;
-  
+
   /** Monitoring configuration */
   monitoring?: PipelineMonitoringConfig;
-  
+
   /** Integration configuration */
   integrations?: PipelineIntegrationConfig;
-  
+
   /** Approval configuration */
   approvals?: PipelineApprovalConfig;
-  
+
   /** Rollback configuration */
   rollback?: PipelineRollbackConfig;
-  
+
   /** Variables and parameters */
   variables?: Record<string, PipelineVariable>;
-  
+
   /** Metadata configuration */
   metadata?: Record<string, string>;
 }
@@ -80,21 +80,21 @@ export interface PipelineConfig extends BaseResourceConfig {
  */
 export enum PipelineServiceType {
   // AWS Services
-  CODEBUILD = "codebuild",
-  CODEDEPLOY = "codedeploy",
-  CODEPIPELINE = "codepipeline",
-  
+  CODEBUILD = 'codebuild',
+  CODEDEPLOY = 'codedeploy',
+  CODEPIPELINE = 'codepipeline',
+
   // Azure Services
-  AZURE_DEVOPS = "azure-devops",
-  AZURE_PIPELINES = "azure-pipelines",
-  AZURE_BUILD = "azure-build",
-  
+  AZURE_DEVOPS = 'azure-devops',
+  AZURE_PIPELINES = 'azure-pipelines',
+  AZURE_BUILD = 'azure-build',
+
   // GCP Services
-  CLOUD_BUILD = "cloud-build",
-  CLOUD_DEPLOY = "cloud-deploy",
-  
+  CLOUD_BUILD = 'cloud-build',
+  CLOUD_DEPLOY = 'cloud-deploy',
+
   // Generic
-  CI_CD_PIPELINE = "ci-cd-pipeline"
+  CI_CD_PIPELINE = 'ci-cd-pipeline',
 }
 
 /**
@@ -103,28 +103,28 @@ export enum PipelineServiceType {
 export interface PipelineSourceConfig {
   /** Source type */
   type: PipelineSourceType;
-  
+
   /** Repository URL */
   repositoryUrl: string;
-  
+
   /** Branch or reference */
   branch?: string;
-  
+
   /** Source version */
   sourceVersion?: string;
-  
+
   /** Authentication configuration */
   auth?: PipelineSourceAuthConfig;
-  
+
   /** Webhook configuration */
   webhook?: PipelineWebhookConfig;
-  
+
   /** Polling configuration */
   polling?: PipelinePollingConfig;
-  
+
   /** Path filters */
   pathFilters?: string[];
-  
+
   /** File filters */
   fileFilters?: string[];
 }
@@ -133,15 +133,15 @@ export interface PipelineSourceConfig {
  * Pipeline source types
  */
 export enum PipelineSourceType {
-  GITHUB = "github",
-  GITLAB = "gitlab",
-  BITBUCKET = "bitbucket",
-  AZURE_REPOS = "azure-repos",
-  CODECOMMIT = "codecommit",
-  CLOUD_SOURCE_REPOSITORIES = "cloud-source-repositories",
-  S3 = "s3",
-  GCS = "gcs",
-  BLOB_STORAGE = "blob-storage"
+  GITHUB = 'github',
+  GITLAB = 'gitlab',
+  BITBUCKET = 'bitbucket',
+  AZURE_REPOS = 'azure-repos',
+  CODECOMMIT = 'codecommit',
+  CLOUD_SOURCE_REPOSITORIES = 'cloud-source-repositories',
+  S3 = 's3',
+  GCS = 'gcs',
+  BLOB_STORAGE = 'blob-storage',
 }
 
 /**
@@ -150,19 +150,19 @@ export enum PipelineSourceType {
 export interface PipelineSourceAuthConfig {
   /** Authentication type */
   type: PipelineAuthType;
-  
+
   /** Token or secret reference */
   tokenRef?: string;
-  
+
   /** Username */
   username?: string;
-  
+
   /** Password reference */
   passwordRef?: string;
-  
+
   /** SSH key reference */
   sshKeyRef?: string;
-  
+
   /** OAuth configuration */
   oauth?: PipelineOAuthConfig;
 }
@@ -171,12 +171,12 @@ export interface PipelineSourceAuthConfig {
  * Pipeline authentication types
  */
 export enum PipelineAuthType {
-  TOKEN = "token",
-  USERNAME_PASSWORD = "username-password",
-  SSH_KEY = "ssh-key",
-  OAUTH = "oauth",
-  SERVICE_ACCOUNT = "service-account",
-  MANAGED_IDENTITY = "managed-identity"
+  TOKEN = 'token',
+  USERNAME_PASSWORD = 'username-password',
+  SSH_KEY = 'ssh-key',
+  OAUTH = 'oauth',
+  SERVICE_ACCOUNT = 'service-account',
+  MANAGED_IDENTITY = 'managed-identity',
 }
 
 /**
@@ -185,16 +185,16 @@ export enum PipelineAuthType {
 export interface PipelineOAuthConfig {
   /** Client ID */
   clientId: string;
-  
+
   /** Client secret reference */
   clientSecretRef: string;
-  
+
   /** Scopes */
   scopes?: string[];
-  
+
   /** Authorization URL */
   authUrl?: string;
-  
+
   /** Token URL */
   tokenUrl?: string;
 }
@@ -205,13 +205,13 @@ export interface PipelineOAuthConfig {
 export interface PipelineWebhookConfig {
   /** Webhook enabled */
   enabled: boolean;
-  
+
   /** Events to trigger on */
   events: PipelineWebhookEvent[];
-  
+
   /** Secret for webhook validation */
   secret?: string;
-  
+
   /** Filters */
   filters?: PipelineWebhookFilter[];
 }
@@ -220,13 +220,13 @@ export interface PipelineWebhookConfig {
  * Pipeline webhook events
  */
 export enum PipelineWebhookEvent {
-  PUSH = "push",
-  PULL_REQUEST = "pull-request",
-  MERGE_REQUEST = "merge-request",
-  TAG = "tag",
-  RELEASE = "release",
-  ISSUE = "issue",
-  COMMIT_COMMENT = "commit-comment"
+  PUSH = 'push',
+  PULL_REQUEST = 'pull-request',
+  MERGE_REQUEST = 'merge-request',
+  TAG = 'tag',
+  RELEASE = 'release',
+  ISSUE = 'issue',
+  COMMIT_COMMENT = 'commit-comment',
 }
 
 /**
@@ -235,10 +235,10 @@ export enum PipelineWebhookEvent {
 export interface PipelineWebhookFilter {
   /** Filter type */
   type: PipelineWebhookFilterType;
-  
+
   /** Pattern */
   pattern: string;
-  
+
   /** Include or exclude */
   include: boolean;
 }
@@ -247,11 +247,11 @@ export interface PipelineWebhookFilter {
  * Pipeline webhook filter types
  */
 export enum PipelineWebhookFilterType {
-  BRANCH = "branch",
-  TAG = "tag",
-  FILE_PATH = "file-path",
-  COMMIT_MESSAGE = "commit-message",
-  AUTHOR = "author"
+  BRANCH = 'branch',
+  TAG = 'tag',
+  FILE_PATH = 'file-path',
+  COMMIT_MESSAGE = 'commit-message',
+  AUTHOR = 'author',
 }
 
 /**
@@ -260,10 +260,10 @@ export enum PipelineWebhookFilterType {
 export interface PipelinePollingConfig {
   /** Polling enabled */
   enabled: boolean;
-  
+
   /** Polling interval in minutes */
   intervalMinutes: number;
-  
+
   /** Maximum polling attempts */
   maxAttempts?: number;
 }
@@ -274,37 +274,37 @@ export interface PipelinePollingConfig {
 export interface PipelineBuildConfig {
   /** Build environment */
   environment: PipelineBuildEnvironment;
-  
+
   /** Build commands */
   commands?: PipelineBuildCommands;
-  
+
   /** Build spec file */
   buildSpecFile?: string;
-  
+
   /** Build spec content */
   buildSpec?: PipelineBuildSpec;
-  
+
   /** Build timeout in minutes */
   timeoutMinutes?: number;
-  
+
   /** Compute type */
   computeType?: PipelineComputeType;
-  
+
   /** Build image */
   image?: string;
-  
+
   /** Environment variables */
   environmentVariables?: Record<string, PipelineEnvironmentVariable>;
-  
+
   /** Privileged mode */
   privilegedMode?: boolean;
-  
+
   /** Cache configuration */
   cache?: PipelineCacheConfig;
-  
+
   /** Artifacts configuration */
   artifacts?: PipelineBuildArtifactConfig;
-  
+
   /** Reports configuration */
   reports?: PipelineBuildReportConfig;
 }
@@ -315,19 +315,19 @@ export interface PipelineBuildConfig {
 export interface PipelineBuildEnvironment {
   /** Environment type */
   type: PipelineBuildEnvironmentType;
-  
+
   /** Operating system */
   os: PipelineBuildOS;
-  
+
   /** Runtime */
   runtime?: PipelineBuildRuntime;
-  
+
   /** Runtime version */
   runtimeVersion?: string;
-  
+
   /** Custom image */
   customImage?: string;
-  
+
   /** Registry credentials */
   registryCredentials?: PipelineRegistryCredentials;
 }
@@ -336,35 +336,35 @@ export interface PipelineBuildEnvironment {
  * Pipeline build environment types
  */
 export enum PipelineBuildEnvironmentType {
-  LINUX_CONTAINER = "linux-container",
-  WINDOWS_CONTAINER = "windows-container",
-  LINUX_GPU_CONTAINER = "linux-gpu-container",
-  ARM_CONTAINER = "arm-container"
+  LINUX_CONTAINER = 'linux-container',
+  WINDOWS_CONTAINER = 'windows-container',
+  LINUX_GPU_CONTAINER = 'linux-gpu-container',
+  ARM_CONTAINER = 'arm-container',
 }
 
 /**
  * Pipeline build operating systems
  */
 export enum PipelineBuildOS {
-  UBUNTU = "ubuntu",
-  AMAZON_LINUX = "amazon-linux",
-  WINDOWS = "windows",
-  MACOS = "macos"
+  UBUNTU = 'ubuntu',
+  AMAZON_LINUX = 'amazon-linux',
+  WINDOWS = 'windows',
+  MACOS = 'macos',
 }
 
 /**
  * Pipeline build runtimes
  */
 export enum PipelineBuildRuntime {
-  NODEJS = "nodejs",
-  PYTHON = "python",
-  JAVA = "java",
-  DOTNET = "dotnet",
-  GO = "go",
-  RUBY = "ruby",
-  PHP = "php",
-  DOCKER = "docker",
-  ANDROID = "android"
+  NODEJS = 'nodejs',
+  PYTHON = 'python',
+  JAVA = 'java',
+  DOTNET = 'dotnet',
+  GO = 'go',
+  RUBY = 'ruby',
+  PHP = 'php',
+  DOCKER = 'docker',
+  ANDROID = 'android',
 }
 
 /**
@@ -373,10 +373,10 @@ export enum PipelineBuildRuntime {
 export interface PipelineRegistryCredentials {
   /** Registry URL */
   registryUrl: string;
-  
+
   /** Username */
   username: string;
-  
+
   /** Password reference */
   passwordRef: string;
 }
@@ -387,19 +387,19 @@ export interface PipelineRegistryCredentials {
 export interface PipelineBuildCommands {
   /** Pre-build commands */
   preBuild?: string[];
-  
+
   /** Build commands */
   build?: string[];
-  
+
   /** Post-build commands */
   postBuild?: string[];
-  
+
   /** Install commands */
   install?: string[];
-  
+
   /** Test commands */
   test?: string[];
-  
+
   /** Package commands */
   package?: string[];
 }
@@ -410,19 +410,19 @@ export interface PipelineBuildCommands {
 export interface PipelineBuildSpec {
   /** Version */
   version: string;
-  
+
   /** Phases */
   phases?: PipelineBuildPhases;
-  
+
   /** Artifacts */
   artifacts?: PipelineBuildSpecArtifacts;
-  
+
   /** Cache */
   cache?: PipelineBuildSpecCache;
-  
+
   /** Reports */
   reports?: PipelineBuildSpecReports;
-  
+
   /** Environment variables */
   env?: PipelineBuildSpecEnv;
 }
@@ -433,13 +433,13 @@ export interface PipelineBuildSpec {
 export interface PipelineBuildPhases {
   /** Install phase */
   install?: PipelineBuildPhase;
-  
+
   /** Pre-build phase */
   preBuild?: PipelineBuildPhase;
-  
+
   /** Build phase */
   build?: PipelineBuildPhase;
-  
+
   /** Post-build phase */
   postBuild?: PipelineBuildPhase;
 }
@@ -450,13 +450,13 @@ export interface PipelineBuildPhases {
 export interface PipelineBuildPhase {
   /** Runtime versions */
   runtimeVersions?: Record<string, string>;
-  
+
   /** Commands */
   commands?: string[];
-  
+
   /** On failure commands */
   onFailure?: string[];
-  
+
   /** Finally commands */
   finally?: string[];
 }
@@ -465,10 +465,10 @@ export interface PipelineBuildPhase {
  * Pipeline compute types
  */
 export enum PipelineComputeType {
-  BUILD_GENERAL1_SMALL = "BUILD_GENERAL1_SMALL",
-  BUILD_GENERAL1_MEDIUM = "BUILD_GENERAL1_MEDIUM",
-  BUILD_GENERAL1_LARGE = "BUILD_GENERAL1_LARGE",
-  BUILD_GENERAL1_2XLARGE = "BUILD_GENERAL1_2XLARGE"
+  BUILD_GENERAL1_SMALL = 'BUILD_GENERAL1_SMALL',
+  BUILD_GENERAL1_MEDIUM = 'BUILD_GENERAL1_MEDIUM',
+  BUILD_GENERAL1_LARGE = 'BUILD_GENERAL1_LARGE',
+  BUILD_GENERAL1_2XLARGE = 'BUILD_GENERAL1_2XLARGE',
 }
 
 /**
@@ -477,7 +477,7 @@ export enum PipelineComputeType {
 export interface PipelineEnvironmentVariable {
   /** Variable value */
   value: string;
-  
+
   /** Variable type */
   type?: PipelineEnvironmentVariableType;
 }
@@ -486,9 +486,9 @@ export interface PipelineEnvironmentVariable {
  * Pipeline environment variable types
  */
 export enum PipelineEnvironmentVariableType {
-  PLAINTEXT = "PLAINTEXT",
-  PARAMETER_STORE = "PARAMETER_STORE",
-  SECRETS_MANAGER = "SECRETS_MANAGER"
+  PLAINTEXT = 'PLAINTEXT',
+  PARAMETER_STORE = 'PARAMETER_STORE',
+  SECRETS_MANAGER = 'SECRETS_MANAGER',
 }
 
 /**
@@ -497,13 +497,13 @@ export enum PipelineEnvironmentVariableType {
 export interface PipelineCacheConfig {
   /** Cache type */
   type: PipelineCacheType;
-  
+
   /** Cache location */
   location?: string;
-  
+
   /** Cache paths */
   paths?: string[];
-  
+
   /** Cache modes */
   modes?: PipelineCacheMode[];
 }
@@ -512,18 +512,18 @@ export interface PipelineCacheConfig {
  * Pipeline cache types
  */
 export enum PipelineCacheType {
-  NO_CACHE = "NO_CACHE",
-  S3 = "S3",
-  LOCAL = "LOCAL"
+  NO_CACHE = 'NO_CACHE',
+  S3 = 'S3',
+  LOCAL = 'LOCAL',
 }
 
 /**
  * Pipeline cache modes
  */
 export enum PipelineCacheMode {
-  LOCAL_DOCKER_LAYER_CACHE = "LOCAL_DOCKER_LAYER_CACHE",
-  LOCAL_SOURCE_CACHE = "LOCAL_SOURCE_CACHE",
-  LOCAL_CUSTOM_CACHE = "LOCAL_CUSTOM_CACHE"
+  LOCAL_DOCKER_LAYER_CACHE = 'LOCAL_DOCKER_LAYER_CACHE',
+  LOCAL_SOURCE_CACHE = 'LOCAL_SOURCE_CACHE',
+  LOCAL_CUSTOM_CACHE = 'LOCAL_CUSTOM_CACHE',
 }
 
 /**
@@ -556,17 +556,17 @@ export interface PipelineBuildArtifactConfig {
  * Pipeline artifact types
  */
 export enum PipelineArtifactType {
-  CODEPIPELINE = "CODEPIPELINE",
-  S3 = "S3",
-  NO_ARTIFACTS = "NO_ARTIFACTS"
+  CODEPIPELINE = 'CODEPIPELINE',
+  S3 = 'S3',
+  NO_ARTIFACTS = 'NO_ARTIFACTS',
 }
 
 /**
  * Pipeline artifact packaging
  */
 export enum PipelineArtifactPackaging {
-  NONE = "NONE",
-  ZIP = "ZIP"
+  NONE = 'NONE',
+  ZIP = 'ZIP',
 }
 
 /**
@@ -618,11 +618,11 @@ export interface PipelineTestReportConfig {
  * Pipeline test report formats
  */
 export enum PipelineTestReportFormat {
-  JUNITXML = "JUNITXML",
-  NUNITXML = "NUNITXML",
-  CUCUMBERJSON = "CUCUMBERJSON",
-  TESTNGXML = "TESTNGXML",
-  VISUALSTUDIOTRX = "VISUALSTUDIOTRX"
+  JUNITXML = 'JUNITXML',
+  NUNITXML = 'NUNITXML',
+  CUCUMBERJSON = 'CUCUMBERJSON',
+  TESTNGXML = 'TESTNGXML',
+  VISUALSTUDIOTRX = 'VISUALSTUDIOTRX',
 }
 
 /**
@@ -646,10 +646,10 @@ export interface PipelineCodeCoverageReportConfig {
  * Pipeline code coverage report formats
  */
 export enum PipelineCodeCoverageReportFormat {
-  CLOVERXML = "CLOVERXML",
-  COBERTURAXML = "COBERTURAXML",
-  JACOCOXML = "JACOCOXML",
-  SIMPLECOV = "SIMPLECOV"
+  CLOVERXML = 'CLOVERXML',
+  COBERTURAXML = 'COBERTURAXML',
+  JACOCOXML = 'JACOCOXML',
+  SIMPLECOV = 'SIMPLECOV',
 }
 
 /**
@@ -673,9 +673,9 @@ export interface PipelineSecurityReportConfig {
  * Pipeline security report formats
  */
 export enum PipelineSecurityReportFormat {
-  SARIF = "SARIF",
-  SONARQUBE = "SONARQUBE",
-  CHECKMARX = "CHECKMARX"
+  SARIF = 'SARIF',
+  SONARQUBE = 'SONARQUBE',
+  CHECKMARX = 'CHECKMARX',
 }
 
 /**
@@ -767,17 +767,17 @@ export interface PipelineDeployConfig {
  * Pipeline deploy types
  */
 export enum PipelineDeployType {
-  EC2 = "ec2",
-  ECS = "ecs",
-  LAMBDA = "lambda",
-  S3 = "s3",
-  CLOUDFORMATION = "cloudformation",
-  KUBERNETES = "kubernetes",
-  AZURE_WEB_APP = "azure-web-app",
-  AZURE_FUNCTION = "azure-function",
-  GKE = "gke",
-  CLOUD_RUN = "cloud-run",
-  CLOUD_FUNCTIONS = "cloud-functions"
+  EC2 = 'ec2',
+  ECS = 'ecs',
+  LAMBDA = 'lambda',
+  S3 = 's3',
+  CLOUDFORMATION = 'cloudformation',
+  KUBERNETES = 'kubernetes',
+  AZURE_WEB_APP = 'azure-web-app',
+  AZURE_FUNCTION = 'azure-function',
+  GKE = 'gke',
+  CLOUD_RUN = 'cloud-run',
+  CLOUD_FUNCTIONS = 'cloud-functions',
 }
 
 /**
@@ -804,11 +804,11 @@ export interface PipelineDeployTarget {
  * Pipeline deploy strategies
  */
 export enum PipelineDeployStrategy {
-  BLUE_GREEN = "blue-green",
-  ROLLING = "rolling",
-  CANARY = "canary",
-  ALL_AT_ONCE = "all-at-once",
-  IN_PLACE = "in-place"
+  BLUE_GREEN = 'blue-green',
+  ROLLING = 'rolling',
+  CANARY = 'canary',
+  ALL_AT_ONCE = 'all-at-once',
+  IN_PLACE = 'in-place',
 }
 
 /**
@@ -832,10 +832,10 @@ export interface PipelineDeployRollbackConfig {
  * Pipeline rollback triggers
  */
 export enum PipelineRollbackTrigger {
-  DEPLOYMENT_FAILURE = "deployment-failure",
-  HEALTH_CHECK_FAILURE = "health-check-failure",
-  MANUAL = "manual",
-  ALARM = "alarm"
+  DEPLOYMENT_FAILURE = 'deployment-failure',
+  HEALTH_CHECK_FAILURE = 'health-check-failure',
+  MANUAL = 'manual',
+  ALARM = 'alarm',
 }
 
 /**
@@ -871,11 +871,11 @@ export interface PipelineHealthCheckConfig {
  * Pipeline health check types
  */
 export enum PipelineHealthCheckType {
-  HTTP = "http",
-  HTTPS = "https",
-  TCP = "tcp",
-  COMMAND = "command",
-  SCRIPT = "script"
+  HTTP = 'http',
+  HTTPS = 'https',
+  TCP = 'tcp',
+  COMMAND = 'command',
+  SCRIPT = 'script',
 }
 
 /**
@@ -922,11 +922,11 @@ export interface PipelineHookConfig {
  * Pipeline hook types
  */
 export enum PipelineHookType {
-  COMMAND = "command",
-  SCRIPT = "script",
-  LAMBDA = "lambda",
-  AZURE_FUNCTION = "azure-function",
-  CLOUD_FUNCTION = "cloud-function"
+  COMMAND = 'command',
+  SCRIPT = 'script',
+  LAMBDA = 'lambda',
+  AZURE_FUNCTION = 'azure-function',
+  CLOUD_FUNCTION = 'cloud-function',
 }
 
 /**
@@ -976,12 +976,12 @@ export interface PipelineTestStage {
  * Pipeline test stage types
  */
 export enum PipelineTestStageType {
-  UNIT = "unit",
-  INTEGRATION = "integration",
-  E2E = "e2e",
-  PERFORMANCE = "performance",
-  SECURITY = "security",
-  SMOKE = "smoke"
+  UNIT = 'unit',
+  INTEGRATION = 'integration',
+  E2E = 'e2e',
+  PERFORMANCE = 'performance',
+  SECURITY = 'security',
+  SMOKE = 'smoke',
 }
 
 /**
@@ -1022,10 +1022,10 @@ export interface PipelineTestParallelizationConfig {
  * Pipeline test splitting strategies
  */
 export enum PipelineTestSplittingStrategy {
-  BY_FILE = "by-file",
-  BY_TIME = "by-time",
-  BY_SIZE = "by-size",
-  CUSTOM = "custom"
+  BY_FILE = 'by-file',
+  BY_TIME = 'by-time',
+  BY_SIZE = 'by-size',
+  CUSTOM = 'custom',
 }
 
 /**
@@ -1058,11 +1058,11 @@ export interface PipelineEnvironmentConfig {
  * Pipeline environment types
  */
 export enum PipelineEnvironmentType {
-  DEVELOPMENT = "development",
-  TESTING = "testing",
-  STAGING = "staging",
-  PRODUCTION = "production",
-  PREVIEW = "preview"
+  DEVELOPMENT = 'development',
+  TESTING = 'testing',
+  STAGING = 'staging',
+  PRODUCTION = 'production',
+  PREVIEW = 'preview',
 }
 
 /**
@@ -1086,11 +1086,11 @@ export interface PipelineVariable {
  * Pipeline variable types
  */
 export enum PipelineVariableType {
-  STRING = "string",
-  NUMBER = "number",
-  BOOLEAN = "boolean",
-  OBJECT = "object",
-  ARRAY = "array"
+  STRING = 'string',
+  NUMBER = 'number',
+  BOOLEAN = 'boolean',
+  OBJECT = 'object',
+  ARRAY = 'array',
 }
 
 /**
@@ -1199,9 +1199,9 @@ export interface PipelineArtifactStore {
  * Pipeline artifact store types
  */
 export enum PipelineArtifactStoreType {
-  S3 = "s3",
-  AZURE_BLOB = "azure-blob",
-  GCS = "gcs"
+  S3 = 's3',
+  AZURE_BLOB = 'azure-blob',
+  GCS = 'gcs',
 }
 
 /**
@@ -1222,10 +1222,10 @@ export interface PipelineArtifactEncryption {
  * Pipeline artifact encryption types
  */
 export enum PipelineArtifactEncryptionType {
-  KMS = "kms",
-  SSE_S3 = "sse-s3",
-  SSE_KMS = "sse-kms",
-  CUSTOMER_MANAGED = "customer-managed"
+  KMS = 'kms',
+  SSE_S3 = 'sse-s3',
+  SSE_KMS = 'sse-kms',
+  CUSTOMER_MANAGED = 'customer-managed',
 }
 
 /**
@@ -1249,11 +1249,11 @@ export interface PipelineArtifactVersioning {
  * Pipeline artifact version formats
  */
 export enum PipelineArtifactVersionFormat {
-  SEMANTIC = "semantic",
-  TIMESTAMP = "timestamp",
-  BUILD_NUMBER = "build-number",
-  COMMIT_SHA = "commit-sha",
-  CUSTOM = "custom"
+  SEMANTIC = 'semantic',
+  TIMESTAMP = 'timestamp',
+  BUILD_NUMBER = 'build-number',
+  COMMIT_SHA = 'commit-sha',
+  CUSTOM = 'custom',
 }
 
 /**
@@ -1314,11 +1314,11 @@ export interface PipelineSecretsConfig {
  * Pipeline secrets providers
  */
 export enum PipelineSecretsProvider {
-  AWS_SECRETS_MANAGER = "aws-secrets-manager",
-  AWS_PARAMETER_STORE = "aws-parameter-store",
-  AZURE_KEY_VAULT = "azure-key-vault",
-  GCP_SECRET_MANAGER = "gcp-secret-manager",
-  HASHICORP_VAULT = "hashicorp-vault"
+  AWS_SECRETS_MANAGER = 'aws-secrets-manager',
+  AWS_PARAMETER_STORE = 'aws-parameter-store',
+  AZURE_KEY_VAULT = 'azure-key-vault',
+  GCP_SECRET_MANAGER = 'gcp-secret-manager',
+  HASHICORP_VAULT = 'hashicorp-vault',
 }
 
 /**
@@ -1460,10 +1460,10 @@ export interface PipelineContainerScanningConfig {
  * Pipeline vulnerability severities
  */
 export enum PipelineVulnerabilitySeverity {
-  LOW = "low",
-  MEDIUM = "medium",
-  HIGH = "high",
-  CRITICAL = "critical"
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  CRITICAL = 'critical',
 }
 
 /**
@@ -1512,11 +1512,11 @@ export interface PipelineComplianceConfig {
  * Pipeline compliance frameworks
  */
 export enum PipelineComplianceFramework {
-  SOC2 = "soc2",
-  PCI_DSS = "pci-dss",
-  HIPAA = "hipaa",
-  GDPR = "gdpr",
-  ISO_27001 = "iso-27001"
+  SOC2 = 'soc2',
+  PCI_DSS = 'pci-dss',
+  HIPAA = 'hipaa',
+  GDPR = 'gdpr',
+  ISO_27001 = 'iso-27001',
 }
 
 /**
@@ -1537,9 +1537,9 @@ export interface PipelineComplianceCheck {
  * Pipeline compliance check types
  */
 export enum PipelineComplianceCheckType {
-  POLICY = "policy",
-  RULE = "rule",
-  CUSTOM = "custom"
+  POLICY = 'policy',
+  RULE = 'rule',
+  CUSTOM = 'custom',
 }
 
 /**
@@ -1560,10 +1560,10 @@ export interface PipelineComplianceReportingConfig {
  * Pipeline compliance report formats
  */
 export enum PipelineComplianceReportFormat {
-  JSON = "json",
-  XML = "xml",
-  PDF = "pdf",
-  HTML = "html"
+  JSON = 'json',
+  XML = 'xml',
+  PDF = 'pdf',
+  HTML = 'html',
 }
 
 /**
@@ -1598,25 +1598,25 @@ export interface PipelineNotificationChannel {
  * Pipeline notification channel types
  */
 export enum PipelineNotificationChannelType {
-  EMAIL = "email",
-  SLACK = "slack",
-  TEAMS = "teams",
-  WEBHOOK = "webhook",
-  SNS = "sns",
-  SMS = "sms"
+  EMAIL = 'email',
+  SLACK = 'slack',
+  TEAMS = 'teams',
+  WEBHOOK = 'webhook',
+  SNS = 'sns',
+  SMS = 'sms',
 }
 
 /**
  * Pipeline notification events
  */
 export enum PipelineNotificationEvent {
-  PIPELINE_STARTED = "pipeline-started",
-  PIPELINE_SUCCEEDED = "pipeline-succeeded",
-  PIPELINE_FAILED = "pipeline-failed",
-  STAGE_STARTED = "stage-started",
-  STAGE_SUCCEEDED = "stage-succeeded",
-  STAGE_FAILED = "stage-failed",
-  APPROVAL_NEEDED = "approval-needed"
+  PIPELINE_STARTED = 'pipeline-started',
+  PIPELINE_SUCCEEDED = 'pipeline-succeeded',
+  PIPELINE_FAILED = 'pipeline-failed',
+  STAGE_STARTED = 'stage-started',
+  STAGE_SUCCEEDED = 'stage-succeeded',
+  STAGE_FAILED = 'stage-failed',
+  APPROVAL_NEEDED = 'approval-needed',
 }
 
 /**
@@ -1637,10 +1637,10 @@ export interface PipelineNotificationFilter {
  * Pipeline notification filter types
  */
 export enum PipelineNotificationFilterType {
-  BRANCH = "branch",
-  ENVIRONMENT = "environment",
-  USER = "user",
-  STATUS = "status"
+  BRANCH = 'branch',
+  ENVIRONMENT = 'environment',
+  USER = 'user',
+  STATUS = 'status',
 }
 
 /**
@@ -1779,9 +1779,9 @@ export interface PipelineCostReportConfig {
  * Pipeline cost report frequencies
  */
 export enum PipelineCostReportFrequency {
-  DAILY = "daily",
-  WEEKLY = "weekly",
-  MONTHLY = "monthly"
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
 }
 
 /**
@@ -1845,10 +1845,10 @@ export interface PipelineAlertRule {
  * Pipeline alert severities
  */
 export enum PipelineAlertSeverity {
-  INFO = "info",
-  WARNING = "warning",
-  ERROR = "error",
-  CRITICAL = "critical"
+  INFO = 'info',
+  WARNING = 'warning',
+  ERROR = 'error',
+  CRITICAL = 'critical',
 }
 
 /**
@@ -1883,11 +1883,11 @@ export interface PipelineDashboardWidget {
  * Pipeline dashboard widget types
  */
 export enum PipelineDashboardWidgetType {
-  METRICS = "metrics",
-  LOGS = "logs",
-  TRACES = "traces",
-  ALERTS = "alerts",
-  PIPELINE_STATUS = "pipeline-status"
+  METRICS = 'metrics',
+  LOGS = 'logs',
+  TRACES = 'traces',
+  ALERTS = 'alerts',
+  PIPELINE_STATUS = 'pipeline-status',
 }
 
 /**
@@ -1922,10 +1922,10 @@ export interface PipelineIssueTrackingConfig {
  * Pipeline issue tracking systems
  */
 export enum PipelineIssueTrackingSystem {
-  JIRA = "jira",
-  GITHUB_ISSUES = "github-issues",
-  AZURE_BOARDS = "azure-boards",
-  GITLAB_ISSUES = "gitlab-issues"
+  JIRA = 'jira',
+  GITHUB_ISSUES = 'github-issues',
+  AZURE_BOARDS = 'azure-boards',
+  GITLAB_ISSUES = 'gitlab-issues',
 }
 
 /**
@@ -1946,10 +1946,10 @@ export interface PipelineCodeQualityConfig {
  * Pipeline code quality tools
  */
 export enum PipelineCodeQualityTool {
-  SONARQUBE = "sonarqube",
-  SONARCLOUD = "sonarcloud",
-  CODECLIMATE = "codeclimate",
-  CODEACY = "codeacy"
+  SONARQUBE = 'sonarqube',
+  SONARCLOUD = 'sonarcloud',
+  CODECLIMATE = 'codeclimate',
+  CODEACY = 'codeacy',
 }
 
 /**
@@ -1973,10 +1973,10 @@ export interface PipelineQualityGate {
  * Pipeline quality gate operators
  */
 export enum PipelineQualityGateOperator {
-  GREATER_THAN = "gt",
-  LESS_THAN = "lt",
-  EQUALS = "eq",
-  NOT_EQUALS = "ne"
+  GREATER_THAN = 'gt',
+  LESS_THAN = 'lt',
+  EQUALS = 'eq',
+  NOT_EQUALS = 'ne',
 }
 
 /**
@@ -1997,11 +1997,11 @@ export interface PipelineTestingToolConfig {
  * Pipeline testing tool types
  */
 export enum PipelineTestingToolType {
-  UNIT_TEST = "unit-test",
-  INTEGRATION_TEST = "integration-test",
-  E2E_TEST = "e2e-test",
-  PERFORMANCE_TEST = "performance-test",
-  SECURITY_TEST = "security-test"
+  UNIT_TEST = 'unit-test',
+  INTEGRATION_TEST = 'integration-test',
+  E2E_TEST = 'e2e-test',
+  PERFORMANCE_TEST = 'performance-test',
+  SECURITY_TEST = 'security-test',
 }
 
 /**
@@ -2022,11 +2022,11 @@ export interface PipelineDeploymentToolConfig {
  * Pipeline deployment tool types
  */
 export enum PipelineDeploymentToolType {
-  TERRAFORM = "terraform",
-  ANSIBLE = "ansible",
-  HELM = "helm",
-  KUBECTL = "kubectl",
-  DOCKER = "docker"
+  TERRAFORM = 'terraform',
+  ANSIBLE = 'ansible',
+  HELM = 'helm',
+  KUBECTL = 'kubectl',
+  DOCKER = 'docker',
 }
 
 /**
@@ -2056,9 +2056,9 @@ export interface PipelineApprovalConfig {
  * Pipeline approval types
  */
 export enum PipelineApprovalType {
-  MANUAL = "manual",
-  AUTOMATIC = "automatic",
-  CONDITIONAL = "conditional"
+  MANUAL = 'manual',
+  AUTOMATIC = 'automatic',
+  CONDITIONAL = 'conditional',
 }
 
 /**
@@ -2079,10 +2079,10 @@ export interface PipelineApprover {
  * Pipeline approver types
  */
 export enum PipelineApproverType {
-  USER = "user",
-  GROUP = "group",
-  ROLE = "role",
-  SERVICE_ACCOUNT = "service-account"
+  USER = 'user',
+  GROUP = 'group',
+  ROLE = 'role',
+  SERVICE_ACCOUNT = 'service-account',
 }
 
 /**
@@ -2103,22 +2103,22 @@ export interface PipelineAutoApprovalCondition {
  * Pipeline auto approval condition types
  */
 export enum PipelineAutoApprovalConditionType {
-  BRANCH = "branch",
-  AUTHOR = "author",
-  FILE_CHANGED = "file-changed",
-  TEST_RESULT = "test-result"
+  BRANCH = 'branch',
+  AUTHOR = 'author',
+  FILE_CHANGED = 'file-changed',
+  TEST_RESULT = 'test-result',
 }
 
 /**
  * Pipeline condition operators
  */
 export enum PipelineConditionOperator {
-  EQUALS = "equals",
-  NOT_EQUALS = "not-equals",
-  CONTAINS = "contains",
-  NOT_CONTAINS = "not-contains",
-  STARTS_WITH = "starts-with",
-  ENDS_WITH = "ends-with"
+  EQUALS = 'equals',
+  NOT_EQUALS = 'not-equals',
+  CONTAINS = 'contains',
+  NOT_CONTAINS = 'not-contains',
+  STARTS_WITH = 'starts-with',
+  ENDS_WITH = 'ends-with',
 }
 
 /**
@@ -2145,10 +2145,10 @@ export interface PipelineRollbackConfig {
  * Pipeline rollback strategies
  */
 export enum PipelineRollbackStrategy {
-  PREVIOUS_VERSION = "previous-version",
-  SPECIFIC_VERSION = "specific-version",
-  BLUE_GREEN = "blue-green",
-  CANARY = "canary"
+  PREVIOUS_VERSION = 'previous-version',
+  SPECIFIC_VERSION = 'specific-version',
+  BLUE_GREEN = 'blue-green',
+  CANARY = 'canary',
 }
 
 /**
@@ -2169,10 +2169,10 @@ export interface PipelineProtectionRule {
  * Pipeline protection rule types
  */
 export enum PipelineProtectionRuleType {
-  REQUIRED_REVIEWS = "required-reviews",
-  REQUIRED_STATUS_CHECKS = "required-status-checks",
-  RESTRICT_PUSHES = "restrict-pushes",
-  REQUIRED_DEPLOYMENTS = "required-deployments"
+  REQUIRED_REVIEWS = 'required-reviews',
+  REQUIRED_STATUS_CHECKS = 'required-status-checks',
+  RESTRICT_PUSHES = 'restrict-pushes',
+  REQUIRED_DEPLOYMENTS = 'required-deployments',
 }
 
 /**
@@ -2258,25 +2258,25 @@ export const DEFAULT_PIPELINE_CONFIG: Partial<PipelineConfig> = {
       type: PipelineBuildEnvironmentType.LINUX_CONTAINER,
       os: PipelineBuildOS.UBUNTU,
       runtime: PipelineBuildRuntime.NODEJS,
-      runtimeVersion: "18"
+      runtimeVersion: '18',
     },
     computeType: PipelineComputeType.BUILD_GENERAL1_SMALL,
     timeoutMinutes: 60,
-    privilegedMode: false
+    privilegedMode: false,
   },
   triggers: {
     webhook: {
       enabled: true,
-      events: [PipelineWebhookEvent.PUSH, PipelineWebhookEvent.PULL_REQUEST]
-    }
+      events: [PipelineWebhookEvent.PUSH, PipelineWebhookEvent.PULL_REQUEST],
+    },
   },
   monitoring: {
     enabled: true,
     metricsEnabled: true,
-    loggingEnabled: true
+    loggingEnabled: true,
   },
   costOptimization: {
     autoShutdown: true,
-    spotInstances: false
-  }
+    spotInstances: false,
+  },
 };

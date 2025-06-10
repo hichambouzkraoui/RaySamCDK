@@ -1,13 +1,13 @@
 /**
  * Multi-Cloud CDK Library - Notification Service
- * 
+ *
  * This file contains the main Notification class that abstracts
  * notification services across AWS SNS, Azure Service Bus/Event Grid, and GCP Cloud Pub/Sub.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
 import {
   NotificationConfig,
   NotificationOutput,
@@ -16,18 +16,18 @@ import {
   NotificationSubscriptionConfig,
   NotificationType,
   SubscriptionProtocol,
-  DEFAULT_NOTIFICATION_CONFIG
-} from "./notification-config";
-import { DEFAULT_REGIONS } from "../core/instance-mappings";
+  DEFAULT_NOTIFICATION_CONFIG,
+} from './notification-config';
+import { DEFAULT_REGIONS } from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsNotification } from "./providers/aws-notification";
-import { AzureNotification } from "./providers/azure-notification";
-import { GcpNotification } from "./providers/gcp-notification";
+import { AwsNotification } from './providers/aws-notification';
+import { AzureNotification } from './providers/azure-notification';
+import { GcpNotification } from './providers/gcp-notification';
 
 /**
  * Multi-cloud notification service abstraction
- * 
+ *
  * This class provides a unified interface for notification services across:
  * - AWS SNS (Simple Notification Service)
  * - Azure Service Bus and Event Grid
@@ -53,17 +53,19 @@ export class Notification extends BaseResource {
     const config = this.config as NotificationConfig;
     // Validate topic name
     if (!config.topicName || config.topicName.trim().length === 0) {
-      throw new Error("Topic name is required");
+      throw new Error('Topic name is required');
     }
 
     // Validate topic name format
     if (!/^[a-zA-Z0-9_-]+$/.test(config.topicName)) {
-      throw new Error("Topic name can only contain alphanumeric characters, hyphens, and underscores");
+      throw new Error(
+        'Topic name can only contain alphanumeric characters, hyphens, and underscores'
+      );
     }
 
     // Validate topic name length
     if (config.topicName.length > 256) {
-      throw new Error("Topic name cannot exceed 256 characters");
+      throw new Error('Topic name cannot exceed 256 characters');
     }
 
     // Validate FIFO topic name (AWS specific)
@@ -86,8 +88,10 @@ export class Notification extends BaseResource {
           throw new Error(`Subscription ${index} name is required`);
         }
         // Endpoint is not required for pull subscriptions (GCP) or certain protocols
-        if (subscription.protocol !== SubscriptionProtocol.PULL &&
-            (!subscription.endpoint || subscription.endpoint.trim().length === 0)) {
+        if (
+          subscription.protocol !== SubscriptionProtocol.PULL &&
+          (!subscription.endpoint || subscription.endpoint.trim().length === 0)
+        ) {
           throw new Error(`Subscription ${index} endpoint is required`);
         }
       });
@@ -95,7 +99,7 @@ export class Notification extends BaseResource {
 
     // Validate message size
     if (config.maxMessageSize && config.maxMessageSize > 262144) {
-      throw new Error("Maximum message size cannot exceed 256 KB (262144 bytes)");
+      throw new Error('Maximum message size cannot exceed 256 KB (262144 bytes)');
     }
 
     // Provider-specific validations
@@ -125,13 +129,13 @@ export class Notification extends BaseResource {
   private validateAwsConfig(config: NotificationConfig): void {
     // AWS SNS topic name validation
     if (config.topicName.length > 256) {
-      throw new Error("AWS SNS topic name cannot exceed 256 characters");
+      throw new Error('AWS SNS topic name cannot exceed 256 characters');
     }
 
     // Validate FIFO configuration
     if (config.notificationType === NotificationType.FIFO_TOPIC) {
       if (!config.fifoConfig?.enabled) {
-        throw new Error("FIFO configuration must be enabled for FIFO topics");
+        throw new Error('FIFO configuration must be enabled for FIFO topics');
       }
     }
   }
@@ -142,20 +146,20 @@ export class Notification extends BaseResource {
   private validateAzureConfig(config: NotificationConfig): void {
     // Azure Service Bus topic name validation
     if (config.topicName.length > 260) {
-      throw new Error("Azure Service Bus topic name cannot exceed 260 characters");
+      throw new Error('Azure Service Bus topic name cannot exceed 260 characters');
     }
 
     // Validate Event Grid configuration
     if (config.notificationType === NotificationType.EVENT_GRID) {
       if (!config.eventGridConfig) {
-        console.warn("Event Grid configuration is recommended for Event Grid topics");
+        console.warn('Event Grid configuration is recommended for Event Grid topics');
       }
     }
 
     // Validate Service Bus configuration
     if (config.notificationType === NotificationType.SERVICE_BUS) {
       if (!config.serviceBusConfig) {
-        console.warn("Service Bus configuration is recommended for Service Bus topics");
+        console.warn('Service Bus configuration is recommended for Service Bus topics');
       }
     }
   }
@@ -166,12 +170,12 @@ export class Notification extends BaseResource {
   private validateGcpConfig(config: NotificationConfig): void {
     // GCP Pub/Sub topic name validation
     if (config.topicName.length > 255) {
-      throw new Error("GCP Pub/Sub topic name cannot exceed 255 characters");
+      throw new Error('GCP Pub/Sub topic name cannot exceed 255 characters');
     }
 
     // Topic name must start with a letter
     if (!/^[a-zA-Z]/.test(config.topicName)) {
-      throw new Error("GCP Pub/Sub topic name must start with a letter");
+      throw new Error('GCP Pub/Sub topic name must start with a letter');
     }
   }
 
@@ -185,15 +189,15 @@ export class Notification extends BaseResource {
     // Create provider-specific notification service
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerNotification = new AwsNotification(this, "aws-sns", config);
+        this.providerNotification = new AwsNotification(this, 'aws-sns', config);
         break;
 
       case CloudProvider.AZURE:
-        this.providerNotification = new AzureNotification(this, "azure-notification", config);
+        this.providerNotification = new AzureNotification(this, 'azure-notification', config);
         break;
 
       case CloudProvider.GCP:
-        this.providerNotification = new GcpNotification(this, "gcp-pubsub", config);
+        this.providerNotification = new GcpNotification(this, 'gcp-pubsub', config);
         break;
 
       default:
@@ -307,18 +311,25 @@ export class Notification extends BaseResource {
     if ('getSubscriptionAttributes' in this.providerNotification) {
       return (this.providerNotification as any).getSubscriptionAttributes(subscriptionArn);
     } else {
-      throw new Error(`Get subscription attributes operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Get subscription attributes operation not supported for provider ${this.provider}`
+      );
     }
   }
 
   /**
    * Set subscription attributes
    */
-  public setSubscriptionAttributes(subscriptionArn: string, attributes: { [key: string]: string }): void {
+  public setSubscriptionAttributes(
+    subscriptionArn: string,
+    attributes: { [key: string]: string }
+  ): void {
     if ('setSubscriptionAttributes' in this.providerNotification) {
       (this.providerNotification as any).setSubscriptionAttributes(subscriptionArn, attributes);
     } else {
-      throw new Error(`Set subscription attributes operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Set subscription attributes operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -327,7 +338,10 @@ export class Notification extends BaseResource {
    */
   public confirmSubscription(token: string, authenticateOnUnsubscribe?: boolean): string {
     if ('confirmSubscription' in this.providerNotification) {
-      return (this.providerNotification as any).confirmSubscription(token, authenticateOnUnsubscribe);
+      return (this.providerNotification as any).confirmSubscription(
+        token,
+        authenticateOnUnsubscribe
+      );
     } else {
       throw new Error(`Confirm subscription operation not supported for provider ${this.provider}`);
     }

@@ -1,33 +1,33 @@
 /**
  * Multi-Cloud CDK Library - Compute Instance
- * 
+ *
  * This file contains the main ComputeInstance class that abstracts
  * compute instances across AWS EC2, Azure VMs, and GCP Compute Engine.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
-import { 
-  ComputeInstanceConfig, 
-  ComputeInstanceOutput, 
-  DEFAULT_COMPUTE_CONFIG 
-} from "./compute-config";
-import { 
-  getInstanceType, 
-  getOSImage, 
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
+import {
+  ComputeInstanceConfig,
+  ComputeInstanceOutput,
+  DEFAULT_COMPUTE_CONFIG,
+} from './compute-config';
+import {
+  getInstanceType,
+  getOSImage,
   isRegionSupported,
-  DEFAULT_REGIONS 
-} from "../core/instance-mappings";
+  DEFAULT_REGIONS,
+} from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsComputeInstance } from "./providers/aws-compute";
-import { AzureComputeInstance } from "./providers/azure-compute";
-import { GcpComputeInstance } from "./providers/gcp-compute";
+import { AwsComputeInstance } from './providers/aws-compute';
+import { AzureComputeInstance } from './providers/azure-compute';
+import { GcpComputeInstance } from './providers/gcp-compute';
 
 /**
  * Multi-cloud compute instance abstraction
- * 
+ *
  * This class provides a unified interface for creating compute instances
  * across AWS EC2, Azure Virtual Machines, and GCP Compute Engine.
  */
@@ -41,7 +41,7 @@ export class ComputeInstance extends BaseResource {
       ...DEFAULT_COMPUTE_CONFIG,
       ...config,
       // Ensure region is set
-      region: config.region || DEFAULT_REGIONS[config.provider]
+      region: config.region || DEFAULT_REGIONS[config.provider],
     } as ComputeInstanceConfig;
 
     super(scope, id, mergedConfig);
@@ -63,19 +63,21 @@ export class ComputeInstance extends BaseResource {
 
     // Validate instance type
     if (!config.instanceType) {
-      throw new Error("Instance type is required");
+      throw new Error('Instance type is required');
     }
 
     // Validate image configuration
     if (!config.imageId && !config.operatingSystem) {
-      throw new Error("Either imageId or operatingSystem must be specified");
+      throw new Error('Either imageId or operatingSystem must be specified');
     }
 
     // Validate auth configuration for Linux instances
-    if (config.operatingSystem !== "windows-server" &&
-        !config.auth?.sshKeyName &&
-        !config.auth?.sshPublicKey) {
-      console.warn("No SSH key specified for Linux instance. You may not be able to connect.");
+    if (
+      config.operatingSystem !== 'windows-server' &&
+      !config.auth?.sshKeyName &&
+      !config.auth?.sshPublicKey
+    ) {
+      console.warn('No SSH key specified for Linux instance. You may not be able to connect.');
     }
   }
 
@@ -99,21 +101,21 @@ export class ComputeInstance extends BaseResource {
     const resolvedConfig = {
       ...config,
       instanceType,
-      imageId: imageId!
+      imageId: imageId!,
     };
 
     // Create provider-specific instance
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerInstance = new AwsComputeInstance(this, "aws-instance", resolvedConfig);
+        this.providerInstance = new AwsComputeInstance(this, 'aws-instance', resolvedConfig);
         break;
 
       case CloudProvider.AZURE:
-        this.providerInstance = new AzureComputeInstance(this, "azure-instance", resolvedConfig);
+        this.providerInstance = new AzureComputeInstance(this, 'azure-instance', resolvedConfig);
         break;
 
       case CloudProvider.GCP:
-        this.providerInstance = new GcpComputeInstance(this, "gcp-instance", resolvedConfig);
+        this.providerInstance = new GcpComputeInstance(this, 'gcp-instance', resolvedConfig);
         break;
 
       default:
@@ -243,6 +245,6 @@ export class ComputeInstance extends BaseResource {
 }
 
 // Re-export types for convenience
-export { CloudProvider } from "../core/types";
-export { ComputeInstanceConfig, ComputeInstanceOutput } from "./compute-config";
-export { StandardInstanceSize, OperatingSystem } from "../core/types";
+export { CloudProvider } from '../core/types';
+export { ComputeInstanceConfig, ComputeInstanceOutput } from './compute-config';
+export { StandardInstanceSize, OperatingSystem } from '../core/types';

@@ -1,14 +1,14 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
-import { MLConfig, MLOutput, MLServiceType, DEFAULT_ML_CONFIG } from "./ml-config";
-import { AwsMLService } from "./providers/aws-ml-service";
-import { AzureMLService } from "./providers/azure-ml-service";
-import { GcpMLService } from "./providers/gcp-ml-service";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
+import { MLConfig, MLOutput, MLServiceType, DEFAULT_ML_CONFIG } from './ml-config';
+import { AwsMLService } from './providers/aws-ml-service';
+import { AzureMLService } from './providers/azure-ml-service';
+import { GcpMLService } from './providers/gcp-ml-service';
 
 /**
  * Multi-cloud Machine Learning service
- * 
+ *
  * Provides unified access to:
  * - AWS SageMaker (Notebooks, Training, Endpoints, Pipelines, Studio)
  * - Azure Machine Learning (Workspaces, Compute, Experiments, Pipelines, Endpoints)
@@ -69,18 +69,20 @@ export class MLService extends BaseResource {
   private validateMLConfig(config: MLConfig): void {
     // Validate ML name
     if (!config.mlName || config.mlName.trim().length === 0) {
-      throw new Error("ML service name is required");
+      throw new Error('ML service name is required');
     }
 
     // Validate ML name format
     const nameRegex = /^[a-zA-Z0-9-_]+$/;
     if (!nameRegex.test(config.mlName)) {
-      throw new Error("ML service name can only contain alphanumeric characters, hyphens, and underscores");
+      throw new Error(
+        'ML service name can only contain alphanumeric characters, hyphens, and underscores'
+      );
     }
 
     // Validate ML name length
     if (config.mlName.length > 63) {
-      throw new Error("ML service name cannot exceed 63 characters");
+      throw new Error('ML service name cannot exceed 63 characters');
     }
 
     // Validate service type
@@ -120,23 +122,25 @@ export class MLService extends BaseResource {
 
     // Validate input data configuration
     if (!training.inputDataConfig || training.inputDataConfig.length === 0) {
-      throw new Error("Training input data configuration is required");
+      throw new Error('Training input data configuration is required');
     }
 
     // Validate output data configuration
     if (!training.outputDataConfig) {
-      throw new Error("Training output data configuration is required");
+      throw new Error('Training output data configuration is required');
     }
 
     // Validate resource configuration
     if (!training.resourceConfig) {
-      throw new Error("Training resource configuration is required");
+      throw new Error('Training resource configuration is required');
     }
 
     // Validate instance count for distributed training
     if (training.resourceConfig.instanceCount && training.resourceConfig.instanceCount > 1) {
       if (!training.algorithm) {
-        console.warn("Distributed training requires algorithm specification for optimal performance");
+        console.warn(
+          'Distributed training requires algorithm specification for optimal performance'
+        );
       }
     }
 
@@ -150,8 +154,11 @@ export class MLService extends BaseResource {
     }
 
     // Validate stopping condition
-    if (training.stoppingCondition?.maxRuntimeInSeconds && training.stoppingCondition.maxRuntimeInSeconds < 60) {
-      throw new Error("Maximum runtime must be at least 60 seconds");
+    if (
+      training.stoppingCondition?.maxRuntimeInSeconds &&
+      training.stoppingCondition.maxRuntimeInSeconds < 60
+    ) {
+      throw new Error('Maximum runtime must be at least 60 seconds');
     }
   }
 
@@ -163,20 +170,21 @@ export class MLService extends BaseResource {
 
     // Validate endpoint name
     if (!endpoint.endpointName || endpoint.endpointName.trim().length === 0) {
-      throw new Error("Endpoint name is required");
+      throw new Error('Endpoint name is required');
     }
 
     // Validate production variants
     if (!endpoint.productionVariants || endpoint.productionVariants.length === 0) {
-      throw new Error("At least one production variant is required");
+      throw new Error('At least one production variant is required');
     }
 
     // Validate production variant weights
     const totalWeight = endpoint.productionVariants.reduce(
-      (sum, variant) => sum + (variant.initialVariantWeight ?? 1), 0
+      (sum, variant) => sum + (variant.initialVariantWeight ?? 1),
+      0
     );
     if (Math.abs(totalWeight - 1.0) > 0.001 && endpoint.productionVariants.length > 1) {
-      console.warn("Production variant weights should sum to 1.0 for proper traffic distribution");
+      console.warn('Production variant weights should sum to 1.0 for proper traffic distribution');
     }
 
     // Validate instance counts
@@ -184,22 +192,27 @@ export class MLService extends BaseResource {
       if (variant.initialInstanceCount < 1) {
         throw new Error(`Production variant ${index} must have at least 1 instance`);
       }
-      
+
       if (variant.serverlessConfig) {
         if (variant.initialInstanceCount > 1) {
           throw new Error(`Serverless endpoints cannot have more than 1 instance per variant`);
         }
-        if (variant.serverlessConfig.memorySizeInMB < 1024 || variant.serverlessConfig.memorySizeInMB > 6144) {
-          throw new Error("Serverless memory size must be between 1024 MB and 6144 MB");
+        if (
+          variant.serverlessConfig.memorySizeInMB < 1024 ||
+          variant.serverlessConfig.memorySizeInMB > 6144
+        ) {
+          throw new Error('Serverless memory size must be between 1024 MB and 6144 MB');
         }
       }
     });
 
     // Validate data capture configuration
     if (endpoint.dataCaptureConfig) {
-      if (endpoint.dataCaptureConfig.initialSamplingPercentage < 0 || 
-          endpoint.dataCaptureConfig.initialSamplingPercentage > 100) {
-        throw new Error("Data capture sampling percentage must be between 0 and 100");
+      if (
+        endpoint.dataCaptureConfig.initialSamplingPercentage < 0 ||
+        endpoint.dataCaptureConfig.initialSamplingPercentage > 100
+      ) {
+        throw new Error('Data capture sampling percentage must be between 0 and 100');
       }
     }
   }
@@ -212,24 +225,26 @@ export class MLService extends BaseResource {
 
     // Validate pipeline name
     if (!pipeline.pipelineName || pipeline.pipelineName.trim().length === 0) {
-      throw new Error("Pipeline name is required");
+      throw new Error('Pipeline name is required');
     }
 
     // Validate pipeline definition
     if (!pipeline.pipelineDefinition && !pipeline.pipelineDefinitionS3Location) {
-      throw new Error("Either pipeline definition or S3 location is required");
+      throw new Error('Either pipeline definition or S3 location is required');
     }
 
     // Validate role ARN
     if (!pipeline.roleArn || pipeline.roleArn.trim().length === 0) {
-      throw new Error("Pipeline role ARN is required");
+      throw new Error('Pipeline role ARN is required');
     }
 
     // Validate parallelism configuration
     if (pipeline.parallelismConfiguration?.maxParallelExecutionSteps) {
-      if (pipeline.parallelismConfiguration.maxParallelExecutionSteps < 1 || 
-          pipeline.parallelismConfiguration.maxParallelExecutionSteps > 256) {
-        throw new Error("Maximum parallel execution steps must be between 1 and 256");
+      if (
+        pipeline.parallelismConfiguration.maxParallelExecutionSteps < 1 ||
+        pipeline.parallelismConfiguration.maxParallelExecutionSteps > 256
+      ) {
+        throw new Error('Maximum parallel execution steps must be between 1 and 256');
       }
     }
   }
@@ -242,29 +257,29 @@ export class MLService extends BaseResource {
 
     // Validate feature group name
     if (!featureStore.featureGroupName || featureStore.featureGroupName.trim().length === 0) {
-      throw new Error("Feature group name is required");
+      throw new Error('Feature group name is required');
     }
 
     // Validate feature definitions
     if (!featureStore.featureDefinitions || featureStore.featureDefinitions.length === 0) {
-      throw new Error("At least one feature definition is required");
+      throw new Error('At least one feature definition is required');
     }
 
     // Validate record identifier and event time features
     const featureNames = featureStore.featureDefinitions.map(f => f.featureName);
-    
+
     if (!featureNames.includes(featureStore.recordIdentifierFeatureName)) {
-      throw new Error("Record identifier feature must be defined in feature definitions");
+      throw new Error('Record identifier feature must be defined in feature definitions');
     }
 
     if (!featureNames.includes(featureStore.eventTimeFeatureName)) {
-      throw new Error("Event time feature must be defined in feature definitions");
+      throw new Error('Event time feature must be defined in feature definitions');
     }
 
     // Validate offline store configuration
     if (featureStore.offlineStoreConfig) {
       if (!featureStore.offlineStoreConfig.s3StorageConfig.s3Uri) {
-        throw new Error("S3 URI is required for offline store configuration");
+        throw new Error('S3 URI is required for offline store configuration');
       }
     }
 
@@ -273,10 +288,12 @@ export class MLService extends BaseResource {
       if (!feature.featureName || feature.featureName.trim().length === 0) {
         throw new Error(`Feature definition ${index} must have a name`);
       }
-      
+
       const nameRegex = /^[a-zA-Z0-9_-]+$/;
       if (!nameRegex.test(feature.featureName)) {
-        throw new Error(`Feature name ${feature.featureName} can only contain alphanumeric characters, hyphens, and underscores`);
+        throw new Error(
+          `Feature name ${feature.featureName} can only contain alphanumeric characters, hyphens, and underscores`
+        );
       }
     });
   }
@@ -305,7 +322,7 @@ export class MLService extends BaseResource {
     // Validate SageMaker-specific configurations
     if (config.serviceType.startsWith('sagemaker-')) {
       if (config.security?.roleArn && !config.security.roleArn.includes('arn:aws:iam::')) {
-        throw new Error("AWS role ARN must be a valid IAM role ARN");
+        throw new Error('AWS role ARN must be a valid IAM role ARN');
       }
     }
 
@@ -323,7 +340,7 @@ export class MLService extends BaseResource {
     // Validate Azure ML-specific configurations
     if (config.serviceType.startsWith('azure-ml-')) {
       if (config.metadata?.resourceGroupName && config.metadata.resourceGroupName.length > 90) {
-        throw new Error("Azure resource group name cannot exceed 90 characters");
+        throw new Error('Azure resource group name cannot exceed 90 characters');
       }
     }
   }
@@ -334,8 +351,13 @@ export class MLService extends BaseResource {
   private validateGcpConfig(config: MLConfig): void {
     // Validate Vertex AI-specific configurations
     if (config.serviceType.startsWith('vertex-ai-')) {
-      if (config.metadata?.projectId && !config.metadata.projectId.match(/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/)) {
-        throw new Error("GCP project ID must be 6-30 characters, start with a letter, and contain only lowercase letters, numbers, and hyphens");
+      if (
+        config.metadata?.projectId &&
+        !config.metadata.projectId.match(/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/)
+      ) {
+        throw new Error(
+          'GCP project ID must be 6-30 characters, start with a letter, and contain only lowercase letters, numbers, and hyphens'
+        );
       }
     }
   }

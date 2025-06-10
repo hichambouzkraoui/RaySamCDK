@@ -5,7 +5,7 @@
  * for load balancer abstractions across cloud providers.
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for Load Balancers (ALB, Azure Load Balancer, Cloud Load Balancing)
@@ -83,23 +83,23 @@ export interface LoadBalancerConfig extends BaseResourceConfig {
  */
 export enum LoadBalancerType {
   /** Application Load Balancer (Layer 7) */
-  APPLICATION = "application",
+  APPLICATION = 'application',
   /** Network Load Balancer (Layer 4) */
-  NETWORK = "network",
+  NETWORK = 'network',
   /** Classic Load Balancer */
-  CLASSIC = "classic",
+  CLASSIC = 'classic',
   /** Gateway Load Balancer */
-  GATEWAY = "gateway",
+  GATEWAY = 'gateway',
   /** Azure Load Balancer */
-  AZURE_LOAD_BALANCER = "azure-load-balancer",
+  AZURE_LOAD_BALANCER = 'azure-load-balancer',
   /** Azure Application Gateway */
-  AZURE_APPLICATION_GATEWAY = "azure-application-gateway",
+  AZURE_APPLICATION_GATEWAY = 'azure-application-gateway',
   /** GCP HTTP(S) Load Balancer */
-  GCP_HTTP_LOAD_BALANCER = "gcp-http-load-balancer",
+  GCP_HTTP_LOAD_BALANCER = 'gcp-http-load-balancer',
   /** GCP TCP/UDP Load Balancer */
-  GCP_NETWORK_LOAD_BALANCER = "gcp-network-load-balancer",
+  GCP_NETWORK_LOAD_BALANCER = 'gcp-network-load-balancer',
   /** GCP Internal Load Balancer */
-  GCP_INTERNAL_LOAD_BALANCER = "gcp-internal-load-balancer"
+  GCP_INTERNAL_LOAD_BALANCER = 'gcp-internal-load-balancer',
 }
 
 /**
@@ -107,9 +107,9 @@ export enum LoadBalancerType {
  */
 export enum LoadBalancerScheme {
   /** Internet-facing load balancer */
-  INTERNET_FACING = "internet-facing",
+  INTERNET_FACING = 'internet-facing',
   /** Internal load balancer */
-  INTERNAL = "internal"
+  INTERNAL = 'internal',
 }
 
 /**
@@ -117,11 +117,11 @@ export enum LoadBalancerScheme {
  */
 export enum IpAddressType {
   /** IPv4 addresses */
-  IPV4 = "ipv4",
+  IPV4 = 'ipv4',
   /** Dual stack (IPv4 and IPv6) */
-  DUALSTACK = "dualstack",
+  DUALSTACK = 'dualstack',
   /** IPv6 addresses */
-  IPV6 = "ipv6"
+  IPV6 = 'ipv6',
 }
 
 /**
@@ -154,13 +154,13 @@ export interface ListenerConfig {
  * Listener protocols
  */
 export enum ListenerProtocol {
-  HTTP = "HTTP",
-  HTTPS = "HTTPS",
-  TCP = "TCP",
-  TLS = "TLS",
-  UDP = "UDP",
-  TCP_UDP = "TCP_UDP",
-  GENEVE = "GENEVE"
+  HTTP = 'HTTP',
+  HTTPS = 'HTTPS',
+  TCP = 'TCP',
+  TLS = 'TLS',
+  UDP = 'UDP',
+  TCP_UDP = 'TCP_UDP',
+  GENEVE = 'GENEVE',
 }
 
 /**
@@ -196,11 +196,11 @@ export interface ListenerAction {
  * Listener action types
  */
 export enum ListenerActionType {
-  FORWARD = "forward",
-  REDIRECT = "redirect",
-  FIXED_RESPONSE = "fixed-response",
-  AUTHENTICATE_OIDC = "authenticate-oidc",
-  AUTHENTICATE_COGNITO = "authenticate-cognito"
+  FORWARD = 'forward',
+  REDIRECT = 'redirect',
+  FIXED_RESPONSE = 'fixed-response',
+  AUTHENTICATE_OIDC = 'authenticate-oidc',
+  AUTHENTICATE_COGNITO = 'authenticate-cognito',
 }
 
 /**
@@ -263,8 +263,8 @@ export interface RedirectConfig {
  * Redirect status codes
  */
 export enum RedirectStatusCode {
-  HTTP_301 = "HTTP_301",
-  HTTP_302 = "HTTP_302"
+  HTTP_301 = 'HTTP_301',
+  HTTP_302 = 'HTTP_302',
 }
 
 /**
@@ -355,9 +355,9 @@ export interface AuthenticateCognitoConfig {
  * Authenticate actions
  */
 export enum AuthenticateAction {
-  DENY = "deny",
-  ALLOW = "allow",
-  AUTHENTICATE = "authenticate"
+  DENY = 'deny',
+  ALLOW = 'allow',
+  AUTHENTICATE = 'authenticate',
 }
 
 /**
@@ -407,12 +407,12 @@ export interface RuleCondition {
  * Rule condition fields
  */
 export enum RuleConditionField {
-  HOST_HEADER = "host-header",
-  PATH_PATTERN = "path-pattern",
-  HTTP_HEADER = "http-header",
-  HTTP_REQUEST_METHOD = "http-request-method",
-  QUERY_STRING = "query-string",
-  SOURCE_IP = "source-ip"
+  HOST_HEADER = 'host-header',
+  PATH_PATTERN = 'path-pattern',
+  HTTP_HEADER = 'http-header',
+  HTTP_REQUEST_METHOD = 'http-request-method',
+  QUERY_STRING = 'query-string',
+  SOURCE_IP = 'source-ip',
 }
 
 /**
@@ -520,26 +520,26 @@ export interface TargetGroupConfig {
  */
 export enum TargetType {
   /** Instance targets */
-  INSTANCE = "instance",
+  INSTANCE = 'instance',
   /** IP targets */
-  IP = "ip",
+  IP = 'ip',
   /** Lambda function targets */
-  LAMBDA = "lambda",
+  LAMBDA = 'lambda',
   /** Application Load Balancer targets */
-  ALB = "alb"
+  ALB = 'alb',
 }
 
 /**
  * Target group protocols
  */
 export enum TargetGroupProtocol {
-  HTTP = "HTTP",
-  HTTPS = "HTTPS",
-  TCP = "TCP",
-  TLS = "TLS",
-  UDP = "UDP",
-  TCP_UDP = "TCP_UDP",
-  GENEVE = "GENEVE"
+  HTTP = 'HTTP',
+  HTTPS = 'HTTPS',
+  TCP = 'TCP',
+  TLS = 'TLS',
+  UDP = 'UDP',
+  TCP_UDP = 'TCP_UDP',
+  GENEVE = 'GENEVE',
 }
 
 /**
@@ -617,11 +617,11 @@ export interface HealthCheckConfig {
  * Health check protocols
  */
 export enum HealthCheckProtocol {
-  HTTP = "HTTP",
-  HTTPS = "HTTPS",
-  TCP = "TCP",
-  TLS = "TLS",
-  UDP = "UDP"
+  HTTP = 'HTTP',
+  HTTPS = 'HTTPS',
+  TCP = 'TCP',
+  TLS = 'TLS',
+  UDP = 'UDP',
 }
 
 /**
@@ -777,34 +777,34 @@ export interface Backend {
  * Backend protocols
  */
 export enum BackendProtocol {
-  HTTP = "HTTP",
-  HTTPS = "HTTPS",
-  HTTP2 = "HTTP2",
-  TCP = "TCP",
-  SSL = "SSL",
-  UDP = "UDP"
+  HTTP = 'HTTP',
+  HTTPS = 'HTTPS',
+  HTTP2 = 'HTTP2',
+  TCP = 'TCP',
+  SSL = 'SSL',
+  UDP = 'UDP',
 }
 
 /**
  * Balancing modes
  */
 export enum BalancingMode {
-  UTILIZATION = "UTILIZATION",
-  RATE = "RATE",
-  CONNECTION = "CONNECTION"
+  UTILIZATION = 'UTILIZATION',
+  RATE = 'RATE',
+  CONNECTION = 'CONNECTION',
 }
 
 /**
  * Session affinity types
  */
 export enum SessionAffinity {
-  NONE = "NONE",
-  CLIENT_IP = "CLIENT_IP",
-  CLIENT_IP_PROTO = "CLIENT_IP_PROTO",
-  CLIENT_IP_PORT_PROTO = "CLIENT_IP_PORT_PROTO",
-  GENERATED_COOKIE = "GENERATED_COOKIE",
-  HEADER_FIELD = "HEADER_FIELD",
-  HTTP_COOKIE = "HTTP_COOKIE"
+  NONE = 'NONE',
+  CLIENT_IP = 'CLIENT_IP',
+  CLIENT_IP_PROTO = 'CLIENT_IP_PROTO',
+  CLIENT_IP_PORT_PROTO = 'CLIENT_IP_PORT_PROTO',
+  GENERATED_COOKIE = 'GENERATED_COOKIE',
+  HEADER_FIELD = 'HEADER_FIELD',
+  HTTP_COOKIE = 'HTTP_COOKIE',
 }
 
 /**
@@ -872,9 +872,9 @@ export interface CacheKeyPolicy {
  * Cache modes
  */
 export enum CacheMode {
-  USE_ORIGIN_HEADERS = "USE_ORIGIN_HEADERS",
-  FORCE_CACHE_ALL = "FORCE_CACHE_ALL",
-  CACHE_ALL_STATIC = "CACHE_ALL_STATIC"
+  USE_ORIGIN_HEADERS = 'USE_ORIGIN_HEADERS',
+  FORCE_CACHE_ALL = 'FORCE_CACHE_ALL',
+  CACHE_ALL_STATIC = 'CACHE_ALL_STATIC',
 }
 
 /**
@@ -1062,8 +1062,8 @@ export interface MetadataFilter {
  * Filter match criteria
  */
 export enum FilterMatchCriteria {
-  MATCH_ANY = "MATCH_ANY",
-  MATCH_ALL = "MATCH_ALL"
+  MATCH_ANY = 'MATCH_ANY',
+  MATCH_ALL = 'MATCH_ALL',
 }
 
 /**
@@ -1186,11 +1186,11 @@ export interface UrlRedirect {
  * Redirect response codes
  */
 export enum RedirectResponseCode {
-  MOVED_PERMANENTLY_DEFAULT = "MOVED_PERMANENTLY_DEFAULT",
-  FOUND = "FOUND",
-  SEE_OTHER = "SEE_OTHER",
-  TEMPORARY_REDIRECT = "TEMPORARY_REDIRECT",
-  PERMANENT_REDIRECT = "PERMANENT_REDIRECT"
+  MOVED_PERMANENTLY_DEFAULT = 'MOVED_PERMANENTLY_DEFAULT',
+  FOUND = 'FOUND',
+  SEE_OTHER = 'SEE_OTHER',
+  TEMPORARY_REDIRECT = 'TEMPORARY_REDIRECT',
+  PERMANENT_REDIRECT = 'PERMANENT_REDIRECT',
 }
 
 /**
@@ -1365,10 +1365,10 @@ export interface LoadBalancerOutput {
  * Load balancer states
  */
 export enum LoadBalancerState {
-  PROVISIONING = "provisioning",
-  ACTIVE = "active",
-  ACTIVE_IMPAIRED = "active_impaired",
-  FAILED = "failed"
+  PROVISIONING = 'provisioning',
+  ACTIVE = 'active',
+  ACTIVE_IMPAIRED = 'active_impaired',
+  FAILED = 'failed',
 }
 
 /**
@@ -1427,12 +1427,12 @@ export interface TargetOutput {
  * Target health statuses
  */
 export enum TargetHealthStatus {
-  INITIAL = "initial",
-  HEALTHY = "healthy",
-  UNHEALTHY = "unhealthy",
-  UNUSED = "unused",
-  DRAINING = "draining",
-  UNAVAILABLE = "unavailable"
+  INITIAL = 'initial',
+  HEALTHY = 'healthy',
+  UNHEALTHY = 'unhealthy',
+  UNUSED = 'unused',
+  DRAINING = 'draining',
+  UNAVAILABLE = 'unavailable',
 }
 
 /**
@@ -1508,18 +1508,18 @@ export const DEFAULT_LOAD_BALANCER_CONFIG: Partial<LoadBalancerConfig> = {
   healthCheck: {
     enabled: true,
     protocol: HealthCheckProtocol.HTTP,
-    port: "traffic-port",
-    path: "/health",
+    port: 'traffic-port',
+    path: '/health',
     intervalSeconds: 30,
     timeoutSeconds: 5,
     healthyThresholdCount: 2,
-    unhealthyThresholdCount: 2
+    unhealthyThresholdCount: 2,
   },
   accessLogging: {
-    enabled: false
+    enabled: false,
   },
   connectionDraining: {
     enabled: true,
-    timeoutSeconds: 300
-  }
+    timeoutSeconds: 300,
+  },
 };

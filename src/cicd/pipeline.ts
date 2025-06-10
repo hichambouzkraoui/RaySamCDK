@@ -1,19 +1,19 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
 import {
   PipelineConfig,
   PipelineOutput,
   PipelineServiceType,
-  DEFAULT_PIPELINE_CONFIG
-} from "./pipeline-config";
-import { AwsPipeline } from "./providers/aws-pipeline";
-import { AzurePipeline } from "./providers/azure-pipeline";
-import { GcpPipeline } from "./providers/gcp-pipeline";
+  DEFAULT_PIPELINE_CONFIG,
+} from './pipeline-config';
+import { AwsPipeline } from './providers/aws-pipeline';
+import { AzurePipeline } from './providers/azure-pipeline';
+import { GcpPipeline } from './providers/gcp-pipeline';
 
 /**
  * Multi-cloud CI/CD pipeline service
- * 
+ *
  * Provides unified CI/CD pipeline capabilities across AWS, Azure, and GCP:
  * - Build automation (CodeBuild, Azure Pipelines, Cloud Build)
  * - Deployment automation (CodeDeploy, Azure DevOps, Cloud Deploy)
@@ -32,15 +32,15 @@ export class Pipeline extends BaseResource {
       provider: config.provider,
       region: config.region,
       name: config.name,
-      tags: config.tags
+      tags: config.tags,
     };
-    
+
     super(scope, id, baseConfig);
-    
+
     // Merge with default configuration
     this.config = {
       ...DEFAULT_PIPELINE_CONFIG,
-      ...config
+      ...config,
     };
 
     // Validate configuration
@@ -99,30 +99,32 @@ export class Pipeline extends BaseResource {
   private validatePipelineConfig(config: PipelineConfig): void {
     // Validate required fields
     if (!config.pipelineName || config.pipelineName.trim().length === 0) {
-      throw new Error("Pipeline name is required");
+      throw new Error('Pipeline name is required');
     }
 
     if (!config.region || config.region.trim().length === 0) {
-      throw new Error("Region is required");
+      throw new Error('Region is required');
     }
 
     if (!config.pipelineType) {
-      throw new Error("Pipeline type is required");
+      throw new Error('Pipeline type is required');
     }
 
     if (!config.source) {
-      throw new Error("Source configuration is required");
+      throw new Error('Source configuration is required');
     }
 
     // Validate pipeline name format
     const namePattern = /^[a-zA-Z][a-zA-Z0-9-_]*$/;
     if (!namePattern.test(config.pipelineName)) {
-      throw new Error("Pipeline name must start with a letter and contain only letters, numbers, hyphens, and underscores");
+      throw new Error(
+        'Pipeline name must start with a letter and contain only letters, numbers, hyphens, and underscores'
+      );
     }
 
     // Validate pipeline name length
     if (config.pipelineName.length < 3 || config.pipelineName.length > 100) {
-      throw new Error("Pipeline name must be between 3 and 100 characters");
+      throw new Error('Pipeline name must be between 3 and 100 characters');
     }
 
     // Validate source configuration
@@ -170,31 +172,34 @@ export class Pipeline extends BaseResource {
    */
   private validateSourceConfig(source: any): void {
     if (!source.type) {
-      throw new Error("Source type is required");
+      throw new Error('Source type is required');
     }
 
     if (!source.repositoryUrl || source.repositoryUrl.trim().length === 0) {
-      throw new Error("Repository URL is required");
+      throw new Error('Repository URL is required');
     }
 
     // Validate repository URL format
     const urlPattern = /^https?:\/\/.+/;
     if (!urlPattern.test(source.repositoryUrl)) {
-      throw new Error("Repository URL must be a valid HTTP/HTTPS URL");
+      throw new Error('Repository URL must be a valid HTTP/HTTPS URL');
     }
 
     // Validate branch name if provided
     if (source.branch) {
       const branchPattern = /^[a-zA-Z0-9/_.-]+$/;
       if (!branchPattern.test(source.branch)) {
-        throw new Error("Branch name contains invalid characters");
+        throw new Error('Branch name contains invalid characters');
       }
     }
 
     // Validate webhook configuration
     if (source.webhook) {
-      if (source.webhook.enabled && (!source.webhook.events || source.webhook.events.length === 0)) {
-        throw new Error("Webhook events are required when webhook is enabled");
+      if (
+        source.webhook.enabled &&
+        (!source.webhook.events || source.webhook.events.length === 0)
+      ) {
+        throw new Error('Webhook events are required when webhook is enabled');
       }
     }
 
@@ -202,10 +207,10 @@ export class Pipeline extends BaseResource {
     if (source.polling) {
       if (source.polling.enabled) {
         if (!source.polling.intervalMinutes || source.polling.intervalMinutes < 1) {
-          throw new Error("Polling interval must be at least 1 minute");
+          throw new Error('Polling interval must be at least 1 minute');
         }
         if (source.polling.intervalMinutes > 1440) {
-          throw new Error("Polling interval cannot exceed 24 hours (1440 minutes)");
+          throw new Error('Polling interval cannot exceed 24 hours (1440 minutes)');
         }
       }
     }
@@ -219,7 +224,7 @@ export class Pipeline extends BaseResource {
     const awsServiceTypes = [
       PipelineServiceType.CODEBUILD,
       PipelineServiceType.CODEDEPLOY,
-      PipelineServiceType.CODEPIPELINE
+      PipelineServiceType.CODEPIPELINE,
     ];
 
     if (config.pipelineType && !awsServiceTypes.includes(config.pipelineType)) {
@@ -229,18 +234,21 @@ export class Pipeline extends BaseResource {
     // Validate CodeBuild-specific configuration
     if (config.pipelineType === PipelineServiceType.CODEBUILD && config.build) {
       if (!config.build.environment) {
-        throw new Error("Build environment is required for CodeBuild");
+        throw new Error('Build environment is required for CodeBuild');
       }
 
-      if (config.build.timeoutMinutes && (config.build.timeoutMinutes < 5 || config.build.timeoutMinutes > 480)) {
-        throw new Error("CodeBuild timeout must be between 5 and 480 minutes");
+      if (
+        config.build.timeoutMinutes &&
+        (config.build.timeoutMinutes < 5 || config.build.timeoutMinutes > 480)
+      ) {
+        throw new Error('CodeBuild timeout must be between 5 and 480 minutes');
       }
     }
 
     // Validate CodeDeploy-specific configuration
     if (config.pipelineType === PipelineServiceType.CODEDEPLOY && config.deploy) {
       if (!config.deploy.targets || config.deploy.targets.length === 0) {
-        throw new Error("Deploy targets are required for CodeDeploy");
+        throw new Error('Deploy targets are required for CodeDeploy');
       }
 
       config.deploy.targets.forEach((target, index) => {
@@ -258,7 +266,7 @@ export class Pipeline extends BaseResource {
       if (config.security.iam.serviceRole) {
         const roleArnPattern = /^arn:aws:iam::\d{12}:role\/.+$/;
         if (!roleArnPattern.test(config.security.iam.serviceRole)) {
-          throw new Error("Service role must be a valid IAM role ARN");
+          throw new Error('Service role must be a valid IAM role ARN');
         }
       }
     }
@@ -272,7 +280,7 @@ export class Pipeline extends BaseResource {
     const azureServiceTypes = [
       PipelineServiceType.AZURE_DEVOPS,
       PipelineServiceType.AZURE_PIPELINES,
-      PipelineServiceType.AZURE_BUILD
+      PipelineServiceType.AZURE_BUILD,
     ];
 
     if (config.pipelineType && !azureServiceTypes.includes(config.pipelineType)) {
@@ -281,21 +289,24 @@ export class Pipeline extends BaseResource {
 
     // Validate Azure DevOps-specific configuration
     if (config.pipelineType === PipelineServiceType.AZURE_DEVOPS) {
-      if (!config.source.repositoryUrl.includes('dev.azure.com') && !config.source.repositoryUrl.includes('visualstudio.com')) {
-        console.warn("Repository URL should be an Azure DevOps repository for optimal integration");
+      if (
+        !config.source.repositoryUrl.includes('dev.azure.com') &&
+        !config.source.repositoryUrl.includes('visualstudio.com')
+      ) {
+        console.warn('Repository URL should be an Azure DevOps repository for optimal integration');
       }
     }
 
     // Validate Azure Pipelines-specific configuration
     if (config.pipelineType === PipelineServiceType.AZURE_PIPELINES && config.build) {
       if (config.build.timeoutMinutes && config.build.timeoutMinutes > 360) {
-        throw new Error("Azure Pipelines timeout cannot exceed 360 minutes (6 hours)");
+        throw new Error('Azure Pipelines timeout cannot exceed 360 minutes (6 hours)');
       }
     }
 
     // Validate pipeline name for Azure
     if (config.pipelineName.length > 255) {
-      throw new Error("Azure pipeline name cannot exceed 255 characters");
+      throw new Error('Azure pipeline name cannot exceed 255 characters');
     }
   }
 
@@ -304,10 +315,7 @@ export class Pipeline extends BaseResource {
    */
   private validateGcpConfig(config: PipelineConfig): void {
     // Validate GCP service types
-    const gcpServiceTypes = [
-      PipelineServiceType.CLOUD_BUILD,
-      PipelineServiceType.CLOUD_DEPLOY
-    ];
+    const gcpServiceTypes = [PipelineServiceType.CLOUD_BUILD, PipelineServiceType.CLOUD_DEPLOY];
 
     if (config.pipelineType && !gcpServiceTypes.includes(config.pipelineType)) {
       throw new Error(`Pipeline type ${config.pipelineType} is not supported for GCP provider`);
@@ -316,13 +324,13 @@ export class Pipeline extends BaseResource {
     // Validate Cloud Build-specific configuration
     if (config.pipelineType === PipelineServiceType.CLOUD_BUILD && config.build) {
       if (config.build.timeoutMinutes && config.build.timeoutMinutes > 1440) {
-        throw new Error("Cloud Build timeout cannot exceed 1440 minutes (24 hours)");
+        throw new Error('Cloud Build timeout cannot exceed 1440 minutes (24 hours)');
       }
 
       // Validate build spec for Cloud Build
       if (config.build.buildSpec && !config.build.buildSpecFile) {
         if (!config.build.buildSpec.version) {
-          throw new Error("Build spec version is required for Cloud Build");
+          throw new Error('Build spec version is required for Cloud Build');
         }
       }
     }
@@ -331,7 +339,9 @@ export class Pipeline extends BaseResource {
     if (config.metadata?.projectId) {
       const projectIdPattern = /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/;
       if (!projectIdPattern.test(config.metadata.projectId)) {
-        throw new Error("GCP project ID must be 6-30 characters, start with lowercase letter, and contain only lowercase letters, numbers, and hyphens");
+        throw new Error(
+          'GCP project ID must be 6-30 characters, start with lowercase letter, and contain only lowercase letters, numbers, and hyphens'
+        );
       }
     }
   }
@@ -341,15 +351,15 @@ export class Pipeline extends BaseResource {
    */
   private validateBuildConfig(build: any): void {
     if (build.timeoutMinutes !== undefined && build.timeoutMinutes < 1) {
-      throw new Error("Build timeout must be at least 1 minute");
+      throw new Error('Build timeout must be at least 1 minute');
     }
 
     if (build.environment) {
       if (!build.environment.type) {
-        throw new Error("Build environment type is required");
+        throw new Error('Build environment type is required');
       }
       if (!build.environment.os) {
-        throw new Error("Build environment OS is required");
+        throw new Error('Build environment OS is required');
       }
     }
 
@@ -357,7 +367,7 @@ export class Pipeline extends BaseResource {
     if (build.environmentVariables) {
       Object.entries(build.environmentVariables).forEach(([key, value]: [string, any]) => {
         if (!key || key.trim().length === 0) {
-          throw new Error("Environment variable name cannot be empty");
+          throw new Error('Environment variable name cannot be empty');
         }
         if (!/^[A-Z_][A-Z0-9_]*$/i.test(key)) {
           throw new Error(`Environment variable name '${key}' contains invalid characters`);
@@ -371,7 +381,7 @@ export class Pipeline extends BaseResource {
     // Validate cache configuration
     if (build.cache) {
       if (build.cache.type === 'S3' && !build.cache.location) {
-        throw new Error("Cache location is required for S3 cache type");
+        throw new Error('Cache location is required for S3 cache type');
       }
     }
   }
@@ -381,11 +391,11 @@ export class Pipeline extends BaseResource {
    */
   private validateDeployConfig(deploy: any): void {
     if (!deploy.type) {
-      throw new Error("Deploy type is required");
+      throw new Error('Deploy type is required');
     }
 
     if (!deploy.targets || deploy.targets.length === 0) {
-      throw new Error("At least one deploy target is required");
+      throw new Error('At least one deploy target is required');
     }
 
     deploy.targets.forEach((target: any, index: number) => {
@@ -401,7 +411,7 @@ export class Pipeline extends BaseResource {
     });
 
     if (deploy.timeoutMinutes !== undefined && deploy.timeoutMinutes < 1) {
-      throw new Error("Deploy timeout must be at least 1 minute");
+      throw new Error('Deploy timeout must be at least 1 minute');
     }
 
     // Validate health checks
@@ -444,14 +454,14 @@ export class Pipeline extends BaseResource {
     if (test.coverage) {
       if (test.coverage.threshold !== undefined) {
         if (test.coverage.threshold < 0 || test.coverage.threshold > 100) {
-          throw new Error("Test coverage threshold must be between 0 and 100");
+          throw new Error('Test coverage threshold must be between 0 and 100');
         }
       }
     }
 
     if (test.parallelization) {
       if (test.parallelization.maxJobs !== undefined && test.parallelization.maxJobs < 1) {
-        throw new Error("Max parallel test jobs must be at least 1");
+        throw new Error('Max parallel test jobs must be at least 1');
       }
     }
   }
@@ -481,7 +491,9 @@ export class Pipeline extends BaseResource {
           throw new Error(`Environment variable name cannot be empty in environment '${env.name}'`);
         }
         if (!value || typeof value.value !== 'string') {
-          throw new Error(`Environment variable '${key}' must have a string value in environment '${env.name}'`);
+          throw new Error(
+            `Environment variable '${key}' must have a string value in environment '${env.name}'`
+          );
         }
       });
     }
@@ -490,10 +502,14 @@ export class Pipeline extends BaseResource {
     if (env.protectionRules) {
       env.protectionRules.forEach((rule: any, ruleIndex: number) => {
         if (!rule.type) {
-          throw new Error(`Protection rule type is required for rule at index ${ruleIndex} in environment '${env.name}'`);
+          throw new Error(
+            `Protection rule type is required for rule at index ${ruleIndex} in environment '${env.name}'`
+          );
         }
         if (!rule.configuration) {
-          throw new Error(`Protection rule configuration is required for rule at index ${ruleIndex} in environment '${env.name}'`);
+          throw new Error(
+            `Protection rule configuration is required for rule at index ${ruleIndex} in environment '${env.name}'`
+          );
         }
       });
     }
@@ -518,7 +534,7 @@ export class Pipeline extends BaseResource {
     // Validate secrets configuration
     if (security.secrets) {
       if (!security.secrets.provider) {
-        throw new Error("Secrets provider is required");
+        throw new Error('Secrets provider is required');
       }
     }
 
@@ -526,13 +542,16 @@ export class Pipeline extends BaseResource {
     if (security.network) {
       if (security.network.vpc) {
         if (!security.network.vpc.vpcId) {
-          throw new Error("VPC ID is required for VPC configuration");
+          throw new Error('VPC ID is required for VPC configuration');
         }
         if (!security.network.vpc.subnetIds || security.network.vpc.subnetIds.length === 0) {
-          throw new Error("At least one subnet ID is required for VPC configuration");
+          throw new Error('At least one subnet ID is required for VPC configuration');
         }
-        if (!security.network.vpc.securityGroupIds || security.network.vpc.securityGroupIds.length === 0) {
-          throw new Error("At least one security group ID is required for VPC configuration");
+        if (
+          !security.network.vpc.securityGroupIds ||
+          security.network.vpc.securityGroupIds.length === 0
+        ) {
+          throw new Error('At least one security group ID is required for VPC configuration');
         }
       }
     }
@@ -640,7 +659,11 @@ export class Pipeline extends BaseResource {
   /**
    * Approve manual approval
    */
-  public async approveManualApproval(approvalToken: string, result: 'Approved' | 'Rejected', summary?: string): Promise<void> {
+  public async approveManualApproval(
+    approvalToken: string,
+    result: 'Approved' | 'Rejected',
+    summary?: string
+  ): Promise<void> {
     return this.providerPipeline.approveManualApproval(approvalToken, result, summary);
   }
 

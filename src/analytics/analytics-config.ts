@@ -1,6 +1,6 @@
 /**
  * Multi-Cloud CDK Library - Analytics Configuration
- * 
+ *
  * This file defines the configuration interfaces and types
  * for analytics services across cloud providers:
  * - AWS: Redshift, Athena, EMR, Kinesis, QuickSight
@@ -8,7 +8,7 @@
  * - GCP: BigQuery, Dataflow, Dataproc, Pub/Sub, Looker
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for Analytics Services
@@ -16,58 +16,58 @@ import { BaseResourceConfig } from "../core/types";
 export interface AnalyticsConfig extends BaseResourceConfig {
   /** Analytics service type */
   analyticsType: AnalyticsServiceType;
-  
+
   /** Analytics service name */
   serviceName: string;
-  
+
   /** Description of the analytics service */
   description?: string;
-  
+
   /** Data warehouse configuration */
   dataWarehouse?: DataWarehouseConfig;
-  
+
   /** Data processing configuration */
   dataProcessing?: DataProcessingConfig;
-  
+
   /** Streaming analytics configuration */
   streaming?: StreamingAnalyticsConfig;
-  
+
   /** Business intelligence configuration */
   businessIntelligence?: BusinessIntelligenceConfig;
-  
+
   /** Data lake configuration */
   dataLake?: DataLakeConfig;
-  
+
   /** ETL/ELT configuration */
   etl?: EtlConfig;
-  
+
   /** Machine learning configuration */
   machineLearning?: MachineLearningConfig;
-  
+
   /** Security and access control */
   security?: AnalyticsSecurityConfig;
-  
+
   /** Performance and scaling configuration */
   performance?: AnalyticsPerformanceConfig;
-  
+
   /** Cost optimization configuration */
   costOptimization?: AnalyticsCostOptimizationConfig;
-  
+
   /** Monitoring and logging configuration */
   monitoring?: AnalyticsMonitoringConfig;
-  
+
   /** Data governance configuration */
   dataGovernance?: DataGovernanceConfig;
-  
+
   /** Integration configuration */
   integrations?: AnalyticsIntegrationConfig;
-  
+
   /** Backup and disaster recovery */
   backup?: AnalyticsBackupConfig;
-  
+
   /** Network configuration */
   networking?: AnalyticsNetworkingConfig;
-  
+
   /** Metadata configuration */
   metadata?: Record<string, string>;
 }
@@ -77,46 +77,46 @@ export interface AnalyticsConfig extends BaseResourceConfig {
  */
 export enum AnalyticsServiceType {
   // Data Warehouse
-  DATA_WAREHOUSE = "data-warehouse",
-  REDSHIFT = "redshift",
-  SYNAPSE_ANALYTICS = "synapse-analytics",
-  BIGQUERY = "bigquery",
-  
+  DATA_WAREHOUSE = 'data-warehouse',
+  REDSHIFT = 'redshift',
+  SYNAPSE_ANALYTICS = 'synapse-analytics',
+  BIGQUERY = 'bigquery',
+
   // Data Processing
-  DATA_PROCESSING = "data-processing",
-  EMR = "emr",
-  HDINSIGHT = "hdinsight",
-  DATAPROC = "dataproc",
-  
+  DATA_PROCESSING = 'data-processing',
+  EMR = 'emr',
+  HDINSIGHT = 'hdinsight',
+  DATAPROC = 'dataproc',
+
   // Streaming Analytics
-  STREAMING_ANALYTICS = "streaming-analytics",
-  KINESIS = "kinesis",
-  STREAM_ANALYTICS = "stream-analytics",
-  DATAFLOW = "dataflow",
-  
+  STREAMING_ANALYTICS = 'streaming-analytics',
+  KINESIS = 'kinesis',
+  STREAM_ANALYTICS = 'stream-analytics',
+  DATAFLOW = 'dataflow',
+
   // Business Intelligence
-  BUSINESS_INTELLIGENCE = "business-intelligence",
-  QUICKSIGHT = "quicksight",
-  POWER_BI = "power-bi",
-  LOOKER = "looker",
-  
+  BUSINESS_INTELLIGENCE = 'business-intelligence',
+  QUICKSIGHT = 'quicksight',
+  POWER_BI = 'power-bi',
+  LOOKER = 'looker',
+
   // Data Lake
-  DATA_LAKE = "data-lake",
-  LAKE_FORMATION = "lake-formation",
-  DATA_LAKE_ANALYTICS = "data-lake-analytics",
-  DATA_LAKE_STORE = "data-lake-store",
-  
+  DATA_LAKE = 'data-lake',
+  LAKE_FORMATION = 'lake-formation',
+  DATA_LAKE_ANALYTICS = 'data-lake-analytics',
+  DATA_LAKE_STORE = 'data-lake-store',
+
   // ETL/ELT
-  ETL = "etl",
-  GLUE = "glue",
-  DATA_FACTORY = "data-factory",
-  DATAPREP = "dataprep",
-  
+  ETL = 'etl',
+  GLUE = 'glue',
+  DATA_FACTORY = 'data-factory',
+  DATAPREP = 'dataprep',
+
   // Query Engine
-  QUERY_ENGINE = "query-engine",
-  ATHENA = "athena",
-  SYNAPSE_SQL = "synapse-sql",
-  BIGQUERY_SQL = "bigquery-sql"
+  QUERY_ENGINE = 'query-engine',
+  ATHENA = 'athena',
+  SYNAPSE_SQL = 'synapse-sql',
+  BIGQUERY_SQL = 'bigquery-sql',
 }
 
 /**
@@ -131,22 +131,22 @@ export interface DataWarehouseConfig {
 
   /** Number of nodes */
   numberOfNodes?: number;
-  
+
   /** Database configuration */
   database?: DataWarehouseDatabaseConfig;
-  
+
   /** Storage configuration */
   storage?: DataWarehouseStorageConfig;
-  
+
   /** Compute configuration */
   compute?: DataWarehouseComputeConfig;
-  
+
   /** Scaling configuration */
   scaling?: DataWarehouseScalingConfig;
-  
+
   /** Maintenance configuration */
   maintenance?: DataWarehouseMaintenanceConfig;
-  
+
   /** Snapshot configuration */
   snapshots?: DataWarehouseSnapshotConfig;
 }
@@ -157,40 +157,40 @@ export interface DataWarehouseConfig {
 export interface DataWarehouseClusterConfig {
   /** Cluster identifier */
   clusterIdentifier: string;
-  
+
   /** Cluster type */
   clusterType: DataWarehouseClusterType;
-  
+
   /** Cluster version */
   version?: string;
-  
+
   /** Cluster parameter group */
   parameterGroup?: string;
-  
+
   /** Cluster subnet group */
   subnetGroup?: string;
-  
+
   /** VPC security groups */
   vpcSecurityGroups?: string[];
-  
+
   /** Publicly accessible */
   publiclyAccessible?: boolean;
-  
+
   /** Availability zone */
   availabilityZone?: string;
-  
+
   /** Preferred maintenance window */
   preferredMaintenanceWindow?: string;
-  
+
   /** Automated snapshot retention period */
   automatedSnapshotRetentionPeriod?: number;
-  
+
   /** Manual snapshot retention period */
   manualSnapshotRetentionPeriod?: number;
-  
+
   /** Port */
   port?: number;
-  
+
   /** Enhanced VPC routing */
   enhancedVpcRouting?: boolean;
 }
@@ -199,8 +199,8 @@ export interface DataWarehouseClusterConfig {
  * Data warehouse cluster types
  */
 export enum DataWarehouseClusterType {
-  SINGLE_NODE = "single-node",
-  MULTI_NODE = "multi-node"
+  SINGLE_NODE = 'single-node',
+  MULTI_NODE = 'multi-node',
 }
 
 /**
@@ -209,28 +209,28 @@ export enum DataWarehouseClusterType {
 export interface DataWarehouseDatabaseConfig {
   /** Database name */
   databaseName: string;
-  
+
   /** Master username */
   masterUsername: string;
-  
+
   /** Master password */
   masterPassword?: string;
-  
+
   /** Character set */
   characterSet?: string;
-  
+
   /** Collation */
   collation?: string;
-  
+
   /** Initial database size */
   initialSize?: number;
-  
+
   /** Max database size */
   maxSize?: number;
-  
+
   /** Service objective */
   serviceObjective?: string;
-  
+
   /** Edition */
   edition?: string;
 }
@@ -241,22 +241,22 @@ export interface DataWarehouseDatabaseConfig {
 export interface DataWarehouseStorageConfig {
   /** Storage type */
   storageType: DataWarehouseStorageType;
-  
+
   /** Storage size in GB */
   storageSizeGb?: number;
-  
+
   /** Storage encrypted */
   encrypted?: boolean;
-  
+
   /** KMS key ID */
   kmsKeyId?: string;
-  
+
   /** Compression */
   compression?: DataWarehouseCompressionType;
-  
+
   /** Distribution style */
   distributionStyle?: DataWarehouseDistributionStyle;
-  
+
   /** Sort keys */
   sortKeys?: string[];
 }
@@ -265,31 +265,31 @@ export interface DataWarehouseStorageConfig {
  * Data warehouse storage types
  */
 export enum DataWarehouseStorageType {
-  STANDARD = "standard",
-  SSD = "ssd",
-  PREMIUM = "premium",
-  COLUMNAR = "columnar"
+  STANDARD = 'standard',
+  SSD = 'ssd',
+  PREMIUM = 'premium',
+  COLUMNAR = 'columnar',
 }
 
 /**
  * Data warehouse compression types
  */
 export enum DataWarehouseCompressionType {
-  NONE = "none",
-  GZIP = "gzip",
-  LZO = "lzo",
-  SNAPPY = "snappy",
-  ZSTD = "zstd"
+  NONE = 'none',
+  GZIP = 'gzip',
+  LZO = 'lzo',
+  SNAPPY = 'snappy',
+  ZSTD = 'zstd',
 }
 
 /**
  * Data warehouse distribution styles
  */
 export enum DataWarehouseDistributionStyle {
-  EVEN = "even",
-  KEY = "key",
-  ALL = "all",
-  AUTO = "auto"
+  EVEN = 'even',
+  KEY = 'key',
+  ALL = 'all',
+  AUTO = 'auto',
 }
 
 /**
@@ -298,25 +298,25 @@ export enum DataWarehouseDistributionStyle {
 export interface DataWarehouseComputeConfig {
   /** Compute units */
   computeUnits?: number;
-  
+
   /** Max compute units */
   maxComputeUnits?: number;
-  
+
   /** Min compute units */
   minComputeUnits?: number;
-  
+
   /** Auto pause */
   autoPause?: boolean;
-  
+
   /** Auto pause delay */
   autoPauseDelay?: number;
-  
+
   /** Auto resume */
   autoResume?: boolean;
-  
+
   /** Concurrency scaling */
   concurrencyScaling?: boolean;
-  
+
   /** Max concurrency scaling clusters */
   maxConcurrencyScalingClusters?: number;
 }
@@ -327,22 +327,22 @@ export interface DataWarehouseComputeConfig {
 export interface DataWarehouseScalingConfig {
   /** Auto scaling enabled */
   autoScalingEnabled?: boolean;
-  
+
   /** Min capacity */
   minCapacity?: number;
-  
+
   /** Max capacity */
   maxCapacity?: number;
-  
+
   /** Target utilization */
   targetUtilization?: number;
-  
+
   /** Scale out cooldown */
   scaleOutCooldown?: number;
-  
+
   /** Scale in cooldown */
   scaleInCooldown?: number;
-  
+
   /** Scaling policy */
   scalingPolicy?: DataWarehouseScalingPolicy;
 }
@@ -351,9 +351,9 @@ export interface DataWarehouseScalingConfig {
  * Data warehouse scaling policies
  */
 export enum DataWarehouseScalingPolicy {
-  TARGET_TRACKING = "target-tracking",
-  STEP_SCALING = "step-scaling",
-  SIMPLE_SCALING = "simple-scaling"
+  TARGET_TRACKING = 'target-tracking',
+  STEP_SCALING = 'step-scaling',
+  SIMPLE_SCALING = 'simple-scaling',
 }
 
 /**
@@ -362,19 +362,19 @@ export enum DataWarehouseScalingPolicy {
 export interface DataWarehouseMaintenanceConfig {
   /** Maintenance window */
   maintenanceWindow?: string;
-  
+
   /** Allow version upgrade */
   allowVersionUpgrade?: boolean;
-  
+
   /** Auto minor version upgrade */
   autoMinorVersionUpgrade?: boolean;
-  
+
   /** Backup retention period */
   backupRetentionPeriod?: number;
-  
+
   /** Backup window */
   backupWindow?: string;
-  
+
   /** Delete automated backups */
   deleteAutomatedBackups?: boolean;
 }
@@ -385,19 +385,19 @@ export interface DataWarehouseMaintenanceConfig {
 export interface DataWarehouseSnapshotConfig {
   /** Snapshot identifier prefix */
   snapshotIdentifierPrefix?: string;
-  
+
   /** Snapshot retention period */
   retentionPeriod?: number;
-  
+
   /** Snapshot schedule */
   schedule?: string;
-  
+
   /** Copy tags to snapshot */
   copyTagsToSnapshot?: boolean;
-  
+
   /** Final snapshot identifier */
   finalSnapshotIdentifier?: string;
-  
+
   /** Skip final snapshot */
   skipFinalSnapshot?: boolean;
 }
@@ -408,25 +408,25 @@ export interface DataWarehouseSnapshotConfig {
 export interface DataProcessingConfig {
   /** Cluster configuration */
   cluster?: DataProcessingClusterConfig;
-  
+
   /** Job configuration */
   jobs?: DataProcessingJobConfig[];
-  
+
   /** Notebook configuration */
   notebooks?: DataProcessingNotebookConfig;
-  
+
   /** Spark configuration */
   spark?: SparkConfig;
-  
+
   /** Hadoop configuration */
   hadoop?: HadoopConfig;
-  
+
   /** Applications */
   applications?: DataProcessingApplication[];
-  
+
   /** Bootstrap actions */
   bootstrapActions?: DataProcessingBootstrapAction[];
-  
+
   /** Steps */
   steps?: DataProcessingStep[];
 }
@@ -437,43 +437,43 @@ export interface DataProcessingConfig {
 export interface DataProcessingClusterConfig {
   /** Cluster name */
   clusterName: string;
-  
+
   /** Release label */
   releaseLabel?: string;
-  
+
   /** Service role */
   serviceRole?: string;
-  
+
   /** Job flow role */
   jobFlowRole?: string;
-  
+
   /** Auto scaling role */
   autoScalingRole?: string;
-  
+
   /** Scale down behavior */
   scaleDownBehavior?: DataProcessingScaleDownBehavior;
-  
+
   /** Custom AMI ID */
   customAmiId?: string;
-  
+
   /** EBS root volume size */
   ebsRootVolumeSize?: number;
-  
+
   /** Repo upgrade on boot */
   repoUpgradeOnBoot?: DataProcessingRepoUpgrade;
-  
+
   /** Additional info */
   additionalInfo?: string;
-  
+
   /** Log URI */
   logUri?: string;
-  
+
   /** Termination protected */
   terminationProtected?: boolean;
-  
+
   /** Keep job flow alive when no steps */
   keepJobFlowAliveWhenNoSteps?: boolean;
-  
+
   /** Visible to all users */
   visibleToAllUsers?: boolean;
 }
@@ -482,16 +482,16 @@ export interface DataProcessingClusterConfig {
  * Data processing scale down behaviors
  */
 export enum DataProcessingScaleDownBehavior {
-  TERMINATE_AT_INSTANCE_HOUR = "TERMINATE_AT_INSTANCE_HOUR",
-  TERMINATE_AT_TASK_COMPLETION = "TERMINATE_AT_TASK_COMPLETION"
+  TERMINATE_AT_INSTANCE_HOUR = 'TERMINATE_AT_INSTANCE_HOUR',
+  TERMINATE_AT_TASK_COMPLETION = 'TERMINATE_AT_TASK_COMPLETION',
 }
 
 /**
  * Data processing repo upgrade options
  */
 export enum DataProcessingRepoUpgrade {
-  SECURITY = "SECURITY",
-  NONE = "NONE"
+  SECURITY = 'SECURITY',
+  NONE = 'NONE',
 }
 
 /**
@@ -500,31 +500,31 @@ export enum DataProcessingRepoUpgrade {
 export interface DataProcessingJobConfig {
   /** Job name */
   jobName: string;
-  
+
   /** Job type */
   jobType: DataProcessingJobType;
-  
+
   /** Job definition */
   jobDefinition?: string;
-  
+
   /** Job parameters */
   parameters?: Record<string, any>;
-  
+
   /** Job timeout */
   timeout?: number;
-  
+
   /** Max retries */
   maxRetries?: number;
-  
+
   /** Job queue */
   jobQueue?: string;
-  
+
   /** Job role ARN */
   jobRoleArn?: string;
-  
+
   /** Container overrides */
   containerOverrides?: Record<string, any>;
-  
+
   /** Depends on */
   dependsOn?: DataProcessingJobDependency[];
 }
@@ -533,14 +533,14 @@ export interface DataProcessingJobConfig {
  * Data processing job types
  */
 export enum DataProcessingJobType {
-  SPARK = "spark",
-  HIVE = "hive",
-  PIG = "pig",
-  STREAMING = "streaming",
-  CUSTOM_JAR = "custom-jar",
-  PYTHON = "python",
-  SCALA = "scala",
-  R = "r"
+  SPARK = 'spark',
+  HIVE = 'hive',
+  PIG = 'pig',
+  STREAMING = 'streaming',
+  CUSTOM_JAR = 'custom-jar',
+  PYTHON = 'python',
+  SCALA = 'scala',
+  R = 'r',
 }
 
 /**
@@ -549,7 +549,7 @@ export enum DataProcessingJobType {
 export interface DataProcessingJobDependency {
   /** Job ID */
   jobId: string;
-  
+
   /** Dependency type */
   type?: DataProcessingJobDependencyType;
 }
@@ -558,8 +558,8 @@ export interface DataProcessingJobDependency {
  * Data processing job dependency types
  */
 export enum DataProcessingJobDependencyType {
-  N_TO_N = "N_TO_N",
-  SEQUENTIAL = "SEQUENTIAL"
+  N_TO_N = 'N_TO_N',
+  SEQUENTIAL = 'SEQUENTIAL',
 }
 
 /**
@@ -568,28 +568,28 @@ export enum DataProcessingJobDependencyType {
 export interface DataProcessingNotebookConfig {
   /** Notebook name */
   notebookName?: string;
-  
+
   /** Notebook instance type */
   instanceType?: string;
-  
+
   /** Notebook role ARN */
   roleArn?: string;
-  
+
   /** Notebook lifecycle config */
   lifecycleConfigName?: string;
-  
+
   /** Default code repository */
   defaultCodeRepository?: string;
-  
+
   /** Additional code repositories */
   additionalCodeRepositories?: string[];
-  
+
   /** Volume size in GB */
   volumeSizeInGb?: number;
-  
+
   /** Direct internet access */
   directInternetAccess?: boolean;
-  
+
   /** Root access */
   rootAccess?: boolean;
 }
@@ -600,28 +600,28 @@ export interface DataProcessingNotebookConfig {
 export interface SparkConfig {
   /** Spark version */
   version?: string;
-  
+
   /** Spark configuration properties */
   properties?: Record<string, string>;
-  
+
   /** Spark submit parameters */
   submitParameters?: string[];
-  
+
   /** Driver memory */
   driverMemory?: string;
-  
+
   /** Driver cores */
   driverCores?: number;
-  
+
   /** Executor memory */
   executorMemory?: string;
-  
+
   /** Executor cores */
   executorCores?: number;
-  
+
   /** Number of executors */
   numExecutors?: number;
-  
+
   /** Dynamic allocation */
   dynamicAllocation?: SparkDynamicAllocationConfig;
 }
@@ -632,16 +632,16 @@ export interface SparkConfig {
 export interface SparkDynamicAllocationConfig {
   /** Enabled */
   enabled?: boolean;
-  
+
   /** Min executors */
   minExecutors?: number;
-  
+
   /** Max executors */
   maxExecutors?: number;
-  
+
   /** Initial executors */
   initialExecutors?: number;
-  
+
   /** Target executors */
   targetExecutors?: number;
 }
@@ -652,16 +652,16 @@ export interface SparkDynamicAllocationConfig {
 export interface HadoopConfig {
   /** Hadoop version */
   version?: string;
-  
+
   /** Hadoop configuration properties */
   properties?: Record<string, string>;
-  
+
   /** HDFS configuration */
   hdfs?: HdfsConfig;
-  
+
   /** YARN configuration */
   yarn?: YarnConfig;
-  
+
   /** MapReduce configuration */
   mapReduce?: MapReduceConfig;
 }
@@ -672,13 +672,13 @@ export interface HadoopConfig {
 export interface HdfsConfig {
   /** Replication factor */
   replicationFactor?: number;
-  
+
   /** Block size */
   blockSize?: number;
-  
+
   /** Name node heap size */
   nameNodeHeapSize?: string;
-  
+
   /** Data node heap size */
   dataNodeHeapSize?: string;
 }
@@ -689,13 +689,13 @@ export interface HdfsConfig {
 export interface YarnConfig {
   /** Resource manager heap size */
   resourceManagerHeapSize?: string;
-  
+
   /** Node manager heap size */
   nodeManagerHeapSize?: string;
-  
+
   /** Container memory */
   containerMemory?: string;
-  
+
   /** Container cores */
   containerCores?: number;
 }
@@ -706,13 +706,13 @@ export interface YarnConfig {
 export interface MapReduceConfig {
   /** Map memory */
   mapMemory?: string;
-  
+
   /** Reduce memory */
   reduceMemory?: string;
-  
+
   /** Map java opts */
   mapJavaOpts?: string;
-  
+
   /** Reduce java opts */
   reduceJavaOpts?: string;
 }
@@ -723,13 +723,13 @@ export interface MapReduceConfig {
 export interface DataProcessingApplication {
   /** Application name */
   name: string;
-  
+
   /** Application version */
   version?: string;
-  
+
   /** Application arguments */
   args?: string[];
-  
+
   /** Additional info */
   additionalInfo?: Record<string, string>;
 }
@@ -740,7 +740,7 @@ export interface DataProcessingApplication {
 export interface DataProcessingBootstrapAction {
   /** Action name */
   name: string;
-  
+
   /** Script bootstrap action */
   scriptBootstrapAction?: DataProcessingScriptBootstrapAction;
 }
@@ -751,7 +751,7 @@ export interface DataProcessingBootstrapAction {
 export interface DataProcessingScriptBootstrapAction {
   /** Path */
   path: string;
-  
+
   /** Args */
   args?: string[];
 }
@@ -762,10 +762,10 @@ export interface DataProcessingScriptBootstrapAction {
 export interface DataProcessingStep {
   /** Step name */
   name: string;
-  
+
   /** Action on failure */
   actionOnFailure?: DataProcessingStepActionOnFailure;
-  
+
   /** Hadoop JAR step */
   hadoopJarStep?: DataProcessingHadoopJarStep;
 }
@@ -774,10 +774,10 @@ export interface DataProcessingStep {
  * Data processing step action on failure
  */
 export enum DataProcessingStepActionOnFailure {
-  TERMINATE_JOB_FLOW = "TERMINATE_JOB_FLOW",
-  TERMINATE_CLUSTER = "TERMINATE_CLUSTER",
-  CANCEL_AND_WAIT = "CANCEL_AND_WAIT",
-  CONTINUE = "CONTINUE"
+  TERMINATE_JOB_FLOW = 'TERMINATE_JOB_FLOW',
+  TERMINATE_CLUSTER = 'TERMINATE_CLUSTER',
+  CANCEL_AND_WAIT = 'CANCEL_AND_WAIT',
+  CONTINUE = 'CONTINUE',
 }
 
 /**
@@ -786,13 +786,13 @@ export enum DataProcessingStepActionOnFailure {
 export interface DataProcessingHadoopJarStep {
   /** JAR */
   jar: string;
-  
+
   /** Main class */
   mainClass?: string;
-  
+
   /** Args */
   args?: string[];
-  
+
   /** Properties */
   properties?: Record<string, string>;
 }
@@ -850,10 +850,10 @@ export interface StreamConfig {
  * Stream types
  */
 export enum StreamType {
-  KINESIS_STREAM = "kinesis-stream",
-  KINESIS_FIREHOSE = "kinesis-firehose",
-  EVENT_HUB = "event-hub",
-  PUBSUB_TOPIC = "pubsub-topic"
+  KINESIS_STREAM = 'kinesis-stream',
+  KINESIS_FIREHOSE = 'kinesis-firehose',
+  EVENT_HUB = 'event-hub',
+  PUBSUB_TOPIC = 'pubsub-topic',
 }
 
 /**
@@ -871,8 +871,8 @@ export interface StreamEncryptionConfig {
  * Stream encryption types
  */
 export enum StreamEncryptionType {
-  NONE = "NONE",
-  KMS = "KMS"
+  NONE = 'NONE',
+  KMS = 'KMS',
 }
 
 /**
@@ -902,10 +902,10 @@ export interface StreamProcessingConfig {
  * Stream runtime environments
  */
 export enum StreamRuntimeEnvironment {
-  SQL_1_0 = "SQL-1_0",
-  FLINK_1_13 = "FLINK-1_13",
-  FLINK_1_15 = "FLINK-1_15",
-  SPARK_STREAMING = "SPARK_STREAMING"
+  SQL_1_0 = 'SQL-1_0',
+  FLINK_1_13 = 'FLINK-1_13',
+  FLINK_1_15 = 'FLINK-1_15',
+  SPARK_STREAMING = 'SPARK_STREAMING',
 }
 
 /**
@@ -923,8 +923,8 @@ export interface StreamApplicationCode {
  * Stream code content types
  */
 export enum StreamCodeContentType {
-  PLAINTEXT = "PLAINTEXT",
-  ZIPFILE = "ZIPFILE"
+  PLAINTEXT = 'PLAINTEXT',
+  ZIPFILE = 'ZIPFILE',
 }
 
 /**
@@ -1040,8 +1040,8 @@ export interface StreamCheckpointConfiguration {
  * Stream configuration types
  */
 export enum StreamConfigurationType {
-  DEFAULT = "DEFAULT",
-  CUSTOM = "CUSTOM"
+  DEFAULT = 'DEFAULT',
+  CUSTOM = 'CUSTOM',
 }
 
 /**
@@ -1062,20 +1062,20 @@ export interface StreamMonitoringConfiguration {
  * Stream log levels
  */
 export enum StreamLogLevel {
-  INFO = "INFO",
-  WARN = "WARN",
-  ERROR = "ERROR",
-  DEBUG = "DEBUG"
+  INFO = 'INFO',
+  WARN = 'WARN',
+  ERROR = 'ERROR',
+  DEBUG = 'DEBUG',
 }
 
 /**
  * Stream metrics levels
  */
 export enum StreamMetricsLevel {
-  APPLICATION = "APPLICATION",
-  TASK = "TASK",
-  OPERATOR = "OPERATOR",
-  PARALLELISM = "PARALLELISM"
+  APPLICATION = 'APPLICATION',
+  TASK = 'TASK',
+  OPERATOR = 'OPERATOR',
+  PARALLELISM = 'PARALLELISM',
 }
 
 /**
@@ -1204,8 +1204,8 @@ export interface StreamRecordFormat {
  * Stream record format types
  */
 export enum StreamRecordFormatType {
-  JSON = "JSON",
-  CSV = "CSV"
+  JSON = 'JSON',
+  CSV = 'CSV',
 }
 
 /**
@@ -1357,10 +1357,10 @@ export interface AnalyticsEncryptionConfig {
  * Analytics encryption types
  */
 export enum AnalyticsEncryptionType {
-  SERVER_SIDE = "server-side",
-  CLIENT_SIDE = "client-side",
-  KMS_MANAGED = "kms-managed",
-  CUSTOMER_MANAGED = "customer-managed"
+  SERVER_SIDE = 'server-side',
+  CLIENT_SIDE = 'client-side',
+  KMS_MANAGED = 'kms-managed',
+  CUSTOMER_MANAGED = 'customer-managed',
 }
 
 /**
@@ -1393,20 +1393,20 @@ export interface AnalyticsAccessControlConfig {
  * Analytics authentication methods
  */
 export enum AnalyticsAuthenticationMethod {
-  IAM = "iam",
-  ACTIVE_DIRECTORY = "active-directory",
-  OAUTH = "oauth",
-  SAML = "saml",
-  LDAP = "ldap"
+  IAM = 'iam',
+  ACTIVE_DIRECTORY = 'active-directory',
+  OAUTH = 'oauth',
+  SAML = 'saml',
+  LDAP = 'ldap',
 }
 
 /**
  * Analytics authorization methods
  */
 export enum AnalyticsAuthorizationMethod {
-  RBAC = "rbac",
-  ABAC = "abac",
-  ACL = "acl"
+  RBAC = 'rbac',
+  ABAC = 'abac',
+  ACL = 'acl',
 }
 
 /**
@@ -1510,10 +1510,10 @@ export interface AnalyticsIndexingConfig {
  * Analytics index types
  */
 export enum AnalyticsIndexType {
-  BTREE = "btree",
-  HASH = "hash",
-  BITMAP = "bitmap",
-  COLUMNSTORE = "columnstore"
+  BTREE = 'btree',
+  HASH = 'hash',
+  BITMAP = 'bitmap',
+  COLUMNSTORE = 'columnstore',
 }
 
 /**
@@ -1551,10 +1551,10 @@ export interface AnalyticsPartitioningConfig {
  * Analytics partition strategies
  */
 export enum AnalyticsPartitionStrategy {
-  RANGE = "range",
-  HASH = "hash",
-  LIST = "list",
-  TIME = "time"
+  RANGE = 'range',
+  HASH = 'hash',
+  LIST = 'list',
+  TIME = 'time',
 }
 
 /**
@@ -1912,30 +1912,30 @@ export const DEFAULT_ANALYTICS_CONFIG: Partial<AnalyticsConfig> = {
     queryOptimization: {
       queryCaching: true,
       resultCaching: true,
-      compression: true
-    }
+      compression: true,
+    },
   },
   security: {
     encryption: {
       enabled: true,
       type: AnalyticsEncryptionType.SERVER_SIDE,
       encryptionAtRest: true,
-      encryptionInTransit: true
+      encryptionInTransit: true,
     },
     accessControl: {
       enabled: true,
       authenticationMethod: AnalyticsAuthenticationMethod.IAM,
-      authorizationMethod: AnalyticsAuthorizationMethod.RBAC
-    }
+      authorizationMethod: AnalyticsAuthorizationMethod.RBAC,
+    },
   },
   monitoring: {
     enabled: true,
     metricsEnabled: true,
-    loggingEnabled: true
+    loggingEnabled: true,
   },
   costOptimization: {
     autoScaling: true,
     spotInstances: false,
-    reservedCapacity: false
-  }
+    reservedCapacity: false,
+  },
 };

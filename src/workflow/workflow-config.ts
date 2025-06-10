@@ -1,11 +1,11 @@
 /**
  * Multi-Cloud CDK Library - Workflow Configuration
- * 
+ *
  * This file defines the configuration interfaces and types
  * for workflow orchestration abstractions across cloud providers.
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for Workflow Orchestration (Step Functions, Logic Apps, Workflows)
@@ -13,49 +13,49 @@ import { BaseResourceConfig } from "../core/types";
 export interface WorkflowConfig extends BaseResourceConfig {
   /** Workflow name */
   workflowName: string;
-  
+
   /** Workflow description */
   description?: string;
-  
+
   /** Workflow type */
   workflowType: WorkflowType;
-  
+
   /** Workflow definition */
   definition: WorkflowDefinition;
-  
+
   /** Execution role ARN/ID */
   executionRole?: string;
-  
+
   /** Logging configuration */
   logging?: WorkflowLoggingConfig;
-  
+
   /** Tracing configuration */
   tracing?: WorkflowTracingConfig;
-  
+
   /** Environment variables */
   environmentVariables?: Record<string, string>;
-  
+
   /** Timeout configuration */
   timeout?: WorkflowTimeoutConfig;
-  
+
   /** Retry configuration */
   retry?: WorkflowRetryConfig;
-  
+
   /** Schedule configuration */
   schedule?: WorkflowScheduleConfig;
-  
+
   /** Input/Output configuration */
   inputOutput?: WorkflowInputOutputConfig;
-  
+
   /** Error handling configuration */
   errorHandling?: WorkflowErrorHandlingConfig;
-  
+
   /** Workflow state */
   state?: WorkflowState;
-  
+
   /** Workflow version */
   version?: string;
-  
+
   /** Workflow labels/tags */
   labels?: Record<string, string>;
 }
@@ -65,17 +65,17 @@ export interface WorkflowConfig extends BaseResourceConfig {
  */
 export enum WorkflowType {
   /** Standard workflow (long-running, exactly-once) */
-  STANDARD = "standard",
+  STANDARD = 'standard',
   /** Express workflow (short-running, at-least-once) */
-  EXPRESS = "express",
+  EXPRESS = 'express',
   /** Synchronous express workflow */
-  EXPRESS_SYNC = "express-sync",
+  EXPRESS_SYNC = 'express-sync',
   /** Logic app workflow */
-  LOGIC_APP = "logic-app",
+  LOGIC_APP = 'logic-app',
   /** Durable function workflow */
-  DURABLE_FUNCTION = "durable-function",
+  DURABLE_FUNCTION = 'durable-function',
   /** Cloud Composer DAG */
-  COMPOSER_DAG = "composer-dag"
+  COMPOSER_DAG = 'composer-dag',
 }
 
 /**
@@ -84,22 +84,22 @@ export enum WorkflowType {
 export interface WorkflowDefinition {
   /** Definition format */
   format: WorkflowDefinitionFormat;
-  
+
   /** Definition content */
   content: string | object;
-  
+
   /** Definition version */
   version?: string;
-  
+
   /** Start state/step */
   startAt?: string;
-  
+
   /** States/steps definition */
   states?: Record<string, WorkflowState>;
-  
+
   /** Comment */
   comment?: string;
-  
+
   /** Timeout seconds */
   timeoutSeconds?: number;
 }
@@ -109,13 +109,13 @@ export interface WorkflowDefinition {
  */
 export enum WorkflowDefinitionFormat {
   /** Amazon States Language (ASL) */
-  ASL = "asl",
+  ASL = 'asl',
   /** Azure Logic Apps definition */
-  LOGIC_APP_JSON = "logic-app-json",
+  LOGIC_APP_JSON = 'logic-app-json',
   /** Google Cloud Workflows YAML */
-  WORKFLOWS_YAML = "workflows-yaml",
+  WORKFLOWS_YAML = 'workflows-yaml',
   /** Airflow DAG Python */
-  AIRFLOW_PYTHON = "airflow-python"
+  AIRFLOW_PYTHON = 'airflow-python',
 }
 
 /**
@@ -124,61 +124,61 @@ export enum WorkflowDefinitionFormat {
 export interface WorkflowState {
   /** State type */
   type: WorkflowStateType;
-  
+
   /** State name */
   name?: string;
-  
+
   /** Next state */
   next?: string;
-  
+
   /** End state */
   end?: boolean;
-  
+
   /** Resource ARN/URI */
   resource?: string;
-  
+
   /** Parameters */
   parameters?: Record<string, any>;
-  
+
   /** Result path */
   resultPath?: string;
-  
+
   /** Input path */
   inputPath?: string;
-  
+
   /** Output path */
   outputPath?: string;
-  
+
   /** Retry configuration */
   retry?: WorkflowRetryConfig[];
-  
+
   /** Catch configuration */
   catch?: WorkflowCatchConfig[];
-  
+
   /** Timeout seconds */
   timeoutSeconds?: number;
-  
+
   /** Heartbeat seconds */
   heartbeatSeconds?: number;
-  
+
   /** Branches (for parallel states) */
   branches?: WorkflowBranch[];
-  
+
   /** Choices (for choice states) */
   choices?: WorkflowChoice[];
-  
+
   /** Default choice */
   default?: string;
-  
+
   /** Wait configuration */
   wait?: WorkflowWaitConfig;
-  
+
   /** Iterator (for map states) */
   iterator?: WorkflowDefinition;
-  
+
   /** Items path (for map states) */
   itemsPath?: string;
-  
+
   /** Max concurrency (for map states) */
   maxConcurrency?: number;
 }
@@ -187,14 +187,14 @@ export interface WorkflowState {
  * Workflow state types
  */
 export enum WorkflowStateType {
-  TASK = "Task",
-  PASS = "Pass",
-  FAIL = "Fail",
-  SUCCEED = "Succeed",
-  WAIT = "Wait",
-  CHOICE = "Choice",
-  PARALLEL = "Parallel",
-  MAP = "Map"
+  TASK = 'Task',
+  PASS = 'Pass',
+  FAIL = 'Fail',
+  SUCCEED = 'Succeed',
+  WAIT = 'Wait',
+  CHOICE = 'Choice',
+  PARALLEL = 'Parallel',
+  MAP = 'Map',
 }
 
 /**
@@ -203,10 +203,10 @@ export enum WorkflowStateType {
 export interface WorkflowBranch {
   /** Branch name */
   name?: string;
-  
+
   /** Start state */
   startAt: string;
-  
+
   /** States */
   states: Record<string, WorkflowState>;
 }
@@ -217,13 +217,13 @@ export interface WorkflowBranch {
 export interface WorkflowChoice {
   /** Variable to compare */
   variable: string;
-  
+
   /** Comparison operator */
   operator: WorkflowComparisonOperator;
-  
+
   /** Value to compare against */
   value: any;
-  
+
   /** Next state if condition is true */
   next: string;
 }
@@ -232,22 +232,22 @@ export interface WorkflowChoice {
  * Workflow comparison operators
  */
 export enum WorkflowComparisonOperator {
-  STRING_EQUALS = "StringEquals",
-  STRING_GREATER_THAN = "StringGreaterThan",
-  STRING_LESS_THAN = "StringLessThan",
-  NUMERIC_EQUALS = "NumericEquals",
-  NUMERIC_GREATER_THAN = "NumericGreaterThan",
-  NUMERIC_LESS_THAN = "NumericLessThan",
-  BOOLEAN_EQUALS = "BooleanEquals",
-  TIMESTAMP_EQUALS = "TimestampEquals",
-  TIMESTAMP_GREATER_THAN = "TimestampGreaterThan",
-  TIMESTAMP_LESS_THAN = "TimestampLessThan",
-  IS_NULL = "IsNull",
-  IS_PRESENT = "IsPresent",
-  IS_NUMERIC = "IsNumeric",
-  IS_STRING = "IsString",
-  IS_BOOLEAN = "IsBoolean",
-  IS_TIMESTAMP = "IsTimestamp"
+  STRING_EQUALS = 'StringEquals',
+  STRING_GREATER_THAN = 'StringGreaterThan',
+  STRING_LESS_THAN = 'StringLessThan',
+  NUMERIC_EQUALS = 'NumericEquals',
+  NUMERIC_GREATER_THAN = 'NumericGreaterThan',
+  NUMERIC_LESS_THAN = 'NumericLessThan',
+  BOOLEAN_EQUALS = 'BooleanEquals',
+  TIMESTAMP_EQUALS = 'TimestampEquals',
+  TIMESTAMP_GREATER_THAN = 'TimestampGreaterThan',
+  TIMESTAMP_LESS_THAN = 'TimestampLessThan',
+  IS_NULL = 'IsNull',
+  IS_PRESENT = 'IsPresent',
+  IS_NUMERIC = 'IsNumeric',
+  IS_STRING = 'IsString',
+  IS_BOOLEAN = 'IsBoolean',
+  IS_TIMESTAMP = 'IsTimestamp',
 }
 
 /**
@@ -256,16 +256,16 @@ export enum WorkflowComparisonOperator {
 export interface WorkflowWaitConfig {
   /** Wait type */
   type: WorkflowWaitType;
-  
+
   /** Seconds to wait */
   seconds?: number;
-  
+
   /** Timestamp to wait until */
   timestamp?: string;
-  
+
   /** Seconds path (JSONPath) */
   secondsPath?: string;
-  
+
   /** Timestamp path (JSONPath) */
   timestampPath?: string;
 }
@@ -274,10 +274,10 @@ export interface WorkflowWaitConfig {
  * Workflow wait types
  */
 export enum WorkflowWaitType {
-  SECONDS = "Seconds",
-  TIMESTAMP = "Timestamp",
-  SECONDS_PATH = "SecondsPath",
-  TIMESTAMP_PATH = "TimestampPath"
+  SECONDS = 'Seconds',
+  TIMESTAMP = 'Timestamp',
+  SECONDS_PATH = 'SecondsPath',
+  TIMESTAMP_PATH = 'TimestampPath',
 }
 
 /**
@@ -286,13 +286,13 @@ export enum WorkflowWaitType {
 export interface WorkflowRetryConfig {
   /** Error equals */
   errorEquals: string[];
-  
+
   /** Interval seconds */
   intervalSeconds?: number;
-  
+
   /** Max attempts */
   maxAttempts?: number;
-  
+
   /** Backoff rate */
   backoffRate?: number;
 }
@@ -303,10 +303,10 @@ export interface WorkflowRetryConfig {
 export interface WorkflowCatchConfig {
   /** Error equals */
   errorEquals: string[];
-  
+
   /** Next state */
   next: string;
-  
+
   /** Result path */
   resultPath?: string;
 }
@@ -317,16 +317,16 @@ export interface WorkflowCatchConfig {
 export interface WorkflowLoggingConfig {
   /** Logging enabled */
   enabled: boolean;
-  
+
   /** Log level */
   level?: WorkflowLogLevel;
-  
+
   /** Log group name */
   logGroup?: string;
-  
+
   /** Include execution data */
   includeExecutionData?: boolean;
-  
+
   /** Log destinations */
   destinations?: WorkflowLogDestination[];
 }
@@ -335,10 +335,10 @@ export interface WorkflowLoggingConfig {
  * Workflow log levels
  */
 export enum WorkflowLogLevel {
-  OFF = "OFF",
-  ALL = "ALL",
-  ERROR = "ERROR",
-  FATAL = "FATAL"
+  OFF = 'OFF',
+  ALL = 'ALL',
+  ERROR = 'ERROR',
+  FATAL = 'FATAL',
 }
 
 /**
@@ -347,7 +347,7 @@ export enum WorkflowLogLevel {
 export interface WorkflowLogDestination {
   /** Destination type */
   type: WorkflowLogDestinationType;
-  
+
   /** Destination ARN/URI */
   destination: string;
 }
@@ -356,9 +356,9 @@ export interface WorkflowLogDestination {
  * Workflow log destination types
  */
 export enum WorkflowLogDestinationType {
-  CLOUDWATCH_LOGS = "cloudwatch-logs",
-  AZURE_MONITOR = "azure-monitor",
-  CLOUD_LOGGING = "cloud-logging"
+  CLOUDWATCH_LOGS = 'cloudwatch-logs',
+  AZURE_MONITOR = 'azure-monitor',
+  CLOUD_LOGGING = 'cloud-logging',
 }
 
 /**
@@ -367,7 +367,7 @@ export enum WorkflowLogDestinationType {
 export interface WorkflowTracingConfig {
   /** Tracing enabled */
   enabled: boolean;
-  
+
   /** Tracing mode */
   mode?: WorkflowTracingMode;
 }
@@ -376,8 +376,8 @@ export interface WorkflowTracingConfig {
  * Workflow tracing modes
  */
 export enum WorkflowTracingMode {
-  ACTIVE = "Active",
-  PASS_THROUGH = "PassThrough"
+  ACTIVE = 'Active',
+  PASS_THROUGH = 'PassThrough',
 }
 
 /**
@@ -386,10 +386,10 @@ export enum WorkflowTracingMode {
 export interface WorkflowTimeoutConfig {
   /** Execution timeout in seconds */
   executionTimeoutSeconds?: number;
-  
+
   /** Task timeout in seconds */
   taskTimeoutSeconds?: number;
-  
+
   /** Heartbeat timeout in seconds */
   heartbeatTimeoutSeconds?: number;
 }
@@ -400,16 +400,16 @@ export interface WorkflowTimeoutConfig {
 export interface WorkflowScheduleConfig {
   /** Schedule enabled */
   enabled: boolean;
-  
+
   /** Schedule expression (cron or rate) */
   expression: string;
-  
+
   /** Schedule timezone */
   timezone?: string;
-  
+
   /** Schedule input */
   input?: Record<string, any>;
-  
+
   /** Schedule description */
   description?: string;
 }
@@ -420,13 +420,13 @@ export interface WorkflowScheduleConfig {
 export interface WorkflowInputOutputConfig {
   /** Input schema */
   inputSchema?: object;
-  
+
   /** Output schema */
   outputSchema?: object;
-  
+
   /** Input validation */
   inputValidation?: boolean;
-  
+
   /** Output validation */
   outputValidation?: boolean;
 }
@@ -437,10 +437,10 @@ export interface WorkflowInputOutputConfig {
 export interface WorkflowErrorHandlingConfig {
   /** Default error handler */
   defaultErrorHandler?: string;
-  
+
   /** Error notification */
   errorNotification?: WorkflowErrorNotificationConfig;
-  
+
   /** Dead letter queue */
   deadLetterQueue?: string;
 }
@@ -451,10 +451,10 @@ export interface WorkflowErrorHandlingConfig {
 export interface WorkflowErrorNotificationConfig {
   /** Notification enabled */
   enabled: boolean;
-  
+
   /** Notification topic/endpoint */
   topic?: string;
-  
+
   /** Notification message template */
   messageTemplate?: string;
 }
@@ -465,37 +465,37 @@ export interface WorkflowErrorNotificationConfig {
 export interface WorkflowOutput {
   /** Workflow ARN/ID */
   workflowArn: string;
-  
+
   /** Workflow name */
   workflowName: string;
-  
+
   /** Workflow type */
   workflowType: string;
-  
+
   /** Workflow status */
   status: string;
-  
+
   /** Creation time */
   creationDate: string;
-  
+
   /** Last modified time */
   lastModifiedDate: string;
-  
+
   /** Workflow version */
   version: string;
-  
+
   /** Execution role ARN */
   executionRoleArn?: string;
-  
+
   /** Definition */
   definition: object;
-  
+
   /** Logging configuration */
   loggingConfiguration?: object;
-  
+
   /** Tracing configuration */
   tracingConfiguration?: object;
-  
+
   /** Schedule configuration */
   scheduleConfiguration?: object;
 }
@@ -506,10 +506,10 @@ export interface WorkflowOutput {
 export interface WorkflowExecutionConfig {
   /** Execution name */
   name?: string;
-  
+
   /** Input data */
   input?: Record<string, any>;
-  
+
   /** Trace header */
   traceHeader?: string;
 }
@@ -520,31 +520,31 @@ export interface WorkflowExecutionConfig {
 export interface WorkflowExecutionOutput {
   /** Execution ARN/ID */
   executionArn: string;
-  
+
   /** Execution name */
   name: string;
-  
+
   /** Workflow ARN */
   workflowArn: string;
-  
+
   /** Status */
   status: WorkflowExecutionStatus;
-  
+
   /** Start date */
   startDate: string;
-  
+
   /** Stop date */
   stopDate?: string;
-  
+
   /** Input */
   input?: string;
-  
+
   /** Output */
   output?: string;
-  
+
   /** Error */
   error?: string;
-  
+
   /** Cause */
   cause?: string;
 }
@@ -553,11 +553,11 @@ export interface WorkflowExecutionOutput {
  * Workflow execution status
  */
 export enum WorkflowExecutionStatus {
-  RUNNING = "RUNNING",
-  SUCCEEDED = "SUCCEEDED",
-  FAILED = "FAILED",
-  TIMED_OUT = "TIMED_OUT",
-  ABORTED = "ABORTED"
+  RUNNING = 'RUNNING',
+  SUCCEEDED = 'SUCCEEDED',
+  FAILED = 'FAILED',
+  TIMED_OUT = 'TIMED_OUT',
+  ABORTED = 'ABORTED',
 }
 
 /**
@@ -569,21 +569,21 @@ export const DEFAULT_WORKFLOW_CONFIG: Partial<WorkflowConfig> = {
   logging: {
     enabled: true,
     level: WorkflowLogLevel.ERROR,
-    includeExecutionData: false
+    includeExecutionData: false,
   },
   tracing: {
     enabled: false,
-    mode: WorkflowTracingMode.PASS_THROUGH
+    mode: WorkflowTracingMode.PASS_THROUGH,
   },
   timeout: {
     executionTimeoutSeconds: 3600, // 1 hour
     taskTimeoutSeconds: 300, // 5 minutes
-    heartbeatTimeoutSeconds: 60 // 1 minute
+    heartbeatTimeoutSeconds: 60, // 1 minute
   },
   retry: {
-    errorEquals: ["States.ALL"],
+    errorEquals: ['States.ALL'],
     intervalSeconds: 2,
     maxAttempts: 3,
-    backoffRate: 2.0
-  }
+    backoffRate: 2.0,
+  },
 };

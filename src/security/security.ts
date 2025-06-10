@@ -1,13 +1,13 @@
 /**
  * Multi-Cloud CDK Library - Security
- * 
+ *
  * This file contains the main Security class that abstracts
  * identity and access management across AWS IAM, Azure Active Directory (Entra ID), and GCP Cloud IAM.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
 import {
   SecurityConfig,
   SecurityOutput,
@@ -33,18 +33,18 @@ import {
   CertificateOutput,
   KeyVaultOutput,
   KeyManagementOutput,
-  DEFAULT_SECURITY_CONFIG
-} from "./security-config";
-import { DEFAULT_REGIONS } from "../core/instance-mappings";
+  DEFAULT_SECURITY_CONFIG,
+} from './security-config';
+import { DEFAULT_REGIONS } from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsSecurity } from "./providers/aws-security";
-import { AzureSecurity } from "./providers/azure-security";
-import { GcpSecurity } from "./providers/gcp-security";
+import { AwsSecurity } from './providers/aws-security';
+import { AzureSecurity } from './providers/azure-security';
+import { GcpSecurity } from './providers/gcp-security';
 
 /**
  * Multi-cloud security service abstraction
- * 
+ *
  * This class provides a unified interface for identity and access management across:
  * - AWS IAM (Identity and Access Management)
  * - Azure Active Directory (Entra ID)
@@ -56,7 +56,7 @@ export class Security extends BaseResource {
   constructor(scope: Construct, id: string, config: SecurityConfig) {
     // Merge with default configuration
     const mergedConfig = { ...DEFAULT_SECURITY_CONFIG, ...config };
-    
+
     super(scope, id, mergedConfig);
   }
 
@@ -65,31 +65,33 @@ export class Security extends BaseResource {
    */
   protected validateConfig(): void {
     super.validateConfig();
-    
+
     // Get the config from the base class
     const config = this.config as SecurityConfig;
-    
+
     // Validate security name
     if (!config.name || config.name.trim().length === 0) {
-      throw new Error("Security service name is required");
+      throw new Error('Security service name is required');
     }
-    
+
     // Validate security name format
     if (!/^[a-zA-Z0-9_-]+$/.test(config.name)) {
-      throw new Error("Security service name can only contain alphanumeric characters, hyphens, and underscores");
+      throw new Error(
+        'Security service name can only contain alphanumeric characters, hyphens, and underscores'
+      );
     }
-    
+
     // Validate security name length
     if (config.name.length > 128) {
-      throw new Error("Security service name cannot exceed 128 characters");
+      throw new Error('Security service name cannot exceed 128 characters');
     }
-    
+
     // Validate region support
     const supportedRegions = DEFAULT_REGIONS[this.provider];
     if (!supportedRegions.includes(config.region)) {
       throw new Error(`Region ${config.region} is not supported for provider ${this.provider}`);
     }
-    
+
     // Validate users
     if (config.users) {
       config.users.forEach((user, index) => {
@@ -101,7 +103,7 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     // Validate groups
     if (config.groups) {
       config.groups.forEach((group, index) => {
@@ -110,7 +112,7 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     // Validate roles
     if (config.roles) {
       config.roles.forEach((role, index) => {
@@ -119,7 +121,7 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     // Validate policies
     if (config.policies) {
       config.policies.forEach((policy, index) => {
@@ -131,7 +133,7 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     // Validate service accounts
     if (config.serviceAccounts) {
       config.serviceAccounts.forEach((serviceAccount, index) => {
@@ -140,12 +142,12 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     // Validate applications (Azure AD specific)
     if (config.applications && this.provider !== CloudProvider.AZURE) {
-      console.warn("Applications are only supported for Azure Active Directory");
+      console.warn('Applications are only supported for Azure Active Directory');
     }
-    
+
     // Provider-specific validations
     this.validateProviderSpecificConfig(config);
   }
@@ -182,14 +184,19 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     if (config.roles) {
       config.roles.forEach((role, index) => {
         if (role.name.length > 64) {
           throw new Error(`AWS IAM role ${index} name cannot exceed 64 characters`);
         }
-        if (role.maxSessionDuration && (role.maxSessionDuration < 3600 || role.maxSessionDuration > 43200)) {
-          throw new Error(`AWS IAM role ${index} max session duration must be between 1 hour and 12 hours`);
+        if (
+          role.maxSessionDuration &&
+          (role.maxSessionDuration < 3600 || role.maxSessionDuration > 43200)
+        ) {
+          throw new Error(
+            `AWS IAM role ${index} max session duration must be between 1 hour and 12 hours`
+          );
         }
       });
     }
@@ -207,7 +214,7 @@ export class Security extends BaseResource {
         }
       });
     }
-    
+
     if (config.applications) {
       config.applications.forEach((app, index) => {
         if (!app.name || app.name.trim().length === 0) {
@@ -231,7 +238,9 @@ export class Security extends BaseResource {
           throw new Error(`GCP service account ${index} name cannot exceed 30 characters`);
         }
         if (!/^[a-z](?:[-a-z0-9]{4,28}[a-z0-9])$/.test(serviceAccount.name)) {
-          throw new Error(`GCP service account ${index} name must be 6-30 characters, start with lowercase letter, and contain only lowercase letters, numbers, and hyphens`);
+          throw new Error(
+            `GCP service account ${index} name must be 6-30 characters, start with lowercase letter, and contain only lowercase letters, numbers, and hyphens`
+          );
         }
       });
     }
@@ -247,17 +256,17 @@ export class Security extends BaseResource {
     // Create provider-specific security service
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerSecurity = new AwsSecurity(this, "aws-iam", config);
+        this.providerSecurity = new AwsSecurity(this, 'aws-iam', config);
         break;
-        
+
       case CloudProvider.AZURE:
-        this.providerSecurity = new AzureSecurity(this, "azure-ad", config);
+        this.providerSecurity = new AzureSecurity(this, 'azure-ad', config);
         break;
-        
+
       case CloudProvider.GCP:
-        this.providerSecurity = new GcpSecurity(this, "gcp-iam", config);
+        this.providerSecurity = new GcpSecurity(this, 'gcp-iam', config);
         break;
-        
+
       default:
         throw new Error(`Unsupported provider: ${this.provider}`);
     }
@@ -445,7 +454,9 @@ export class Security extends BaseResource {
     if ('attachPolicyToUser' in this.providerSecurity) {
       (this.providerSecurity as any).attachPolicyToUser(username, policyName);
     } else {
-      throw new Error(`Attach policy to user operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Attach policy to user operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -456,7 +467,9 @@ export class Security extends BaseResource {
     if ('detachPolicyFromUser' in this.providerSecurity) {
       (this.providerSecurity as any).detachPolicyFromUser(username, policyName);
     } else {
-      throw new Error(`Detach policy from user operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Detach policy from user operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -478,7 +491,9 @@ export class Security extends BaseResource {
     if ('removeUserFromGroup' in this.providerSecurity) {
       (this.providerSecurity as any).removeUserFromGroup(username, groupName);
     } else {
-      throw new Error(`Remove user from group operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Remove user from group operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -500,7 +515,9 @@ export class Security extends BaseResource {
     if ('unassignRoleFromUser' in this.providerSecurity) {
       (this.providerSecurity as any).unassignRoleFromUser(username, roleName);
     } else {
-      throw new Error(`Unassign role from user operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Unassign role from user operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -511,7 +528,9 @@ export class Security extends BaseResource {
     if ('createServiceAccount' in this.providerSecurity) {
       return (this.providerSecurity as any).createServiceAccount(serviceAccountConfig);
     } else {
-      throw new Error(`Create service account operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Create service account operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -522,7 +541,9 @@ export class Security extends BaseResource {
     if ('deleteServiceAccount' in this.providerSecurity) {
       (this.providerSecurity as any).deleteServiceAccount(serviceAccountName);
     } else {
-      throw new Error(`Delete service account operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Delete service account operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -574,7 +595,9 @@ export class Security extends BaseResource {
     if ('createEncryptionKey' in this.providerSecurity) {
       return (this.providerSecurity as any).createEncryptionKey(keyConfig);
     } else {
-      throw new Error(`Create encryption key operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Create encryption key operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -585,7 +608,9 @@ export class Security extends BaseResource {
     if ('deleteEncryptionKey' in this.providerSecurity) {
       (this.providerSecurity as any).deleteEncryptionKey(keyName);
     } else {
-      throw new Error(`Delete encryption key operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Delete encryption key operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -702,7 +727,10 @@ export class Security extends BaseResource {
   /**
    * Generate data key
    */
-  public generateDataKey(keyName: string, keySpec?: string): Promise<{ plaintext: string; ciphertext: string }> {
+  public generateDataKey(
+    keyName: string,
+    keySpec?: string
+  ): Promise<{ plaintext: string; ciphertext: string }> {
     if ('generateDataKey' in this.providerSecurity) {
       return (this.providerSecurity as any).generateDataKey(keyName, keySpec);
     } else {
@@ -754,11 +782,21 @@ export class Security extends BaseResource {
   /**
    * Create secret from template
    */
-  public createSecretFromTemplate(templateName: string, secretName: string, values: Record<string, any>): any {
+  public createSecretFromTemplate(
+    templateName: string,
+    secretName: string,
+    values: Record<string, any>
+  ): any {
     if ('createSecretFromTemplate' in this.providerSecurity) {
-      return (this.providerSecurity as any).createSecretFromTemplate(templateName, secretName, values);
+      return (this.providerSecurity as any).createSecretFromTemplate(
+        templateName,
+        secretName,
+        values
+      );
     } else {
-      throw new Error(`Create secret from template operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Create secret from template operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -769,7 +807,9 @@ export class Security extends BaseResource {
     if ('createSecretTemplate' in this.providerSecurity) {
       return (this.providerSecurity as any).createSecretTemplate(templateConfig);
     } else {
-      throw new Error(`Create secret template operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Create secret template operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -780,7 +820,9 @@ export class Security extends BaseResource {
     if ('deleteSecretTemplate' in this.providerSecurity) {
       (this.providerSecurity as any).deleteSecretTemplate(templateName);
     } else {
-      throw new Error(`Delete secret template operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Delete secret template operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -813,7 +855,9 @@ export class Security extends BaseResource {
     if ('getSecretVersionValue' in this.providerSecurity) {
       return (this.providerSecurity as any).getSecretVersionValue(secretName, versionId);
     } else {
-      throw new Error(`Get secret version value operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Get secret version value operation not supported for provider ${this.provider}`
+      );
     }
   }
 
@@ -835,7 +879,9 @@ export class Security extends BaseResource {
     if ('getSecretComplianceStatus' in this.providerSecurity) {
       return (this.providerSecurity as any).getSecretComplianceStatus(secretName);
     } else {
-      throw new Error(`Get secret compliance status operation not supported for provider ${this.provider}`);
+      throw new Error(
+        `Get secret compliance status operation not supported for provider ${this.provider}`
+      );
     }
   }
 

@@ -1,11 +1,11 @@
 /**
  * Multi-Cloud CDK Library - Notification Configuration
- * 
+ *
  * This file contains configuration interfaces and types for notification services
  * across AWS SNS, Azure Service Bus/Event Grid, and GCP Cloud Pub/Sub.
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for Notification Services (SNS, Service Bus/Event Grid, Cloud Pub/Sub)
@@ -13,58 +13,58 @@ import { BaseResourceConfig } from "../core/types";
 export interface NotificationConfig extends BaseResourceConfig {
   /** Topic/Service name */
   topicName: string;
-  
+
   /** Topic description */
   description?: string;
-  
+
   /** Notification type */
   notificationType: NotificationType;
-  
+
   /** Display name for the topic */
   displayName?: string;
-  
+
   /** Message retention configuration */
   messageRetention?: MessageRetentionConfig;
-  
+
   /** Delivery policy configuration */
   deliveryPolicy?: DeliveryPolicyConfig;
-  
+
   /** Access policy configuration */
   accessPolicy?: NotificationAccessPolicyConfig;
-  
+
   /** Encryption configuration */
   encryption?: NotificationEncryptionConfig;
-  
+
   /** Monitoring configuration */
   monitoring?: NotificationMonitoringConfig;
-  
+
   /** Subscription configuration */
   subscriptions?: NotificationSubscriptionConfig[];
-  
+
   /** Message filtering configuration */
   messageFiltering?: MessageFilteringConfig;
-  
+
   /** Dead letter configuration */
   deadLetterConfig?: DeadLetterConfig;
-  
+
   /** FIFO configuration (for supported services) */
   fifoConfig?: FifoConfig;
-  
+
   /** Content-based deduplication */
   contentBasedDeduplication?: boolean;
-  
+
   /** Maximum message size in bytes */
   maxMessageSize?: number;
-  
+
   /** Topic ARN/ID (output) */
   topicArn?: string;
-  
+
   /** Topic URL (output) */
   topicUrl?: string;
-  
+
   /** Event Grid configuration (Azure specific) */
   eventGridConfig?: EventGridConfig;
-  
+
   /** Service Bus configuration (Azure specific) */
   serviceBusConfig?: ServiceBusConfig;
 }
@@ -73,10 +73,10 @@ export interface NotificationConfig extends BaseResourceConfig {
  * Notification types
  */
 export enum NotificationType {
-  TOPIC = "topic",
-  EVENT_GRID = "event-grid",
-  SERVICE_BUS = "service-bus",
-  FIFO_TOPIC = "fifo-topic"
+  TOPIC = 'topic',
+  EVENT_GRID = 'event-grid',
+  SERVICE_BUS = 'service-bus',
+  FIFO_TOPIC = 'fifo-topic',
 }
 
 /**
@@ -85,7 +85,7 @@ export enum NotificationType {
 export interface MessageRetentionConfig {
   /** Message retention period in seconds */
   retentionPeriodSeconds: number;
-  
+
   /** Message TTL in seconds */
   messageTtlSeconds?: number;
 }
@@ -96,13 +96,13 @@ export interface MessageRetentionConfig {
 export interface DeliveryPolicyConfig {
   /** HTTP delivery policy */
   httpPolicy?: HttpDeliveryPolicy;
-  
+
   /** Retry policy */
   retryPolicy?: RetryPolicy;
-  
+
   /** Throttle policy */
   throttlePolicy?: ThrottlePolicy;
-  
+
   /** Delivery status logging */
   deliveryStatusLogging?: DeliveryStatusLogging;
 }
@@ -113,10 +113,10 @@ export interface DeliveryPolicyConfig {
 export interface HttpDeliveryPolicy {
   /** Default healthy retry policy */
   defaultHealthyRetryPolicy?: HealthyRetryPolicy;
-  
+
   /** Disable subscription overrides */
   disableSubscriptionOverrides?: boolean;
-  
+
   /** Request policy */
   requestPolicy?: RequestPolicy;
 }
@@ -127,22 +127,22 @@ export interface HttpDeliveryPolicy {
 export interface HealthyRetryPolicy {
   /** Minimum delay retry */
   minDelayTarget?: number;
-  
+
   /** Maximum delay retry */
   maxDelayTarget?: number;
-  
+
   /** Number of retries */
   numRetries?: number;
-  
+
   /** Number of max delay retries */
   numMaxDelayRetries?: number;
-  
+
   /** Number of min delay retries */
   numMinDelayRetries?: number;
-  
+
   /** Number of no delay retries */
   numNoDelayRetries?: number;
-  
+
   /** Backoff function */
   backoffFunction?: BackoffFunction;
 }
@@ -151,10 +151,10 @@ export interface HealthyRetryPolicy {
  * Backoff function types
  */
 export enum BackoffFunction {
-  LINEAR = "linear",
-  ARITHMETIC = "arithmetic",
-  GEOMETRIC = "geometric",
-  EXPONENTIAL = "exponential"
+  LINEAR = 'linear',
+  ARITHMETIC = 'arithmetic',
+  GEOMETRIC = 'geometric',
+  EXPONENTIAL = 'exponential',
 }
 
 /**
@@ -171,13 +171,13 @@ export interface RequestPolicy {
 export interface RetryPolicy {
   /** Maximum retry attempts */
   maxRetryAttempts: number;
-  
+
   /** Minimum backoff seconds */
   minimumBackoffSeconds: number;
-  
+
   /** Maximum backoff seconds */
   maximumBackoffSeconds: number;
-  
+
   /** Retry delay multiplier */
   retryDelayMultiplier: number;
 }
@@ -196,7 +196,7 @@ export interface ThrottlePolicy {
 export interface DeliveryStatusLogging {
   /** Success sample rate */
   successSampleRate?: number;
-  
+
   /** Failure sample rate */
   failureSampleRate?: number;
 }
@@ -207,13 +207,13 @@ export interface DeliveryStatusLogging {
 export interface NotificationAccessPolicyConfig {
   /** Policy document */
   policyDocument?: string;
-  
+
   /** Allowed actions */
   allowedActions?: NotificationAction[];
-  
+
   /** Allowed principals */
   allowedPrincipals?: string[];
-  
+
   /** Allowed conditions */
   conditions?: PolicyCondition[];
 }
@@ -222,12 +222,12 @@ export interface NotificationAccessPolicyConfig {
  * Notification actions
  */
 export enum NotificationAction {
-  PUBLISH = "publish",
-  SUBSCRIBE = "subscribe",
-  RECEIVE = "receive",
-  DELETE = "delete",
-  GET_ATTRIBUTES = "get-attributes",
-  SET_ATTRIBUTES = "set-attributes"
+  PUBLISH = 'publish',
+  SUBSCRIBE = 'subscribe',
+  RECEIVE = 'receive',
+  DELETE = 'delete',
+  GET_ATTRIBUTES = 'get-attributes',
+  SET_ATTRIBUTES = 'set-attributes',
 }
 
 /**
@@ -236,10 +236,10 @@ export enum NotificationAction {
 export interface PolicyCondition {
   /** Condition type */
   type: string;
-  
+
   /** Condition key */
   key: string;
-  
+
   /** Condition values */
   values: string[];
 }
@@ -250,13 +250,13 @@ export interface PolicyCondition {
 export interface NotificationEncryptionConfig {
   /** Encryption enabled */
   enabled: boolean;
-  
+
   /** Encryption type */
   encryptionType: NotificationEncryptionType;
-  
+
   /** KMS key ID */
   kmsKeyId?: string;
-  
+
   /** Customer managed key */
   customerManagedKey?: string;
 }
@@ -265,9 +265,9 @@ export interface NotificationEncryptionConfig {
  * Notification encryption types
  */
 export enum NotificationEncryptionType {
-  SERVICE_MANAGED = "service-managed",
-  CUSTOMER_MANAGED = "customer-managed",
-  BRING_YOUR_OWN_KEY = "bring-your-own-key"
+  SERVICE_MANAGED = 'service-managed',
+  CUSTOMER_MANAGED = 'customer-managed',
+  BRING_YOUR_OWN_KEY = 'bring-your-own-key',
 }
 
 /**
@@ -276,16 +276,16 @@ export enum NotificationEncryptionType {
 export interface NotificationMonitoringConfig {
   /** Monitoring enabled */
   enabled: boolean;
-  
+
   /** Metrics enabled */
   metricsEnabled?: boolean;
-  
+
   /** Logging enabled */
   loggingEnabled?: boolean;
-  
+
   /** Alarm configuration */
   alarms?: NotificationAlarmConfig[];
-  
+
   /** Tracing enabled */
   tracingEnabled?: boolean;
 }
@@ -296,25 +296,25 @@ export interface NotificationMonitoringConfig {
 export interface NotificationAlarmConfig {
   /** Alarm name */
   name: string;
-  
+
   /** Metric name */
   metricName: string;
-  
+
   /** Comparison operator */
   comparisonOperator: ComparisonOperator;
-  
+
   /** Threshold */
   threshold: number;
-  
+
   /** Evaluation periods */
   evaluationPeriods: number;
-  
+
   /** Period in seconds */
   period: number;
-  
+
   /** Statistic */
   statistic: string;
-  
+
   /** Alarm actions */
   alarmActions?: string[];
 }
@@ -323,10 +323,10 @@ export interface NotificationAlarmConfig {
  * Comparison operators
  */
 export enum ComparisonOperator {
-  GREATER_THAN_THRESHOLD = "GreaterThanThreshold",
-  GREATER_THAN_OR_EQUAL_TO_THRESHOLD = "GreaterThanOrEqualToThreshold",
-  LESS_THAN_THRESHOLD = "LessThanThreshold",
-  LESS_THAN_OR_EQUAL_TO_THRESHOLD = "LessThanOrEqualToThreshold"
+  GREATER_THAN_THRESHOLD = 'GreaterThanThreshold',
+  GREATER_THAN_OR_EQUAL_TO_THRESHOLD = 'GreaterThanOrEqualToThreshold',
+  LESS_THAN_THRESHOLD = 'LessThanThreshold',
+  LESS_THAN_OR_EQUAL_TO_THRESHOLD = 'LessThanOrEqualToThreshold',
 }
 
 /**
@@ -335,25 +335,25 @@ export enum ComparisonOperator {
 export interface NotificationSubscriptionConfig {
   /** Subscription name */
   name: string;
-  
+
   /** Protocol */
   protocol: SubscriptionProtocol;
-  
+
   /** Endpoint */
   endpoint: string;
-  
+
   /** Filter policy */
   filterPolicy?: object;
-  
+
   /** Raw message delivery */
   rawMessageDelivery?: boolean;
-  
+
   /** Delivery policy */
   deliveryPolicy?: DeliveryPolicyConfig;
-  
+
   /** Confirmation timeout in minutes */
   confirmationTimeoutInMinutes?: number;
-  
+
   /** Subscription attributes */
   attributes?: { [key: string]: string };
 }
@@ -362,24 +362,24 @@ export interface NotificationSubscriptionConfig {
  * Subscription protocols
  */
 export enum SubscriptionProtocol {
-  HTTP = "http",
-  HTTPS = "https",
-  EMAIL = "email",
-  EMAIL_JSON = "email-json",
-  SMS = "sms",
-  SQS = "sqs",
-  APPLICATION = "application",
-  LAMBDA = "lambda",
-  FIREHOSE = "firehose",
-  WEBHOOK = "webhook",
-  EVENT_HUB = "event-hub",
-  SERVICE_BUS_QUEUE = "service-bus-queue",
-  SERVICE_BUS_TOPIC = "service-bus-topic",
-  STORAGE_QUEUE = "storage-queue",
-  HYBRID_CONNECTION = "hybrid-connection",
-  CLOUD_FUNCTION = "cloud-function",
-  PUSH = "push",
-  PULL = "pull"
+  HTTP = 'http',
+  HTTPS = 'https',
+  EMAIL = 'email',
+  EMAIL_JSON = 'email-json',
+  SMS = 'sms',
+  SQS = 'sqs',
+  APPLICATION = 'application',
+  LAMBDA = 'lambda',
+  FIREHOSE = 'firehose',
+  WEBHOOK = 'webhook',
+  EVENT_HUB = 'event-hub',
+  SERVICE_BUS_QUEUE = 'service-bus-queue',
+  SERVICE_BUS_TOPIC = 'service-bus-topic',
+  STORAGE_QUEUE = 'storage-queue',
+  HYBRID_CONNECTION = 'hybrid-connection',
+  CLOUD_FUNCTION = 'cloud-function',
+  PUSH = 'push',
+  PULL = 'pull',
 }
 
 /**
@@ -388,10 +388,10 @@ export enum SubscriptionProtocol {
 export interface MessageFilteringConfig {
   /** Filter enabled */
   enabled: boolean;
-  
+
   /** Message attribute filters */
   attributeFilters?: AttributeFilter[];
-  
+
   /** Content filters */
   contentFilters?: ContentFilter[];
 }
@@ -402,10 +402,10 @@ export interface MessageFilteringConfig {
 export interface AttributeFilter {
   /** Attribute name */
   name: string;
-  
+
   /** Filter operator */
   operator: FilterOperator;
-  
+
   /** Filter values */
   values: string[];
 }
@@ -414,14 +414,14 @@ export interface AttributeFilter {
  * Filter operators
  */
 export enum FilterOperator {
-  EQUALS = "equals",
-  NOT_EQUALS = "not-equals",
-  GREATER_THAN = "greater-than",
-  LESS_THAN = "less-than",
-  CONTAINS = "contains",
-  NOT_CONTAINS = "not-contains",
-  STARTS_WITH = "starts-with",
-  ENDS_WITH = "ends-with"
+  EQUALS = 'equals',
+  NOT_EQUALS = 'not-equals',
+  GREATER_THAN = 'greater-than',
+  LESS_THAN = 'less-than',
+  CONTAINS = 'contains',
+  NOT_CONTAINS = 'not-contains',
+  STARTS_WITH = 'starts-with',
+  ENDS_WITH = 'ends-with',
 }
 
 /**
@@ -430,7 +430,7 @@ export enum FilterOperator {
 export interface ContentFilter {
   /** Filter expression */
   expression: string;
-  
+
   /** Filter type */
   type: ContentFilterType;
 }
@@ -439,9 +439,9 @@ export interface ContentFilter {
  * Content filter types
  */
 export enum ContentFilterType {
-  JSON_PATH = "json-path",
-  REGEX = "regex",
-  XPATH = "xpath"
+  JSON_PATH = 'json-path',
+  REGEX = 'regex',
+  XPATH = 'xpath',
 }
 
 /**
@@ -450,10 +450,10 @@ export enum ContentFilterType {
 export interface DeadLetterConfig {
   /** Dead letter enabled */
   enabled: boolean;
-  
+
   /** Target ARN/URL */
   targetArn?: string;
-  
+
   /** Maximum receive count */
   maxReceiveCount?: number;
 }
@@ -464,7 +464,7 @@ export interface DeadLetterConfig {
 export interface FifoConfig {
   /** FIFO enabled */
   enabled: boolean;
-  
+
   /** Content-based deduplication */
   contentBasedDeduplication?: boolean;
 }
@@ -475,10 +475,10 @@ export interface FifoConfig {
 export interface EventGridConfig {
   /** Event schema */
   eventSchema?: EventSchema;
-  
+
   /** Input mapping */
   inputMapping?: InputMapping;
-  
+
   /** Advanced filters */
   advancedFilters?: AdvancedFilter[];
 }
@@ -487,9 +487,9 @@ export interface EventGridConfig {
  * Event schemas
  */
 export enum EventSchema {
-  EVENT_GRID_SCHEMA = "EventGridSchema",
-  CLOUD_EVENT_SCHEMA_V1_0 = "CloudEventSchemaV1_0",
-  CUSTOM_INPUT_SCHEMA = "CustomInputSchema"
+  EVENT_GRID_SCHEMA = 'EventGridSchema',
+  CLOUD_EVENT_SCHEMA_V1_0 = 'CloudEventSchemaV1_0',
+  CUSTOM_INPUT_SCHEMA = 'CustomInputSchema',
 }
 
 /**
@@ -498,7 +498,7 @@ export enum EventSchema {
 export interface InputMapping {
   /** Default values */
   defaultValues?: { [key: string]: string };
-  
+
   /** Properties */
   properties?: { [key: string]: string };
 }
@@ -509,13 +509,13 @@ export interface InputMapping {
 export interface AdvancedFilter {
   /** Filter type */
   type: AdvancedFilterType;
-  
+
   /** Key */
   key: string;
-  
+
   /** Values */
   values?: any[];
-  
+
   /** Value */
   value?: any;
 }
@@ -524,18 +524,18 @@ export interface AdvancedFilter {
  * Advanced filter types
  */
 export enum AdvancedFilterType {
-  NUMBER_IN = "NumberIn",
-  NUMBER_NOT_IN = "NumberNotIn",
-  NUMBER_LESS_THAN = "NumberLessThan",
-  NUMBER_GREATER_THAN = "NumberGreaterThan",
-  NUMBER_LESS_THAN_OR_EQUALS = "NumberLessThanOrEquals",
-  NUMBER_GREATER_THAN_OR_EQUALS = "NumberGreaterThanOrEquals",
-  BOOL_EQUALS = "BoolEquals",
-  STRING_IN = "StringIn",
-  STRING_NOT_IN = "StringNotIn",
-  STRING_BEGINS_WITH = "StringBeginsWith",
-  STRING_ENDS_WITH = "StringEndsWith",
-  STRING_CONTAINS = "StringContains"
+  NUMBER_IN = 'NumberIn',
+  NUMBER_NOT_IN = 'NumberNotIn',
+  NUMBER_LESS_THAN = 'NumberLessThan',
+  NUMBER_GREATER_THAN = 'NumberGreaterThan',
+  NUMBER_LESS_THAN_OR_EQUALS = 'NumberLessThanOrEquals',
+  NUMBER_GREATER_THAN_OR_EQUALS = 'NumberGreaterThanOrEquals',
+  BOOL_EQUALS = 'BoolEquals',
+  STRING_IN = 'StringIn',
+  STRING_NOT_IN = 'StringNotIn',
+  STRING_BEGINS_WITH = 'StringBeginsWith',
+  STRING_ENDS_WITH = 'StringEndsWith',
+  STRING_CONTAINS = 'StringContains',
 }
 
 /**
@@ -544,22 +544,22 @@ export enum AdvancedFilterType {
 export interface ServiceBusConfig {
   /** Requires duplicate detection */
   requiresDuplicateDetection?: boolean;
-  
+
   /** Duplicate detection history time window */
   duplicateDetectionHistoryTimeWindow?: string;
-  
+
   /** Enable batched operations */
   enableBatchedOperations?: boolean;
-  
+
   /** Enable express */
   enableExpress?: boolean;
-  
+
   /** Enable partitioning */
   enablePartitioning?: boolean;
-  
+
   /** Max size in megabytes */
   maxSizeInMegabytes?: number;
-  
+
   /** Support ordering */
   supportOrdering?: boolean;
 }
@@ -708,20 +708,20 @@ export interface MessageAttribute {
  * Message attribute data types
  */
 export enum MessageAttributeDataType {
-  STRING = "String",
-  NUMBER = "Number",
-  BINARY = "Binary",
-  STRING_ARRAY = "String.Array",
-  NUMBER_ARRAY = "Number.Array",
-  BINARY_ARRAY = "Binary.Array"
+  STRING = 'String',
+  NUMBER = 'Number',
+  BINARY = 'Binary',
+  STRING_ARRAY = 'String.Array',
+  NUMBER_ARRAY = 'Number.Array',
+  BINARY_ARRAY = 'Binary.Array',
 }
 
 /**
  * Message structure
  */
 export enum MessageStructure {
-  JSON = "json",
-  RAW = "raw"
+  JSON = 'json',
+  RAW = 'raw',
 }
 
 /**
@@ -730,17 +730,17 @@ export enum MessageStructure {
 export const DEFAULT_NOTIFICATION_CONFIG: Partial<NotificationConfig> = {
   notificationType: NotificationType.TOPIC,
   messageRetention: {
-    retentionPeriodSeconds: 1209600 // 14 days
+    retentionPeriodSeconds: 1209600, // 14 days
   },
   encryption: {
     enabled: true,
-    encryptionType: NotificationEncryptionType.SERVICE_MANAGED
+    encryptionType: NotificationEncryptionType.SERVICE_MANAGED,
   },
   monitoring: {
     enabled: true,
     metricsEnabled: true,
-    loggingEnabled: false
+    loggingEnabled: false,
   },
   contentBasedDeduplication: false,
-  maxMessageSize: 262144 // 256 KB
+  maxMessageSize: 262144, // 256 KB
 };

@@ -1,11 +1,11 @@
 /**
  * Multi-Cloud CDK Library - Security Configuration
- * 
+ *
  * This file contains configuration interfaces and types for security services
  * across AWS IAM, Azure Active Directory (Entra ID), and GCP Cloud IAM.
  */
 
-import { BaseResourceConfig } from "../core/types";
+import { BaseResourceConfig } from '../core/types';
 
 /**
  * Configuration for Security Services (IAM, Azure AD/Entra ID, Cloud IAM)
@@ -13,43 +13,43 @@ import { BaseResourceConfig } from "../core/types";
 export interface SecurityConfig extends BaseResourceConfig {
   /** Security service type */
   securityType: SecurityType;
-  
+
   /** Security service name/identifier */
   name: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** User configuration */
   users?: UserConfig[];
-  
+
   /** Group configuration */
   groups?: GroupConfig[];
-  
+
   /** Role configuration */
   roles?: RoleConfig[];
-  
+
   /** Policy configuration */
   policies?: PolicyConfig[];
-  
+
   /** Service account configuration (GCP) / Service principal configuration (Azure) */
   serviceAccounts?: ServiceAccountConfig[];
-  
+
   /** Application configuration (Azure AD) */
   applications?: ApplicationConfig[];
-  
+
   /** Access control configuration */
   accessControl?: AccessControlConfig;
-  
+
   /** Multi-factor authentication configuration */
   mfaConfig?: MfaConfig;
-  
+
   /** Password policy configuration */
   passwordPolicy?: PasswordPolicyConfig;
-  
+
   /** Audit and logging configuration */
   auditConfig?: AuditConfig;
-  
+
   /** Federation configuration */
   federationConfig?: FederationConfig;
 
@@ -64,13 +64,13 @@ export interface SecurityConfig extends BaseResourceConfig {
  * Security service types
  */
 export enum SecurityType {
-  IAM_USER = "iam-user",
-  IAM_ROLE = "iam-role",
-  IAM_GROUP = "iam-group",
-  IAM_POLICY = "iam-policy",
-  SERVICE_ACCOUNT = "service-account",
-  APPLICATION = "application",
-  DIRECTORY = "directory"
+  IAM_USER = 'iam-user',
+  IAM_ROLE = 'iam-role',
+  IAM_GROUP = 'iam-group',
+  IAM_POLICY = 'iam-policy',
+  SERVICE_ACCOUNT = 'service-account',
+  APPLICATION = 'application',
+  DIRECTORY = 'directory',
 }
 
 /**
@@ -79,37 +79,37 @@ export enum SecurityType {
 export interface UserConfig {
   /** Username */
   username: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Email address */
   email?: string;
-  
+
   /** Password (for initial setup) */
   password?: string;
-  
+
   /** Force password change on first login */
   forcePasswordChange?: boolean;
-  
+
   /** User enabled/disabled */
   enabled?: boolean;
-  
+
   /** Groups the user belongs to */
   groups?: string[];
-  
+
   /** Roles assigned to the user */
   roles?: string[];
-  
+
   /** Policies attached to the user */
   policies?: string[];
-  
+
   /** Access keys configuration (AWS) */
   accessKeys?: AccessKeyConfig[];
-  
+
   /** User attributes */
   attributes?: Record<string, string>;
-  
+
   /** MFA configuration */
   mfaEnabled?: boolean;
 }
@@ -120,28 +120,28 @@ export interface UserConfig {
 export interface GroupConfig {
   /** Group name */
   name: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Members of the group */
   members?: string[];
-  
+
   /** Roles assigned to the group */
   roles?: string[];
-  
+
   /** Policies attached to the group */
   policies?: string[];
-  
+
   /** Group type (Azure AD) */
   groupType?: GroupType;
-  
+
   /** Mail enabled (Azure AD) */
   mailEnabled?: boolean;
-  
+
   /** Security enabled (Azure AD) */
   securityEnabled?: boolean;
 }
@@ -152,31 +152,31 @@ export interface GroupConfig {
 export interface RoleConfig {
   /** Role name */
   name: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Trust policy/assume role policy */
   trustPolicy?: PolicyDocument;
-  
+
   /** Permissions policies */
   policies?: string[];
-  
+
   /** Inline policies */
   inlinePolicies?: PolicyDocument[];
-  
+
   /** Maximum session duration (AWS) */
   maxSessionDuration?: number;
-  
+
   /** Role type */
   roleType?: RoleType;
-  
+
   /** Assignable scopes (Azure) */
   assignableScopes?: string[];
-  
+
   /** Permissions (Azure/GCP) */
   permissions?: string[];
 }
@@ -187,22 +187,22 @@ export interface RoleConfig {
 export interface PolicyConfig {
   /** Policy name */
   name: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Policy document */
   document: PolicyDocument;
-  
+
   /** Policy type */
   policyType?: PolicyType;
-  
+
   /** Policy version */
   version?: string;
-  
+
   /** Attachable entities */
   attachTo?: AttachmentTarget[];
 }
@@ -213,25 +213,25 @@ export interface PolicyConfig {
 export interface ServiceAccountConfig {
   /** Service account name */
   name: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Roles assigned to the service account */
   roles?: string[];
-  
+
   /** Policies attached to the service account */
   policies?: string[];
-  
+
   /** Key configuration */
   keys?: ServiceAccountKeyConfig[];
-  
+
   /** Project ID (GCP) */
   projectId?: string;
-  
+
   /** Application ID (Azure) */
   applicationId?: string;
 }
@@ -242,28 +242,28 @@ export interface ServiceAccountConfig {
 export interface ApplicationConfig {
   /** Application name */
   name: string;
-  
+
   /** Display name */
   displayName?: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Application type */
   applicationType?: ApplicationType;
-  
+
   /** Redirect URIs */
   redirectUris?: string[];
-  
+
   /** Required resource access */
   requiredResourceAccess?: ResourceAccess[];
-  
+
   /** App roles */
   appRoles?: AppRole[];
-  
+
   /** OAuth2 permissions */
   oauth2Permissions?: OAuth2Permission[];
-  
+
   /** Public client */
   publicClient?: boolean;
 }
@@ -274,13 +274,13 @@ export interface ApplicationConfig {
 export interface AccessControlConfig {
   /** Conditional access policies */
   conditionalAccess?: ConditionalAccessPolicy[];
-  
+
   /** IP restrictions */
   ipRestrictions?: IpRestriction[];
-  
+
   /** Time-based access */
   timeBasedAccess?: TimeBasedAccess[];
-  
+
   /** Device compliance requirements */
   deviceCompliance?: DeviceCompliancePolicy[];
 }
@@ -291,16 +291,16 @@ export interface AccessControlConfig {
 export interface MfaConfig {
   /** MFA enabled */
   enabled: boolean;
-  
+
   /** Required MFA methods */
   requiredMethods?: MfaMethod[];
-  
+
   /** Grace period for MFA setup */
   gracePeriodDays?: number;
-  
+
   /** Trusted devices */
   trustedDevices?: boolean;
-  
+
   /** Remember MFA for days */
   rememberMfaDays?: number;
 }
@@ -311,28 +311,28 @@ export interface MfaConfig {
 export interface PasswordPolicyConfig {
   /** Minimum password length */
   minLength?: number;
-  
+
   /** Require uppercase letters */
   requireUppercase?: boolean;
-  
+
   /** Require lowercase letters */
   requireLowercase?: boolean;
-  
+
   /** Require numbers */
   requireNumbers?: boolean;
-  
+
   /** Require special characters */
   requireSpecialChars?: boolean;
-  
+
   /** Password expiration days */
   expirationDays?: number;
-  
+
   /** Password history count */
   historyCount?: number;
-  
+
   /** Account lockout threshold */
   lockoutThreshold?: number;
-  
+
   /** Account lockout duration */
   lockoutDurationMinutes?: number;
 }
@@ -343,16 +343,16 @@ export interface PasswordPolicyConfig {
 export interface AuditConfig {
   /** Audit logging enabled */
   enabled: boolean;
-  
+
   /** Log retention days */
   retentionDays?: number;
-  
+
   /** Events to audit */
   auditEvents?: AuditEvent[];
-  
+
   /** Log destination */
   logDestination?: LogDestination;
-  
+
   /** Real-time monitoring */
   realTimeMonitoring?: boolean;
 }
@@ -363,16 +363,16 @@ export interface AuditConfig {
 export interface FederationConfig {
   /** Federation enabled */
   enabled: boolean;
-  
+
   /** Identity providers */
   identityProviders?: IdentityProvider[];
-  
+
   /** SAML configuration */
   samlConfig?: SamlConfig;
-  
+
   /** OIDC configuration */
   oidcConfig?: OidcConfig;
-  
+
   /** Attribute mapping */
   attributeMapping?: AttributeMapping[];
 }
@@ -381,75 +381,75 @@ export interface FederationConfig {
  * Group types (Azure AD)
  */
 export enum GroupType {
-  SECURITY = "Security",
-  OFFICE365 = "Office365",
-  DISTRIBUTION = "Distribution"
+  SECURITY = 'Security',
+  OFFICE365 = 'Office365',
+  DISTRIBUTION = 'Distribution',
 }
 
 /**
  * Role types
  */
 export enum RoleType {
-  SERVICE_ROLE = "service-role",
-  USER_ROLE = "user-role",
-  CROSS_ACCOUNT_ROLE = "cross-account-role",
-  FEDERATED_ROLE = "federated-role",
-  CUSTOM_ROLE = "custom-role",
-  BUILT_IN_ROLE = "built-in-role"
+  SERVICE_ROLE = 'service-role',
+  USER_ROLE = 'user-role',
+  CROSS_ACCOUNT_ROLE = 'cross-account-role',
+  FEDERATED_ROLE = 'federated-role',
+  CUSTOM_ROLE = 'custom-role',
+  BUILT_IN_ROLE = 'built-in-role',
 }
 
 /**
  * Policy types
  */
 export enum PolicyType {
-  MANAGED = "managed",
-  INLINE = "inline",
-  CUSTOMER_MANAGED = "customer-managed",
-  AWS_MANAGED = "aws-managed",
-  AZURE_BUILT_IN = "azure-built-in",
-  AZURE_CUSTOM = "azure-custom",
-  GCP_PREDEFINED = "gcp-predefined",
-  GCP_CUSTOM = "gcp-custom"
+  MANAGED = 'managed',
+  INLINE = 'inline',
+  CUSTOMER_MANAGED = 'customer-managed',
+  AWS_MANAGED = 'aws-managed',
+  AZURE_BUILT_IN = 'azure-built-in',
+  AZURE_CUSTOM = 'azure-custom',
+  GCP_PREDEFINED = 'gcp-predefined',
+  GCP_CUSTOM = 'gcp-custom',
 }
 
 /**
  * Application types (Azure AD)
  */
 export enum ApplicationType {
-  WEB = "web",
-  NATIVE = "native",
-  SPA = "spa",
-  API = "api"
+  WEB = 'web',
+  NATIVE = 'native',
+  SPA = 'spa',
+  API = 'api',
 }
 
 /**
  * MFA methods
  */
 export enum MfaMethod {
-  SMS = "sms",
-  VOICE = "voice",
-  EMAIL = "email",
-  AUTHENTICATOR_APP = "authenticator-app",
-  HARDWARE_TOKEN = "hardware-token",
-  BIOMETRIC = "biometric"
+  SMS = 'sms',
+  VOICE = 'voice',
+  EMAIL = 'email',
+  AUTHENTICATOR_APP = 'authenticator-app',
+  HARDWARE_TOKEN = 'hardware-token',
+  BIOMETRIC = 'biometric',
 }
 
 /**
  * Audit events
  */
 export enum AuditEvent {
-  LOGIN = "login",
-  LOGOUT = "logout",
-  FAILED_LOGIN = "failed-login",
-  PASSWORD_CHANGE = "password-change",
-  ROLE_ASSIGNMENT = "role-assignment",
-  POLICY_CHANGE = "policy-change",
-  RESOURCE_ACCESS = "resource-access",
-  ADMIN_ACTION = "admin-action",
-  KEY_CREATED = "key-created",
-  KEY_DELETED = "key-deleted",
-  KEY_USED = "key-used",
-  SECRET_ACCESSED = "secret-accessed"
+  LOGIN = 'login',
+  LOGOUT = 'logout',
+  FAILED_LOGIN = 'failed-login',
+  PASSWORD_CHANGE = 'password-change',
+  ROLE_ASSIGNMENT = 'role-assignment',
+  POLICY_CHANGE = 'policy-change',
+  RESOURCE_ACCESS = 'resource-access',
+  ADMIN_ACTION = 'admin-action',
+  KEY_CREATED = 'key-created',
+  KEY_DELETED = 'key-deleted',
+  KEY_USED = 'key-used',
+  SECRET_ACCESSED = 'secret-accessed',
 }
 
 /**
@@ -649,107 +649,107 @@ export interface KeyVaultConfig {
  * Key types
  */
 export enum KeyType {
-  SYMMETRIC = "symmetric",
-  ASYMMETRIC = "asymmetric",
-  RSA = "rsa",
-  EC = "ec",
-  AES = "aes",
-  HMAC = "hmac"
+  SYMMETRIC = 'symmetric',
+  ASYMMETRIC = 'asymmetric',
+  RSA = 'rsa',
+  EC = 'ec',
+  AES = 'aes',
+  HMAC = 'hmac',
 }
 
 /**
  * Key usage types
  */
 export enum KeyUsage {
-  ENCRYPT_DECRYPT = "encrypt-decrypt",
-  SIGN_VERIFY = "sign-verify",
-  GENERATE_VERIFY_MAC = "generate-verify-mac",
-  DERIVE_KEY = "derive-key",
-  WRAP_UNWRAP = "wrap-unwrap"
+  ENCRYPT_DECRYPT = 'encrypt-decrypt',
+  SIGN_VERIFY = 'sign-verify',
+  GENERATE_VERIFY_MAC = 'generate-verify-mac',
+  DERIVE_KEY = 'derive-key',
+  WRAP_UNWRAP = 'wrap-unwrap',
 }
 
 /**
  * Key algorithms
  */
 export enum KeyAlgorithm {
-  RSA_2048 = "rsa-2048",
-  RSA_3072 = "rsa-3072",
-  RSA_4096 = "rsa-4096",
-  EC_P256 = "ec-p256",
-  EC_P384 = "ec-p384",
-  EC_P521 = "ec-p521",
-  EC_SECP256K1 = "ec-secp256k1",
-  AES_128 = "aes-128",
-  AES_192 = "aes-192",
-  AES_256 = "aes-256",
-  HMAC_SHA256 = "hmac-sha256",
-  HMAC_SHA384 = "hmac-sha384",
-  HMAC_SHA512 = "hmac-sha512"
+  RSA_2048 = 'rsa-2048',
+  RSA_3072 = 'rsa-3072',
+  RSA_4096 = 'rsa-4096',
+  EC_P256 = 'ec-p256',
+  EC_P384 = 'ec-p384',
+  EC_P521 = 'ec-p521',
+  EC_SECP256K1 = 'ec-secp256k1',
+  AES_128 = 'aes-128',
+  AES_192 = 'aes-192',
+  AES_256 = 'aes-256',
+  HMAC_SHA256 = 'hmac-sha256',
+  HMAC_SHA384 = 'hmac-sha384',
+  HMAC_SHA512 = 'hmac-sha512',
 }
 
 /**
  * Key origin
  */
 export enum KeyOrigin {
-  AWS_KMS = "aws-kms",
-  EXTERNAL = "external",
-  AWS_CLOUDHSM = "aws-cloudhsm",
-  AZURE_KEY_VAULT = "azure-key-vault",
-  AZURE_HSM = "azure-hsm",
-  GCP_KMS = "gcp-kms",
-  GCP_HSM = "gcp-hsm"
+  AWS_KMS = 'aws-kms',
+  EXTERNAL = 'external',
+  AWS_CLOUDHSM = 'aws-cloudhsm',
+  AZURE_KEY_VAULT = 'azure-key-vault',
+  AZURE_HSM = 'azure-hsm',
+  GCP_KMS = 'gcp-kms',
+  GCP_HSM = 'gcp-hsm',
 }
 
 /**
  * Key state
  */
 export enum KeyState {
-  ENABLED = "enabled",
-  DISABLED = "disabled",
-  PENDING_DELETION = "pending-deletion",
-  PENDING_IMPORT = "pending-import",
-  UNAVAILABLE = "unavailable"
+  ENABLED = 'enabled',
+  DISABLED = 'disabled',
+  PENDING_DELETION = 'pending-deletion',
+  PENDING_IMPORT = 'pending-import',
+  UNAVAILABLE = 'unavailable',
 }
 
 /**
  * Key material type
  */
 export enum KeyMaterialType {
-  CUSTOMER_PROVIDED = "customer-provided",
-  AWS_OWNED = "aws-owned",
-  CUSTOMER_MANAGED = "customer-managed"
+  CUSTOMER_PROVIDED = 'customer-provided',
+  AWS_OWNED = 'aws-owned',
+  CUSTOMER_MANAGED = 'customer-managed',
 }
 
 /**
  * Secret types
  */
 export enum SecretType {
-  OPAQUE = "opaque",
-  DATABASE_CREDENTIALS = "database-credentials",
-  API_KEY = "api-key",
-  CERTIFICATE = "certificate",
-  SSH_KEY = "ssh-key",
-  OAUTH_TOKEN = "oauth-token",
-  CONNECTION_STRING = "connection-string"
+  OPAQUE = 'opaque',
+  DATABASE_CREDENTIALS = 'database-credentials',
+  API_KEY = 'api-key',
+  CERTIFICATE = 'certificate',
+  SSH_KEY = 'ssh-key',
+  OAUTH_TOKEN = 'oauth-token',
+  CONNECTION_STRING = 'connection-string',
 }
 
 /**
  * Certificate types
  */
 export enum CertificateType {
-  SELF_SIGNED = "self-signed",
-  CA_SIGNED = "ca-signed",
-  IMPORTED = "imported",
-  MANAGED = "managed"
+  SELF_SIGNED = 'self-signed',
+  CA_SIGNED = 'ca-signed',
+  IMPORTED = 'imported',
+  MANAGED = 'managed',
 }
 
 /**
  * Vault types
  */
 export enum VaultType {
-  STANDARD = "standard",
-  PREMIUM = "premium",
-  HSM = "hsm"
+  STANDARD = 'standard',
+  PREMIUM = 'premium',
+  HSM = 'hsm',
 }
 
 /**
@@ -851,7 +851,7 @@ export interface KeyPolicyStatement {
   Sid?: string;
 
   /** Effect */
-  Effect: "Allow" | "Deny";
+  Effect: 'Allow' | 'Deny';
 
   /** Principal */
   Principal?: string | string[] | { [key: string]: string | string[] };
@@ -1004,86 +1004,86 @@ export interface NetworkAccessRule {
  * Key operations
  */
 export enum KeyOperation {
-  ENCRYPT = "encrypt",
-  DECRYPT = "decrypt",
-  SIGN = "sign",
-  VERIFY = "verify",
-  WRAP_KEY = "wrap-key",
-  UNWRAP_KEY = "unwrap-key",
-  DERIVE_KEY = "derive-key",
-  GENERATE_DATA_KEY = "generate-data-key",
-  GENERATE_DATA_KEY_WITHOUT_PLAINTEXT = "generate-data-key-without-plaintext",
-  RE_ENCRYPT_FROM = "re-encrypt-from",
-  RE_ENCRYPT_TO = "re-encrypt-to",
-  CREATE_GRANT = "create-grant",
-  RETIRE_GRANT = "retire-grant",
-  DESCRIBE_KEY = "describe-key"
+  ENCRYPT = 'encrypt',
+  DECRYPT = 'decrypt',
+  SIGN = 'sign',
+  VERIFY = 'verify',
+  WRAP_KEY = 'wrap-key',
+  UNWRAP_KEY = 'unwrap-key',
+  DERIVE_KEY = 'derive-key',
+  GENERATE_DATA_KEY = 'generate-data-key',
+  GENERATE_DATA_KEY_WITHOUT_PLAINTEXT = 'generate-data-key-without-plaintext',
+  RE_ENCRYPT_FROM = 're-encrypt-from',
+  RE_ENCRYPT_TO = 're-encrypt-to',
+  CREATE_GRANT = 'create-grant',
+  RETIRE_GRANT = 'retire-grant',
+  DESCRIBE_KEY = 'describe-key',
 }
 
 /**
  * Secret operations
  */
 export enum SecretOperation {
-  GET = "get",
-  SET = "set",
-  DELETE = "delete",
-  LIST = "list",
-  BACKUP = "backup",
-  RESTORE = "restore",
-  RECOVER = "recover",
-  PURGE = "purge"
+  GET = 'get',
+  SET = 'set',
+  DELETE = 'delete',
+  LIST = 'list',
+  BACKUP = 'backup',
+  RESTORE = 'restore',
+  RECOVER = 'recover',
+  PURGE = 'purge',
 }
 
 /**
  * Secret version stages
  */
 export enum SecretVersionStage {
-  AWSCURRENT = "AWSCURRENT",
-  AWSPENDING = "AWSPENDING",
-  AWSPREVIOUS = "AWSPREVIOUS",
-  CURRENT = "current",
-  PENDING = "pending",
-  PREVIOUS = "previous"
+  AWSCURRENT = 'AWSCURRENT',
+  AWSPENDING = 'AWSPENDING',
+  AWSPREVIOUS = 'AWSPREVIOUS',
+  CURRENT = 'current',
+  PENDING = 'pending',
+  PREVIOUS = 'previous',
 }
 
 /**
  * Backup frequency
  */
 export enum BackupFrequency {
-  DAILY = "daily",
-  WEEKLY = "weekly",
-  MONTHLY = "monthly"
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
 }
 
 /**
  * Compliance standards
  */
 export enum ComplianceStandard {
-  FIPS_140_2 = "fips-140-2",
-  COMMON_CRITERIA = "common-criteria",
-  SOC_2 = "soc-2",
-  ISO_27001 = "iso-27001",
-  PCI_DSS = "pci-dss",
-  HIPAA = "hipaa",
-  GDPR = "gdpr"
+  FIPS_140_2 = 'fips-140-2',
+  COMMON_CRITERIA = 'common-criteria',
+  SOC_2 = 'soc-2',
+  ISO_27001 = 'iso-27001',
+  PCI_DSS = 'pci-dss',
+  HIPAA = 'hipaa',
+  GDPR = 'gdpr',
 }
 
 /**
  * Network rule types
  */
 export enum NetworkRuleType {
-  IP_ADDRESS = "ip-address",
-  IP_RANGE = "ip-range",
-  VIRTUAL_NETWORK = "virtual-network",
-  SERVICE_ENDPOINT = "service-endpoint"
+  IP_ADDRESS = 'ip-address',
+  IP_RANGE = 'ip-range',
+  VIRTUAL_NETWORK = 'virtual-network',
+  SERVICE_ENDPOINT = 'service-endpoint',
 }
 
 /**
  * Network rule actions
  */
 export enum NetworkRuleAction {
-  ALLOW = "allow",
-  DENY = "deny"
+  ALLOW = 'allow',
+  DENY = 'deny',
 }
 
 /**
@@ -1091,7 +1091,7 @@ export enum NetworkRuleAction {
  */
 export interface RotationNotificationConfig {
   /** Notification type */
-  type: "email" | "sms" | "webhook";
+  type: 'email' | 'sms' | 'webhook';
 
   /** Notification target */
   target: string;
@@ -1213,105 +1213,105 @@ export interface CertificateLifetimeTrigger {
  * Rotation events
  */
 export enum RotationEvent {
-  ROTATION_STARTED = "rotation-started",
-  ROTATION_COMPLETED = "rotation-completed",
-  ROTATION_FAILED = "rotation-failed"
+  ROTATION_STARTED = 'rotation-started',
+  ROTATION_COMPLETED = 'rotation-completed',
+  ROTATION_FAILED = 'rotation-failed',
 }
 
 /**
  * Certificate lifetime action types
  */
 export enum CertificateLifetimeActionType {
-  AUTO_RENEW = "auto-renew",
-  EMAIL_CONTACTS = "email-contacts"
+  AUTO_RENEW = 'auto-renew',
+  EMAIL_CONTACTS = 'email-contacts',
 }
 
 /**
  * Subject alternative name types
  */
 export enum SubjectAlternativeNameType {
-  DNS_NAME = "dns-name",
-  EMAIL = "email",
-  UPN = "upn",
-  IP_ADDRESS = "ip-address"
+  DNS_NAME = 'dns-name',
+  EMAIL = 'email',
+  UPN = 'upn',
+  IP_ADDRESS = 'ip-address',
 }
 
 /**
  * Key permissions
  */
 export enum KeyPermission {
-  BACKUP = "backup",
-  CREATE = "create",
-  DECRYPT = "decrypt",
-  DELETE = "delete",
-  ENCRYPT = "encrypt",
-  GET = "get",
-  IMPORT = "import",
-  LIST = "list",
-  PURGE = "purge",
-  RECOVER = "recover",
-  RESTORE = "restore",
-  SIGN = "sign",
-  UNWRAP_KEY = "unwrap-key",
-  UPDATE = "update",
-  VERIFY = "verify",
-  WRAP_KEY = "wrap-key"
+  BACKUP = 'backup',
+  CREATE = 'create',
+  DECRYPT = 'decrypt',
+  DELETE = 'delete',
+  ENCRYPT = 'encrypt',
+  GET = 'get',
+  IMPORT = 'import',
+  LIST = 'list',
+  PURGE = 'purge',
+  RECOVER = 'recover',
+  RESTORE = 'restore',
+  SIGN = 'sign',
+  UNWRAP_KEY = 'unwrap-key',
+  UPDATE = 'update',
+  VERIFY = 'verify',
+  WRAP_KEY = 'wrap-key',
 }
 
 /**
  * Secret permissions
  */
 export enum SecretPermission {
-  BACKUP = "backup",
-  DELETE = "delete",
-  GET = "get",
-  LIST = "list",
-  PURGE = "purge",
-  RECOVER = "recover",
-  RESTORE = "restore",
-  SET = "set"
+  BACKUP = 'backup',
+  DELETE = 'delete',
+  GET = 'get',
+  LIST = 'list',
+  PURGE = 'purge',
+  RECOVER = 'recover',
+  RESTORE = 'restore',
+  SET = 'set',
 }
 
 /**
  * Certificate permissions
  */
 export enum CertificatePermission {
-  BACKUP = "backup",
-  CREATE = "create",
-  DELETE = "delete",
-  DELETE_ISSUERS = "delete-issuers",
-  GET = "get",
-  GET_ISSUERS = "get-issuers",
-  IMPORT = "import",
-  LIST = "list",
-  LIST_ISSUERS = "list-issuers",
-  MANAGE_CONTACTS = "manage-contacts",
-  MANAGE_ISSUERS = "manage-issuers",
-  PURGE = "purge",
-  RECOVER = "recover",
-  RESTORE = "restore",
-  SET_ISSUERS = "set-issuers",
-  UPDATE = "update"
+  BACKUP = 'backup',
+  CREATE = 'create',
+  DELETE = 'delete',
+  DELETE_ISSUERS = 'delete-issuers',
+  GET = 'get',
+  GET_ISSUERS = 'get-issuers',
+  IMPORT = 'import',
+  LIST = 'list',
+  LIST_ISSUERS = 'list-issuers',
+  MANAGE_CONTACTS = 'manage-contacts',
+  MANAGE_ISSUERS = 'manage-issuers',
+  PURGE = 'purge',
+  RECOVER = 'recover',
+  RESTORE = 'restore',
+  SET_ISSUERS = 'set-issuers',
+  UPDATE = 'update',
 }
 
 /**
  * Storage permissions
  */
 export enum StoragePermission {
-  BACKUP = "backup",
-  DELETE = "delete",
-  DELETE_SAS = "delete-sas",
-  GET = "get",
-  GET_SAS = "get-sas",
-  LIST = "list",
-  LIST_SAS = "list-sas",
-  PURGE = "purge",
-  RECOVER = "recover",
-  REGENERATE_KEY = "regenerate-key",
-  RESTORE = "restore",
-  SET = "set",
-  SET_SAS = "set-sas",
-  UPDATE = "update"
+  BACKUP = 'backup',
+  DELETE = 'delete',
+  DELETE_SAS = 'delete-sas',
+  GET = 'get',
+  GET_SAS = 'get-sas',
+  LIST = 'list',
+  LIST_SAS = 'list-sas',
+  PURGE = 'purge',
+  RECOVER = 'recover',
+  REGENERATE_KEY = 'regenerate-key',
+  RESTORE = 'restore',
+  SET = 'set',
+  SET_SAS = 'set-sas',
+  UPDATE = 'update',
 }
 
 /**
@@ -1634,11 +1634,11 @@ export interface SecretMonitoringConfig {
  * Secret store types
  */
 export enum SecretStoreType {
-  AWS_SECRETS_MANAGER = "aws-secrets-manager",
-  AZURE_KEY_VAULT = "azure-key-vault",
-  GCP_SECRET_MANAGER = "gcp-secret-manager",
-  HASHICORP_VAULT = "hashicorp-vault",
-  KUBERNETES_SECRETS = "kubernetes-secrets"
+  AWS_SECRETS_MANAGER = 'aws-secrets-manager',
+  AZURE_KEY_VAULT = 'azure-key-vault',
+  GCP_SECRET_MANAGER = 'gcp-secret-manager',
+  HASHICORP_VAULT = 'hashicorp-vault',
+  KUBERNETES_SECRETS = 'kubernetes-secrets',
 }
 
 /**
@@ -1710,12 +1710,12 @@ export interface SecretSoftDeleteConfig {
  * Secret format
  */
 export enum SecretFormat {
-  TEXT = "text",
-  JSON = "json",
-  YAML = "yaml",
-  XML = "xml",
-  BINARY = "binary",
-  KEY_VALUE = "key-value"
+  TEXT = 'text',
+  JSON = 'json',
+  YAML = 'yaml',
+  XML = 'xml',
+  BINARY = 'binary',
+  KEY_VALUE = 'key-value',
 }
 
 /**
@@ -1855,12 +1855,12 @@ export interface SecretComplianceRequirement {
  * Secret template type
  */
 export enum SecretTemplateType {
-  DATABASE_CREDENTIALS = "database-credentials",
-  API_CREDENTIALS = "api-credentials",
-  CERTIFICATE = "certificate",
-  SSH_KEY = "ssh-key",
-  OAUTH_TOKEN = "oauth-token",
-  CUSTOM = "custom"
+  DATABASE_CREDENTIALS = 'database-credentials',
+  API_CREDENTIALS = 'api-credentials',
+  CERTIFICATE = 'certificate',
+  SSH_KEY = 'ssh-key',
+  OAUTH_TOKEN = 'oauth-token',
+  CUSTOM = 'custom',
 }
 
 /**
@@ -2020,18 +2020,18 @@ export interface SecretTimeRestriction {
  * Secret replication mode
  */
 export enum SecretReplicationMode {
-  SYNCHRONOUS = "synchronous",
-  ASYNCHRONOUS = "asynchronous",
-  EVENTUAL_CONSISTENCY = "eventual-consistency"
+  SYNCHRONOUS = 'synchronous',
+  ASYNCHRONOUS = 'asynchronous',
+  EVENTUAL_CONSISTENCY = 'eventual-consistency',
 }
 
 /**
  * Secret conflict resolution
  */
 export enum SecretConflictResolution {
-  LAST_WRITER_WINS = "last-writer-wins",
-  FIRST_WRITER_WINS = "first-writer-wins",
-  MANUAL_RESOLUTION = "manual-resolution"
+  LAST_WRITER_WINS = 'last-writer-wins',
+  FIRST_WRITER_WINS = 'first-writer-wins',
+  MANUAL_RESOLUTION = 'manual-resolution',
 }
 
 /**
@@ -2083,45 +2083,45 @@ export interface SecretLogAggregationConfig {
  * Secret store permissions
  */
 export enum SecretStorePermission {
-  READ = "read",
-  WRITE = "write",
-  DELETE = "delete",
-  LIST = "list",
-  ADMIN = "admin"
+  READ = 'read',
+  WRITE = 'write',
+  DELETE = 'delete',
+  LIST = 'list',
+  ADMIN = 'admin',
 }
 
 /**
  * Secret network rule type
  */
 export enum SecretNetworkRuleType {
-  IP_ADDRESS = "ip-address",
-  IP_RANGE = "ip-range",
-  SUBNET = "subnet",
-  VPC = "vpc",
-  SERVICE_ENDPOINT = "service-endpoint"
+  IP_ADDRESS = 'ip-address',
+  IP_RANGE = 'ip-range',
+  SUBNET = 'subnet',
+  VPC = 'vpc',
+  SERVICE_ENDPOINT = 'service-endpoint',
 }
 
 /**
  * Secret backup frequency
  */
 export enum SecretBackupFrequency {
-  HOURLY = "hourly",
-  DAILY = "daily",
-  WEEKLY = "weekly",
-  MONTHLY = "monthly"
+  HOURLY = 'hourly',
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
 }
 
 /**
  * Secret compliance standard
  */
 export enum SecretComplianceStandard {
-  SOC_2 = "soc-2",
-  ISO_27001 = "iso-27001",
-  PCI_DSS = "pci-dss",
-  HIPAA = "hipaa",
-  GDPR = "gdpr",
-  FedRAMP = "fedramp",
-  FIPS_140_2 = "fips-140-2"
+  SOC_2 = 'soc-2',
+  ISO_27001 = 'iso-27001',
+  PCI_DSS = 'pci-dss',
+  HIPAA = 'hipaa',
+  GDPR = 'gdpr',
+  FedRAMP = 'fedramp',
+  FIPS_140_2 = 'fips-140-2',
 }
 
 /**
@@ -2162,67 +2162,67 @@ export interface SecretClassificationConfig {
  * Secret notification type
  */
 export enum SecretNotificationType {
-  EMAIL = "email",
-  SMS = "sms",
-  WEBHOOK = "webhook",
-  SLACK = "slack",
-  TEAMS = "teams"
+  EMAIL = 'email',
+  SMS = 'sms',
+  WEBHOOK = 'webhook',
+  SLACK = 'slack',
+  TEAMS = 'teams',
 }
 
 /**
  * Secret notification event
  */
 export enum SecretNotificationEvent {
-  CREATED = "created",
-  UPDATED = "updated",
-  DELETED = "deleted",
-  ACCESSED = "accessed",
-  ROTATED = "rotated",
-  EXPIRED = "expired",
-  EXPIRING_SOON = "expiring-soon",
-  ROTATION_FAILED = "rotation-failed"
+  CREATED = 'created',
+  UPDATED = 'updated',
+  DELETED = 'deleted',
+  ACCESSED = 'accessed',
+  ROTATED = 'rotated',
+  EXPIRED = 'expired',
+  EXPIRING_SOON = 'expiring-soon',
+  ROTATION_FAILED = 'rotation-failed',
 }
 
 /**
  * Secret validation rule type
  */
 export enum SecretValidationRuleType {
-  REGEX = "regex",
-  LENGTH = "length",
-  COMPLEXITY = "complexity",
-  CUSTOM = "custom"
+  REGEX = 'regex',
+  LENGTH = 'length',
+  COMPLEXITY = 'complexity',
+  CUSTOM = 'custom',
 }
 
 /**
  * Secret principal type
  */
 export enum SecretPrincipalType {
-  USER = "user",
-  GROUP = "group",
-  ROLE = "role",
-  SERVICE = "service",
-  APPLICATION = "application"
+  USER = 'user',
+  GROUP = 'group',
+  ROLE = 'role',
+  SERVICE = 'service',
+  APPLICATION = 'application',
 }
 
 /**
  * Secret condition operator
  */
 export enum SecretConditionOperator {
-  EQUALS = "equals",
-  NOT_EQUALS = "not-equals",
-  CONTAINS = "contains",
-  NOT_CONTAINS = "not-contains",
-  STARTS_WITH = "starts-with",
-  ENDS_WITH = "ends-with",
-  REGEX = "regex"
+  EQUALS = 'equals',
+  NOT_EQUALS = 'not-equals',
+  CONTAINS = 'contains',
+  NOT_CONTAINS = 'not-contains',
+  STARTS_WITH = 'starts-with',
+  ENDS_WITH = 'ends-with',
+  REGEX = 'regex',
 }
 
 /**
  * Policy effect
  */
 export enum PolicyEffect {
-  ALLOW = "allow",
-  DENY = "deny"
+  ALLOW = 'allow',
+  DENY = 'deny',
 }
 
 /**
@@ -2274,10 +2274,10 @@ export interface SecretDashboardWidget {
  * Secret log format
  */
 export enum SecretLogFormat {
-  JSON = "json",
-  TEXT = "text",
-  CSV = "csv",
-  SYSLOG = "syslog"
+  JSON = 'json',
+  TEXT = 'text',
+  CSV = 'csv',
+  SYSLOG = 'syslog',
 }
 
 /**
@@ -2335,20 +2335,20 @@ export interface SecretAutoClassificationRule {
  * Secret alert severity
  */
 export enum SecretAlertSeverity {
-  LOW = "low",
-  MEDIUM = "medium",
-  HIGH = "high",
-  CRITICAL = "critical"
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  CRITICAL = 'critical',
 }
 
 /**
  * Secret dashboard widget type
  */
 export enum SecretDashboardWidgetType {
-  METRIC = "metric",
-  CHART = "chart",
-  TABLE = "table",
-  ALERT = "alert"
+  METRIC = 'metric',
+  CHART = 'chart',
+  TABLE = 'table',
+  ALERT = 'alert',
 }
 
 /**
@@ -2376,7 +2376,7 @@ export interface PolicyStatement {
   Sid?: string;
 
   /** Effect (Allow/Deny) */
-  Effect: "Allow" | "Deny";
+  Effect: 'Allow' | 'Deny';
 
   /** Actions */
   Action?: string | string[];
@@ -2470,7 +2470,7 @@ export interface AccessKeyConfig {
   keyId?: string;
 
   /** Status (Active/Inactive) */
-  status?: "Active" | "Inactive";
+  status?: 'Active' | 'Inactive';
 
   /** Creation date */
   createDate?: Date;
@@ -2506,8 +2506,8 @@ export interface ServiceAccountKeyConfig {
  * Service account key types
  */
 export enum ServiceAccountKeyType {
-  USER_MANAGED = "USER_MANAGED",
-  SYSTEM_MANAGED = "SYSTEM_MANAGED"
+  USER_MANAGED = 'USER_MANAGED',
+  SYSTEM_MANAGED = 'SYSTEM_MANAGED',
 }
 
 /**
@@ -2525,11 +2525,11 @@ export interface AttachmentTarget {
  * Attachment target types
  */
 export enum AttachmentTargetType {
-  USER = "user",
-  GROUP = "group",
-  ROLE = "role",
-  SERVICE_ACCOUNT = "service-account",
-  APPLICATION = "application"
+  USER = 'user',
+  GROUP = 'group',
+  ROLE = 'role',
+  SERVICE_ACCOUNT = 'service-account',
+  APPLICATION = 'application',
 }
 
 /**
@@ -2551,7 +2551,7 @@ export interface ResourceAccessItem {
   id: string;
 
   /** Type */
-  type: "Role" | "Scope";
+  type: 'Role' | 'Scope';
 }
 
 /**
@@ -2600,7 +2600,7 @@ export interface OAuth2Permission {
   value: string;
 
   /** Type */
-  type: "Admin" | "User";
+  type: 'Admin' | 'User';
 
   /** Is enabled */
   isEnabled: boolean;
@@ -2623,7 +2623,7 @@ export interface ConditionalAccessPolicy {
   sessionControls?: SessionControls;
 
   /** State */
-  state: "enabled" | "disabled" | "enabledForReportingButNotEnforced";
+  state: 'enabled' | 'disabled' | 'enabledForReportingButNotEnforced';
 }
 
 /**
@@ -2718,7 +2718,7 @@ export interface DeviceStateCondition {
  */
 export interface GrantControls {
   /** Operator */
-  operator: "AND" | "OR";
+  operator: 'AND' | 'OR';
 
   /** Built-in controls */
   builtInControls?: string[];
@@ -2763,7 +2763,7 @@ export interface CloudAppSecurity {
   isEnabled: boolean;
 
   /** Cloud app security type */
-  cloudAppSecurityType: "mcasConfigured" | "monitorOnly" | "blockDownloads";
+  cloudAppSecurityType: 'mcasConfigured' | 'monitorOnly' | 'blockDownloads';
 }
 
 /**
@@ -2774,7 +2774,7 @@ export interface SignInFrequency {
   isEnabled: boolean;
 
   /** Type */
-  type: "days" | "hours";
+  type: 'days' | 'hours';
 
   /** Value */
   value: number;
@@ -2788,7 +2788,7 @@ export interface PersistentBrowserSession {
   isEnabled: boolean;
 
   /** Mode */
-  mode: "always" | "never";
+  mode: 'always' | 'never';
 }
 
 /**
@@ -2799,7 +2799,7 @@ export interface IpRestriction {
   ipAddress: string;
 
   /** Action */
-  action: "allow" | "deny";
+  action: 'allow' | 'deny';
 
   /** Description */
   description?: string;
@@ -2830,7 +2830,7 @@ export interface DeviceCompliancePolicy {
   name: string;
 
   /** Platform */
-  platform: "windows" | "macOS" | "iOS" | "android";
+  platform: 'windows' | 'macOS' | 'iOS' | 'android';
 
   /** Compliance rules */
   complianceRules: ComplianceRule[];
@@ -2847,7 +2847,7 @@ export interface ComplianceRule {
   value: string;
 
   /** Operator */
-  operator: "equals" | "notEquals" | "greaterThan" | "lessThan";
+  operator: 'equals' | 'notEquals' | 'greaterThan' | 'lessThan';
 }
 
 /**
@@ -2855,7 +2855,7 @@ export interface ComplianceRule {
  */
 export interface LogDestination {
   /** Destination type */
-  type: "cloudWatch" | "azureMonitor" | "cloudLogging" | "storage";
+  type: 'cloudWatch' | 'azureMonitor' | 'cloudLogging' | 'storage';
 
   /** Destination identifier */
   identifier: string;
@@ -2869,7 +2869,7 @@ export interface IdentityProvider {
   name: string;
 
   /** Provider type */
-  type: "saml" | "oidc" | "oauth2";
+  type: 'saml' | 'oidc' | 'oauth2';
 
   /** Metadata URL */
   metadataUrl?: string;
@@ -3276,11 +3276,11 @@ export interface KeyVaultOutput {
  * Certificate status
  */
 export enum CertificateStatus {
-  ACTIVE = "active",
-  EXPIRED = "expired",
-  REVOKED = "revoked",
-  PENDING = "pending",
-  FAILED = "failed"
+  ACTIVE = 'active',
+  EXPIRED = 'expired',
+  REVOKED = 'revoked',
+  PENDING = 'pending',
+  FAILED = 'failed',
 }
 
 /**
@@ -3427,24 +3427,24 @@ export interface SecretTemplateOutput {
  * Secret store status
  */
 export enum SecretStoreStatus {
-  ACTIVE = "active",
-  INACTIVE = "inactive",
-  CREATING = "creating",
-  DELETING = "deleting",
-  ERROR = "error"
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  CREATING = 'creating',
+  DELETING = 'deleting',
+  ERROR = 'error',
 }
 
 /**
  * Secret status
  */
 export enum SecretStatus {
-  ACTIVE = "active",
-  INACTIVE = "inactive",
-  PENDING_ROTATION = "pending-rotation",
-  ROTATING = "rotating",
-  EXPIRED = "expired",
-  DELETED = "deleted",
-  ERROR = "error"
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  PENDING_ROTATION = 'pending-rotation',
+  ROTATING = 'rotating',
+  EXPIRED = 'expired',
+  DELETED = 'deleted',
+  ERROR = 'error',
 }
 
 /**
@@ -3468,10 +3468,10 @@ export interface SecretComplianceStatus {
  * Secret template status
  */
 export enum SecretTemplateStatus {
-  ACTIVE = "active",
-  INACTIVE = "inactive",
-  DEPRECATED = "deprecated",
-  DRAFT = "draft"
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  DEPRECATED = 'deprecated',
+  DRAFT = 'draft',
 }
 
 /**
@@ -3489,7 +3489,7 @@ export const DEFAULT_SECURITY_CONFIG: Partial<SecurityConfig> = {
     enabled: false,
     gracePeriodDays: 30,
     trustedDevices: false,
-    rememberMfaDays: 30
+    rememberMfaDays: 30,
   },
   passwordPolicy: {
     minLength: 8,
@@ -3500,7 +3500,7 @@ export const DEFAULT_SECURITY_CONFIG: Partial<SecurityConfig> = {
     expirationDays: 90,
     historyCount: 5,
     lockoutThreshold: 5,
-    lockoutDurationMinutes: 30
+    lockoutDurationMinutes: 30,
   },
   auditConfig: {
     enabled: true,
@@ -3509,9 +3509,9 @@ export const DEFAULT_SECURITY_CONFIG: Partial<SecurityConfig> = {
       AuditEvent.LOGIN,
       AuditEvent.FAILED_LOGIN,
       AuditEvent.ROLE_ASSIGNMENT,
-      AuditEvent.POLICY_CHANGE
+      AuditEvent.POLICY_CHANGE,
     ],
-    realTimeMonitoring: false
+    realTimeMonitoring: false,
   },
   keyManagement: {
     enabled: false,
@@ -3521,20 +3521,20 @@ export const DEFAULT_SECURITY_CONFIG: Partial<SecurityConfig> = {
     keyVaults: [],
     keyRotation: {
       enabled: false,
-      rotationIntervalDays: 365
+      rotationIntervalDays: 365,
     },
     accessPolicies: [],
     backupConfig: {
       enabled: false,
       frequency: BackupFrequency.WEEKLY,
-      retentionDays: 30
+      retentionDays: 30,
     },
     complianceConfig: {
       standards: [],
       auditLogging: true,
       monitoring: true,
-      reporting: false
-    }
+      reporting: false,
+    },
   },
   secretsManagement: {
     enabled: false,
@@ -3543,19 +3543,19 @@ export const DEFAULT_SECURITY_CONFIG: Partial<SecurityConfig> = {
     secretTemplates: [],
     rotationConfig: {
       enabled: false,
-      defaultIntervalDays: 90
+      defaultIntervalDays: 90,
     },
     accessPolicies: [],
     backupConfig: {
       enabled: false,
       frequency: SecretBackupFrequency.WEEKLY,
-      retentionDays: 30
+      retentionDays: 30,
     },
     complianceConfig: {
       standards: [],
       auditLogging: true,
       monitoring: true,
-      reporting: false
-    }
-  }
+      reporting: false,
+    },
+  },
 };

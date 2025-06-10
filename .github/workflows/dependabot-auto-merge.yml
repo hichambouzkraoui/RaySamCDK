@@ -1,0 +1,132 @@
+name: Dependabot Auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run tests
+      run: |
+        npm run lint
+        npm run type-check
+        npm test
+        npm run build
+
+    - name: Check dependency type
+      id: dependency-type
+      run: |
+        # Get the dependency name and type from PR title
+        PR_TITLE="${{ github.event.pull_request.title }}"
+        
+        if [[ $PR_TITLE == *"(deps-dev)"* ]]; then
+          echo "type=dev" >> $GITHUB_OUTPUT
+        elif [[ $PR_TITLE == *"(deps)"* ]]; then
+          echo "type=production" >> $GITHUB_OUTPUT
+        else
+          echo "type=unknown" >> $GITHUB_OUTPUT
+        fi
+        
+        # Extract version change type
+        if [[ $PR_TITLE == *"patch"* ]] || [[ $PR_TITLE =~ [0-9]+\.[0-9]+\.[0-9]+ ]]; then
+          echo "version-type=patch" >> $GITHUB_OUTPUT
+        elif [[ $PR_TITLE == *"minor"* ]]; then
+          echo "version-type=minor" >> $GITHUB_OUTPUT
+        elif [[ $PR_TITLE == *"major"* ]]; then
+          echo "version-type=major" >> $GITHUB_OUTPUT
+        else
+          echo "version-type=unknown" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Auto-approve dev dependencies
+      if: steps.dependency-type.outputs.type == 'dev'
+      run: |
+        gh pr review --approve "${{ github.event.pull_request.number }}" \
+          --body "Auto-approving dev dependency update"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Auto-approve patch updates
+      if: steps.dependency-type.outputs.version-type == 'patch'
+      run: |
+        gh pr review --approve "${{ github.event.pull_request.number }}" \
+          --body "Auto-approving patch version update"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Request review for major updates
+      if: steps.dependency-type.outputs.version-type == 'major'
+      run: |
+        gh pr edit "${{ github.event.pull_request.number }}" \
+          --add-reviewer "hichambouzkraoui" \
+          --body "⚠️ Major version update detected. Manual review required."
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Enable auto-merge for safe updates
+      if: |
+        (steps.dependency-type.outputs.type == 'dev') ||
+        (steps.dependency-type.outputs.version-type == 'patch')
+      run: |
+        gh pr merge --auto --squash "${{ github.event.pull_request.number }}"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Add labels
+      run: |
+        LABELS="dependencies"
+        
+        if [ "${{ steps.dependency-type.outputs.type }}" = "dev" ]; then
+          LABELS="$LABELS,dev-dependencies"
+        fi
+        
+        if [ "${{ steps.dependency-type.outputs.version-type }}" = "major" ]; then
+          LABELS="$LABELS,major-update,needs-review"
+        elif [ "${{ steps.dependency-type.outputs.version-type }}" = "minor" ]; then
+          LABELS="$LABELS,minor-update"
+        elif [ "${{ steps.dependency-type.outputs.version-type }}" = "patch" ]; then
+          LABELS="$LABELS,patch-update,auto-merge"
+        fi
+        
+        gh pr edit "${{ github.event.pull_request.number }}" --add-label "$LABELS"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Comment on PR
+      run: |
+        COMMENT="🤖 **Dependabot Auto-merge Analysis**\n\n"
+        COMMENT="${COMMENT}📦 **Dependency Type**: ${{ steps.dependency-type.outputs.type }}\n"
+        COMMENT="${COMMENT}🔢 **Version Change**: ${{ steps.dependency-type.outputs.version-type }}\n\n"
+        
+        if [ "${{ steps.dependency-type.outputs.type }}" = "dev" ] || [ "${{ steps.dependency-type.outputs.version-type }}" = "patch" ]; then
+          COMMENT="${COMMENT}✅ **Auto-merge enabled** - This PR will be automatically merged after CI passes.\n"
+        elif [ "${{ steps.dependency-type.outputs.version-type }}" = "major" ]; then
+          COMMENT="${COMMENT}⚠️ **Manual review required** - Major version updates need human approval.\n"
+        else
+          COMMENT="${COMMENT}🔍 **Review recommended** - Please review this dependency update.\n"
+        fi
+        
+        COMMENT="${COMMENT}\n---\n"
+        COMMENT="${COMMENT}*This comment was generated automatically by the Dependabot Auto-merge workflow.*"
+        
+        gh pr comment "${{ github.event.pull_request.number }}" --body "$COMMENT"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

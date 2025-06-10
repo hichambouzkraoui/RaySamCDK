@@ -1,30 +1,30 @@
 /**
  * Multi-Cloud CDK Library - DNS Zone
- * 
+ *
  * This file contains the main DnsZone class that abstracts
  * DNS zones across AWS Route 53, Azure DNS, and GCP Cloud DNS.
  */
 
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider } from "../core/types";
-import { 
-  DnsZoneConfig, 
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider } from '../core/types';
+import {
+  DnsZoneConfig,
   DnsZoneOutput,
   DnsRecordConfig,
   DnsRecordOutput,
-  DEFAULT_DNS_ZONE_CONFIG 
-} from "./dns-config";
-import { DEFAULT_REGIONS } from "../core/instance-mappings";
+  DEFAULT_DNS_ZONE_CONFIG,
+} from './dns-config';
+import { DEFAULT_REGIONS } from '../core/instance-mappings';
 
 // Provider-specific implementations
-import { AwsDnsZone } from "./providers/aws-dns";
-import { AzureDnsZone } from "./providers/azure-dns";
-import { GcpDnsZone } from "./providers/gcp-dns";
+import { AwsDnsZone } from './providers/aws-dns';
+import { AzureDnsZone } from './providers/azure-dns';
+import { GcpDnsZone } from './providers/gcp-dns';
 
 /**
  * Multi-cloud DNS zone abstraction
- * 
+ *
  * This class provides a unified interface for creating DNS zones
  * across AWS Route 53, Azure DNS, and GCP Cloud DNS.
  */
@@ -38,7 +38,7 @@ export class DnsZone extends BaseResource {
       ...DEFAULT_DNS_ZONE_CONFIG,
       ...config,
       // Ensure region is set
-      region: config.region || DEFAULT_REGIONS[config.provider]
+      region: config.region || DEFAULT_REGIONS[config.provider],
     } as DnsZoneConfig;
 
     super(scope, id, mergedConfig);
@@ -49,21 +49,22 @@ export class DnsZone extends BaseResource {
    */
   protected validateConfig(): void {
     super.validateConfig();
-    
+
     // Get the config from the base class
     const config = this.config as DnsZoneConfig;
-    
+
     // Validate domain name
     if (!config.domainName) {
-      throw new Error("Domain name is required for DNS zone");
+      throw new Error('Domain name is required for DNS zone');
     }
-    
+
     // Validate domain name format (basic validation)
-    const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
+    const domainRegex =
+      /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
     if (!domainRegex.test(config.domainName)) {
       throw new Error(`Invalid domain name format: ${config.domainName}`);
     }
-    
+
     // Validate DNS records
     if (config.records) {
       config.records.forEach((record, index) => {
@@ -76,17 +77,17 @@ export class DnsZone extends BaseResource {
         if (!record.values || record.values.length === 0) {
           throw new Error(`DNS record ${record.name} must have at least one value`);
         }
-        
+
         // Validate TTL
         if (record.ttl !== undefined && (record.ttl < 0 || record.ttl > 2147483647)) {
           throw new Error(`DNS record ${record.name} TTL must be between 0 and 2147483647`);
         }
-        
+
         // Validate record values based on type
         this.validateRecordValues(record);
       });
     }
-    
+
     // Validate health checks
     if (config.healthChecks) {
       config.healthChecks.forEach((healthCheck, index) => {
@@ -101,10 +102,13 @@ export class DnsZone extends BaseResource {
         }
       });
     }
-    
+
     // Validate VPC associations for private zones
-    if (config.zoneType === "private" && (!config.vpcAssociations || config.vpcAssociations.length === 0)) {
-      console.warn("Private DNS zone should have at least one VPC association");
+    if (
+      config.zoneType === 'private' &&
+      (!config.vpcAssociations || config.vpcAssociations.length === 0)
+    ) {
+      console.warn('Private DNS zone should have at least one VPC association');
     }
   }
 
@@ -113,39 +117,39 @@ export class DnsZone extends BaseResource {
    */
   private validateRecordValues(record: DnsRecordConfig): void {
     const { type, values } = record;
-    
+
     switch (type) {
-      case "A":
+      case 'A':
         values.forEach(value => {
           if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(value)) {
             throw new Error(`Invalid A record value: ${value}`);
           }
         });
         break;
-        
-      case "AAAA":
+
+      case 'AAAA':
         values.forEach(value => {
           if (!/^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/.test(value)) {
             throw new Error(`Invalid AAAA record value: ${value}`);
           }
         });
         break;
-        
-      case "CNAME":
+
+      case 'CNAME':
         if (values.length > 1) {
-          throw new Error("CNAME record can only have one value");
+          throw new Error('CNAME record can only have one value');
         }
         break;
-        
-      case "MX":
+
+      case 'MX':
         values.forEach(value => {
           if (!/^\d+\s+\S+$/.test(value)) {
             throw new Error(`Invalid MX record value: ${value}`);
           }
         });
         break;
-        
-      case "SRV":
+
+      case 'SRV':
         values.forEach(value => {
           if (!/^\d+\s+\d+\s+\d+\s+\S+$/.test(value)) {
             throw new Error(`Invalid SRV record value: ${value}`);
@@ -165,17 +169,17 @@ export class DnsZone extends BaseResource {
     // Create provider-specific DNS zone
     switch (this.provider) {
       case CloudProvider.AWS:
-        this.providerDns = new AwsDnsZone(this, "aws-route53", config);
+        this.providerDns = new AwsDnsZone(this, 'aws-route53', config);
         break;
-        
+
       case CloudProvider.AZURE:
-        this.providerDns = new AzureDnsZone(this, "azure-dns", config);
+        this.providerDns = new AzureDnsZone(this, 'azure-dns', config);
         break;
-        
+
       case CloudProvider.GCP:
-        this.providerDns = new GcpDnsZone(this, "gcp-dns", config);
+        this.providerDns = new GcpDnsZone(this, 'gcp-dns', config);
         break;
-        
+
       default:
         throw new Error(`Unsupported provider: ${this.provider}`);
     }
@@ -290,14 +294,14 @@ export class DnsZone extends BaseResource {
 }
 
 // Re-export types for convenience
-export { CloudProvider } from "../core/types";
-export { 
-  DnsZoneConfig, 
-  DnsZoneOutput, 
-  DnsRecordConfig, 
+export { CloudProvider } from '../core/types';
+export {
+  DnsZoneConfig,
+  DnsZoneOutput,
+  DnsRecordConfig,
   DnsRecordOutput,
   DnsRecordType,
   DnsZoneType,
   RoutingPolicyType,
-  HealthCheckType
-} from "./dns-config";
+  HealthCheckType,
+} from './dns-config';

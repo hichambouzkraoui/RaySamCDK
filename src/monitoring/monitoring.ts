@@ -1,6 +1,6 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
 import {
   MonitoringConfig,
   MonitoringOutput,
@@ -12,11 +12,11 @@ import {
   AlertRule,
   AlertChannel,
   MonitoringStatus,
-  DEFAULT_MONITORING_CONFIG
-} from "./monitoring-config";
-import { AwsMonitoring } from "./providers/aws-monitoring";
-import { AzureMonitoring } from "./providers/azure-monitoring";
-import { GcpMonitoring } from "./providers/gcp-monitoring";
+  DEFAULT_MONITORING_CONFIG,
+} from './monitoring-config';
+import { AwsMonitoring } from './providers/aws-monitoring';
+import { AzureMonitoring } from './providers/azure-monitoring';
+import { GcpMonitoring } from './providers/gcp-monitoring';
 
 /**
  * Multi-cloud monitoring service
@@ -34,7 +34,7 @@ export class Monitoring extends BaseResource {
       provider: config.provider,
       region: config.region,
       name: config.name,
-      tags: config.tags
+      tags: config.tags,
     };
 
     super(scope, id, baseConfig);
@@ -42,7 +42,7 @@ export class Monitoring extends BaseResource {
     // Merge with default configuration
     this.config = {
       ...DEFAULT_MONITORING_CONFIG,
-      ...config
+      ...config,
     };
 
     // Validate configuration
@@ -101,23 +101,25 @@ export class Monitoring extends BaseResource {
   private validateMonitoringConfig(config: MonitoringConfig): void {
     // Validate required fields
     if (!config.name || config.name.trim().length === 0) {
-      throw new Error("Monitoring service name is required");
+      throw new Error('Monitoring service name is required');
     }
 
     if (!config.region || config.region.trim().length === 0) {
-      throw new Error("Region is required");
+      throw new Error('Region is required');
     }
 
     // Validate monitoring service name format
     const namePattern = /^[a-zA-Z][a-zA-Z0-9-_]*$/;
     if (!namePattern.test(config.name)) {
-      throw new Error("Monitoring service name must start with a letter and contain only letters, numbers, hyphens, and underscores");
+      throw new Error(
+        'Monitoring service name must start with a letter and contain only letters, numbers, hyphens, and underscores'
+      );
     }
 
     // Validate metrics configuration
     if (config.metrics?.enabled) {
       if (config.metrics.collectionInterval && config.metrics.collectionInterval < 1) {
-        throw new Error("Metrics collection interval must be at least 1 second");
+        throw new Error('Metrics collection interval must be at least 1 second');
       }
 
       // Validate custom metrics
@@ -235,10 +237,10 @@ export class Monitoring extends BaseResource {
     // Validate retention configuration
     if (config.retention) {
       if (config.retention.metricsRetentionDays < 1) {
-        throw new Error("Metrics retention must be at least 1 day");
+        throw new Error('Metrics retention must be at least 1 day');
       }
       if (config.retention.logsRetentionDays < 1) {
-        throw new Error("Logs retention must be at least 1 day");
+        throw new Error('Logs retention must be at least 1 day');
       }
     }
 
@@ -246,16 +248,18 @@ export class Monitoring extends BaseResource {
     if (config.provider === CloudProvider.AWS) {
       // AWS-specific validations
       if (config.metrics?.customMetrics) {
-        config.metrics.customMetrics.forEach((metric) => {
-          if (metric.namespace.startsWith("AWS/")) {
-            console.warn(`Custom metric '${metric.name}' uses AWS reserved namespace '${metric.namespace}'`);
+        config.metrics.customMetrics.forEach(metric => {
+          if (metric.namespace.startsWith('AWS/')) {
+            console.warn(
+              `Custom metric '${metric.name}' uses AWS reserved namespace '${metric.namespace}'`
+            );
           }
         });
       }
     } else if (config.provider === CloudProvider.AZURE) {
       // Azure-specific validations
       if (config.logging?.logGroups) {
-        config.logging.logGroups.forEach((logGroup) => {
+        config.logging.logGroups.forEach(logGroup => {
           if (logGroup.name.length > 63) {
             throw new Error(`Azure log group name '${logGroup.name}' cannot exceed 63 characters`);
           }
@@ -264,9 +268,11 @@ export class Monitoring extends BaseResource {
     } else if (config.provider === CloudProvider.GCP) {
       // GCP-specific validations
       if (config.metrics?.customMetrics) {
-        config.metrics.customMetrics.forEach((metric) => {
-          if (!metric.namespace.startsWith("custom.googleapis.com/")) {
-            console.warn(`GCP custom metric '${metric.name}' should use namespace starting with 'custom.googleapis.com/'`);
+        config.metrics.customMetrics.forEach(metric => {
+          if (!metric.namespace.startsWith('custom.googleapis.com/')) {
+            console.warn(
+              `GCP custom metric '${metric.name}' should use namespace starting with 'custom.googleapis.com/'`
+            );
           }
         });
       }
@@ -311,7 +317,9 @@ export class Monitoring extends BaseResource {
     if ('createCustomMetric' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createCustomMetric(metric);
     } else {
-      throw new Error(`Create custom metric operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create custom metric operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -322,7 +330,9 @@ export class Monitoring extends BaseResource {
     if ('deleteCustomMetric' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteCustomMetric(metricName, namespace);
     } else {
-      throw new Error(`Delete custom metric operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete custom metric operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -333,7 +343,9 @@ export class Monitoring extends BaseResource {
     if ('createMetricAlarm' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createMetricAlarm(alarm);
     } else {
-      throw new Error(`Create metric alarm operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create metric alarm operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -344,7 +356,9 @@ export class Monitoring extends BaseResource {
     if ('deleteMetricAlarm' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteMetricAlarm(alarmName);
     } else {
-      throw new Error(`Delete metric alarm operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete metric alarm operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -355,7 +369,9 @@ export class Monitoring extends BaseResource {
     if ('createLogGroup' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createLogGroup(logGroup);
     } else {
-      throw new Error(`Create log group operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create log group operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -366,7 +382,9 @@ export class Monitoring extends BaseResource {
     if ('deleteLogGroup' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteLogGroup(logGroupName);
     } else {
-      throw new Error(`Delete log group operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete log group operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -377,7 +395,9 @@ export class Monitoring extends BaseResource {
     if ('createAlertRule' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createAlertRule(rule);
     } else {
-      throw new Error(`Create alert rule operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create alert rule operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -388,7 +408,9 @@ export class Monitoring extends BaseResource {
     if ('deleteAlertRule' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteAlertRule(ruleName);
     } else {
-      throw new Error(`Delete alert rule operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete alert rule operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -399,7 +421,9 @@ export class Monitoring extends BaseResource {
     if ('createAlertChannel' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createAlertChannel(channel);
     } else {
-      throw new Error(`Create alert channel operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create alert channel operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -410,7 +434,9 @@ export class Monitoring extends BaseResource {
     if ('deleteAlertChannel' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteAlertChannel(channelName);
     } else {
-      throw new Error(`Delete alert channel operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete alert channel operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -421,7 +447,9 @@ export class Monitoring extends BaseResource {
     if ('createDashboard' in this.providerMonitoring) {
       return (this.providerMonitoring as any).createDashboard(dashboard);
     } else {
-      throw new Error(`Create dashboard operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Create dashboard operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -432,7 +460,9 @@ export class Monitoring extends BaseResource {
     if ('deleteDashboard' in this.providerMonitoring) {
       (this.providerMonitoring as any).deleteDashboard(dashboardName);
     } else {
-      throw new Error(`Delete dashboard operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Delete dashboard operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -443,7 +473,9 @@ export class Monitoring extends BaseResource {
     if ('addMonitoringTarget' in this.providerMonitoring) {
       (this.providerMonitoring as any).addMonitoringTarget(target);
     } else {
-      throw new Error(`Add monitoring target operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Add monitoring target operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -454,7 +486,9 @@ export class Monitoring extends BaseResource {
     if ('removeMonitoringTarget' in this.providerMonitoring) {
       (this.providerMonitoring as any).removeMonitoringTarget(targetName);
     } else {
-      throw new Error(`Remove monitoring target operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Remove monitoring target operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
@@ -465,47 +499,84 @@ export class Monitoring extends BaseResource {
     if ('putMetricData' in this.providerMonitoring) {
       return (this.providerMonitoring as any).putMetricData(namespace, metricData);
     } else {
-      throw new Error(`Put metric data operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Put metric data operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
   /**
    * Get metric statistics
    */
-  public async getMetricStatistics(metricName: string, namespace: string, startTime: Date, endTime: Date): Promise<any> {
+  public async getMetricStatistics(
+    metricName: string,
+    namespace: string,
+    startTime: Date,
+    endTime: Date
+  ): Promise<any> {
     if ('getMetricStatistics' in this.providerMonitoring) {
-      return (this.providerMonitoring as any).getMetricStatistics(metricName, namespace, startTime, endTime);
+      return (this.providerMonitoring as any).getMetricStatistics(
+        metricName,
+        namespace,
+        startTime,
+        endTime
+      );
     } else {
-      throw new Error(`Get metric statistics operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Get metric statistics operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
   /**
    * Put log events
    */
-  public async putLogEvents(logGroupName: string, logStreamName: string, logEvents: any[]): Promise<void> {
+  public async putLogEvents(
+    logGroupName: string,
+    logStreamName: string,
+    logEvents: any[]
+  ): Promise<void> {
     if ('putLogEvents' in this.providerMonitoring) {
       return (this.providerMonitoring as any).putLogEvents(logGroupName, logStreamName, logEvents);
     } else {
-      throw new Error(`Put log events operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Put log events operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
   /**
    * Get log events
    */
-  public async getLogEvents(logGroupName: string, logStreamName?: string, startTime?: Date, endTime?: Date): Promise<any> {
+  public async getLogEvents(
+    logGroupName: string,
+    logStreamName?: string,
+    startTime?: Date,
+    endTime?: Date
+  ): Promise<any> {
     if ('getLogEvents' in this.providerMonitoring) {
-      return (this.providerMonitoring as any).getLogEvents(logGroupName, logStreamName, startTime, endTime);
+      return (this.providerMonitoring as any).getLogEvents(
+        logGroupName,
+        logStreamName,
+        startTime,
+        endTime
+      );
     } else {
-      throw new Error(`Get log events operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Get log events operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 
   /**
    * Query logs
    */
-  public async queryLogs(logGroupName: string, query: string, startTime: Date, endTime: Date): Promise<any> {
+  public async queryLogs(
+    logGroupName: string,
+    query: string,
+    startTime: Date,
+    endTime: Date
+  ): Promise<any> {
     if ('queryLogs' in this.providerMonitoring) {
       return (this.providerMonitoring as any).queryLogs(logGroupName, query, startTime, endTime);
     } else {
@@ -520,7 +591,9 @@ export class Monitoring extends BaseResource {
     if ('getMonitoringMetrics' in this.providerMonitoring) {
       return (this.providerMonitoring as any).getMonitoringMetrics();
     } else {
-      throw new Error(`Get monitoring metrics operation not supported for provider ${this.config.provider}`);
+      throw new Error(
+        `Get monitoring metrics operation not supported for provider ${this.config.provider}`
+      );
     }
   }
 }

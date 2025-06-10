@@ -1,4 +1,4 @@
-import { CloudProvider } from "../core/types";
+import { CloudProvider } from '../core/types';
 
 /**
  * Monitoring service configuration
@@ -6,40 +6,40 @@ import { CloudProvider } from "../core/types";
 export interface MonitoringConfig {
   /** Cloud provider */
   provider: CloudProvider;
-  
+
   /** Region */
   region: string;
-  
+
   /** Monitoring service name */
   name: string;
-  
+
   /** Monitoring service description */
   description?: string;
-  
+
   /** Metrics configuration */
   metrics?: MetricsConfig;
-  
+
   /** Logging configuration */
   logging?: LoggingConfig;
-  
+
   /** Alerting configuration */
   alerting?: AlertingConfig;
-  
+
   /** Dashboards configuration */
   dashboards?: DashboardConfig[];
-  
+
   /** Monitoring targets */
   targets?: MonitoringTarget[];
-  
+
   /** Data retention configuration */
   retention?: RetentionConfig;
-  
+
   /** Export configuration */
   export?: ExportConfig;
-  
+
   /** Notification configuration */
   notifications?: NotificationConfig[];
-  
+
   /** Tags */
   tags?: Record<string, string>;
 }
@@ -50,25 +50,25 @@ export interface MonitoringConfig {
 export interface MetricsConfig {
   /** Metrics enabled */
   enabled: boolean;
-  
+
   /** Custom metrics */
   customMetrics?: CustomMetric[];
-  
+
   /** Metric filters */
   filters?: MetricFilter[];
-  
+
   /** Metric alarms */
   alarms?: MetricAlarm[];
-  
+
   /** Metric collection interval */
   collectionInterval?: number;
-  
+
   /** High resolution metrics */
   highResolution?: boolean;
-  
+
   /** Metric namespaces */
   namespaces?: string[];
-  
+
   /** Metric dimensions */
   dimensions?: MetricDimension[];
 }
@@ -79,25 +79,25 @@ export interface MetricsConfig {
 export interface LoggingConfig {
   /** Logging enabled */
   enabled: boolean;
-  
+
   /** Log groups */
   logGroups?: LogGroup[];
-  
+
   /** Log streams */
   logStreams?: LogStream[];
-  
+
   /** Log filters */
   logFilters?: LogFilter[];
-  
+
   /** Log forwarding */
   forwarding?: LogForwarding[];
-  
+
   /** Log aggregation */
   aggregation?: LogAggregation;
-  
+
   /** Log parsing */
   parsing?: LogParsing;
-  
+
   /** Log sampling */
   sampling?: LogSampling;
 }
@@ -108,22 +108,22 @@ export interface LoggingConfig {
 export interface AlertingConfig {
   /** Alerting enabled */
   enabled: boolean;
-  
+
   /** Alert rules */
   rules?: AlertRule[];
-  
+
   /** Alert channels */
   channels?: AlertChannel[];
-  
+
   /** Alert policies */
   policies?: AlertPolicy[];
-  
+
   /** Escalation rules */
   escalation?: EscalationRule[];
-  
+
   /** Suppression rules */
   suppression?: SuppressionRule[];
-  
+
   /** Alert correlation */
   correlation?: AlertCorrelation;
 }
@@ -134,28 +134,28 @@ export interface AlertingConfig {
 export interface DashboardConfig {
   /** Dashboard name */
   name: string;
-  
+
   /** Dashboard description */
   description?: string;
-  
+
   /** Dashboard type */
   type: DashboardType;
-  
+
   /** Dashboard widgets */
   widgets: DashboardWidget[];
-  
+
   /** Dashboard layout */
   layout?: DashboardLayout;
-  
+
   /** Dashboard variables */
   variables?: DashboardVariable[];
-  
+
   /** Dashboard permissions */
   permissions?: DashboardPermission[];
-  
+
   /** Auto-refresh interval */
   refreshInterval?: number;
-  
+
   /** Time range */
   timeRange?: TimeRange;
 }
@@ -166,22 +166,22 @@ export interface DashboardConfig {
 export interface MonitoringTarget {
   /** Target name */
   name: string;
-  
+
   /** Target type */
   type: MonitoringTargetType;
-  
+
   /** Target resource ID */
   resourceId: string;
-  
+
   /** Target metrics */
   metrics?: string[];
-  
+
   /** Target logs */
   logs?: string[];
-  
+
   /** Target configuration */
   configuration?: Record<string, any>;
-  
+
   /** Target enabled */
   enabled: boolean;
 }
@@ -192,16 +192,16 @@ export interface MonitoringTarget {
 export interface RetentionConfig {
   /** Metrics retention days */
   metricsRetentionDays: number;
-  
+
   /** Logs retention days */
   logsRetentionDays: number;
-  
+
   /** Traces retention days */
   tracesRetentionDays?: number;
-  
+
   /** Archive configuration */
   archive?: ArchiveConfig;
-  
+
   /** Lifecycle policies */
   lifecyclePolicies?: LifecyclePolicy[];
 }
@@ -212,22 +212,22 @@ export interface RetentionConfig {
 export interface ExportConfig {
   /** Export enabled */
   enabled: boolean;
-  
+
   /** Export destinations */
   destinations: ExportDestination[];
-  
+
   /** Export format */
   format: ExportFormat;
-  
+
   /** Export frequency */
   frequency: ExportFrequency;
-  
+
   /** Export filters */
   filters?: ExportFilter[];
-  
+
   /** Export compression */
   compression?: boolean;
-  
+
   /** Export encryption */
   encryption?: ExportEncryption;
 }
@@ -238,19 +238,19 @@ export interface ExportConfig {
 export interface NotificationConfig {
   /** Notification name */
   name: string;
-  
+
   /** Notification type */
   type: NotificationType;
-  
+
   /** Notification target */
   target: string;
-  
+
   /** Notification events */
   events: NotificationEvent[];
-  
+
   /** Notification template */
   template?: string;
-  
+
   /** Notification enabled */
   enabled: boolean;
 }
@@ -261,25 +261,25 @@ export interface NotificationConfig {
 export interface CustomMetric {
   /** Metric name */
   name: string;
-  
+
   /** Metric namespace */
   namespace: string;
-  
+
   /** Metric description */
   description?: string;
-  
+
   /** Metric unit */
   unit: MetricUnit;
-  
+
   /** Metric type */
   type: MetricType;
-  
+
   /** Metric dimensions */
   dimensions?: MetricDimension[];
-  
+
   /** Metric value */
   value?: number;
-  
+
   /** Metric timestamp */
   timestamp?: Date;
 }
@@ -290,13 +290,13 @@ export interface CustomMetric {
 export interface MetricFilter {
   /** Filter name */
   name: string;
-  
+
   /** Filter pattern */
   pattern: string;
-  
+
   /** Filter metric transformation */
   metricTransformation: MetricTransformation;
-  
+
   /** Filter enabled */
   enabled: boolean;
 }
@@ -307,37 +307,37 @@ export interface MetricFilter {
 export interface MetricAlarm {
   /** Alarm name */
   name: string;
-  
+
   /** Alarm description */
   description?: string;
-  
+
   /** Metric name */
   metricName: string;
-  
+
   /** Metric namespace */
   namespace: string;
-  
+
   /** Comparison operator */
   comparisonOperator: ComparisonOperator;
-  
+
   /** Threshold */
   threshold: number;
-  
+
   /** Evaluation periods */
   evaluationPeriods: number;
-  
+
   /** Period */
   period: number;
-  
+
   /** Statistic */
   statistic: MetricStatistic;
-  
+
   /** Actions */
   actions?: AlarmAction[];
-  
+
   /** Treat missing data */
   treatMissingData?: TreatMissingData;
-  
+
   /** Alarm enabled */
   enabled: boolean;
 }
@@ -1001,302 +1001,302 @@ export interface ParsingRule {
  * Dashboard type
  */
 export enum DashboardType {
-  STANDARD = "standard",
-  CUSTOM = "custom",
-  TEMPLATE = "template"
+  STANDARD = 'standard',
+  CUSTOM = 'custom',
+  TEMPLATE = 'template',
 }
 
 /**
  * Monitoring target type
  */
 export enum MonitoringTargetType {
-  COMPUTE_INSTANCE = "compute-instance",
-  DATABASE = "database",
-  LOAD_BALANCER = "load-balancer",
-  STORAGE = "storage",
-  NETWORK = "network",
-  APPLICATION = "application",
-  CUSTOM = "custom"
+  COMPUTE_INSTANCE = 'compute-instance',
+  DATABASE = 'database',
+  LOAD_BALANCER = 'load-balancer',
+  STORAGE = 'storage',
+  NETWORK = 'network',
+  APPLICATION = 'application',
+  CUSTOM = 'custom',
 }
 
 /**
  * Export format
  */
 export enum ExportFormat {
-  JSON = "json",
-  CSV = "csv",
-  PARQUET = "parquet",
-  AVRO = "avro"
+  JSON = 'json',
+  CSV = 'csv',
+  PARQUET = 'parquet',
+  AVRO = 'avro',
 }
 
 /**
  * Export frequency
  */
 export enum ExportFrequency {
-  REAL_TIME = "real-time",
-  HOURLY = "hourly",
-  DAILY = "daily",
-  WEEKLY = "weekly",
-  MONTHLY = "monthly"
+  REAL_TIME = 'real-time',
+  HOURLY = 'hourly',
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
 }
 
 /**
  * Notification type
  */
 export enum NotificationType {
-  EMAIL = "email",
-  SMS = "sms",
-  WEBHOOK = "webhook",
-  SLACK = "slack",
-  TEAMS = "teams",
-  PAGERDUTY = "pagerduty"
+  EMAIL = 'email',
+  SMS = 'sms',
+  WEBHOOK = 'webhook',
+  SLACK = 'slack',
+  TEAMS = 'teams',
+  PAGERDUTY = 'pagerduty',
 }
 
 /**
  * Notification event
  */
 export enum NotificationEvent {
-  ALERT_TRIGGERED = "alert-triggered",
-  ALERT_RESOLVED = "alert-resolved",
-  METRIC_THRESHOLD = "metric-threshold",
-  LOG_ANOMALY = "log-anomaly",
-  SYSTEM_ERROR = "system-error"
+  ALERT_TRIGGERED = 'alert-triggered',
+  ALERT_RESOLVED = 'alert-resolved',
+  METRIC_THRESHOLD = 'metric-threshold',
+  LOG_ANOMALY = 'log-anomaly',
+  SYSTEM_ERROR = 'system-error',
 }
 
 /**
  * Metric unit
  */
 export enum MetricUnit {
-  COUNT = "count",
-  PERCENT = "percent",
-  BYTES = "bytes",
-  SECONDS = "seconds",
-  MILLISECONDS = "milliseconds",
-  REQUESTS_PER_SECOND = "requests-per-second",
-  BYTES_PER_SECOND = "bytes-per-second"
+  COUNT = 'count',
+  PERCENT = 'percent',
+  BYTES = 'bytes',
+  SECONDS = 'seconds',
+  MILLISECONDS = 'milliseconds',
+  REQUESTS_PER_SECOND = 'requests-per-second',
+  BYTES_PER_SECOND = 'bytes-per-second',
 }
 
 /**
  * Metric type
  */
 export enum MetricType {
-  GAUGE = "gauge",
-  COUNTER = "counter",
-  HISTOGRAM = "histogram",
-  SUMMARY = "summary"
+  GAUGE = 'gauge',
+  COUNTER = 'counter',
+  HISTOGRAM = 'histogram',
+  SUMMARY = 'summary',
 }
 
 /**
  * Comparison operator
  */
 export enum ComparisonOperator {
-  GREATER_THAN = "greater-than",
-  GREATER_THAN_OR_EQUAL = "greater-than-or-equal",
-  LESS_THAN = "less-than",
-  LESS_THAN_OR_EQUAL = "less-than-or-equal",
-  EQUAL = "equal",
-  NOT_EQUAL = "not-equal"
+  GREATER_THAN = 'greater-than',
+  GREATER_THAN_OR_EQUAL = 'greater-than-or-equal',
+  LESS_THAN = 'less-than',
+  LESS_THAN_OR_EQUAL = 'less-than-or-equal',
+  EQUAL = 'equal',
+  NOT_EQUAL = 'not-equal',
 }
 
 /**
  * Metric statistic
  */
 export enum MetricStatistic {
-  AVERAGE = "average",
-  SUM = "sum",
-  MINIMUM = "minimum",
-  MAXIMUM = "maximum",
-  SAMPLE_COUNT = "sample-count"
+  AVERAGE = 'average',
+  SUM = 'sum',
+  MINIMUM = 'minimum',
+  MAXIMUM = 'maximum',
+  SAMPLE_COUNT = 'sample-count',
 }
 
 /**
  * Treat missing data
  */
 export enum TreatMissingData {
-  BREACHING = "breaching",
-  NOT_BREACHING = "not-breaching",
-  IGNORE = "ignore",
-  MISSING = "missing"
+  BREACHING = 'breaching',
+  NOT_BREACHING = 'not-breaching',
+  IGNORE = 'ignore',
+  MISSING = 'missing',
 }
 
 /**
  * Log format
  */
 export enum LogFormat {
-  JSON = "json",
-  TEXT = "text",
-  STRUCTURED = "structured",
-  SYSLOG = "syslog",
-  APACHE = "apache",
-  NGINX = "nginx"
+  JSON = 'json',
+  TEXT = 'text',
+  STRUCTURED = 'structured',
+  SYSLOG = 'syslog',
+  APACHE = 'apache',
+  NGINX = 'nginx',
 }
 
 /**
  * Aggregation function
  */
 export enum AggregationFunction {
-  COUNT = "count",
-  SUM = "sum",
-  AVERAGE = "average",
-  MIN = "min",
-  MAX = "max",
-  PERCENTILE = "percentile"
+  COUNT = 'count',
+  SUM = 'sum',
+  AVERAGE = 'average',
+  MIN = 'min',
+  MAX = 'max',
+  PERCENTILE = 'percentile',
 }
 
 /**
  * Sampling strategy
  */
 export enum SamplingStrategy {
-  RANDOM = "random",
-  SYSTEMATIC = "systematic",
-  STRATIFIED = "stratified",
-  ADAPTIVE = "adaptive"
+  RANDOM = 'random',
+  SYSTEMATIC = 'systematic',
+  STRATIFIED = 'stratified',
+  ADAPTIVE = 'adaptive',
 }
 
 /**
  * Alert severity
  */
 export enum AlertSeverity {
-  LOW = "low",
-  MEDIUM = "medium",
-  HIGH = "high",
-  CRITICAL = "critical"
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+  CRITICAL = 'critical',
 }
 
 /**
  * Alert channel type
  */
 export enum AlertChannelType {
-  EMAIL = "email",
-  SMS = "sms",
-  WEBHOOK = "webhook",
-  SLACK = "slack",
-  TEAMS = "teams",
-  PAGERDUTY = "pagerduty",
-  OPSGENIE = "opsgenie"
+  EMAIL = 'email',
+  SMS = 'sms',
+  WEBHOOK = 'webhook',
+  SLACK = 'slack',
+  TEAMS = 'teams',
+  PAGERDUTY = 'pagerduty',
+  OPSGENIE = 'opsgenie',
 }
 
 /**
  * Widget type
  */
 export enum WidgetType {
-  LINE_CHART = "line-chart",
-  BAR_CHART = "bar-chart",
-  PIE_CHART = "pie-chart",
-  GAUGE = "gauge",
-  TABLE = "table",
-  TEXT = "text",
-  LOG_VIEWER = "log-viewer",
-  METRIC_EXPLORER = "metric-explorer"
+  LINE_CHART = 'line-chart',
+  BAR_CHART = 'bar-chart',
+  PIE_CHART = 'pie-chart',
+  GAUGE = 'gauge',
+  TABLE = 'table',
+  TEXT = 'text',
+  LOG_VIEWER = 'log-viewer',
+  METRIC_EXPLORER = 'metric-explorer',
 }
 
 /**
  * Layout type
  */
 export enum LayoutType {
-  GRID = "grid",
-  FLOW = "flow",
-  FIXED = "fixed"
+  GRID = 'grid',
+  FLOW = 'flow',
+  FIXED = 'fixed',
 }
 
 /**
  * Variable type
  */
 export enum VariableType {
-  QUERY = "query",
-  CONSTANT = "constant",
-  CUSTOM = "custom",
-  DATASOURCE = "datasource"
+  QUERY = 'query',
+  CONSTANT = 'constant',
+  CUSTOM = 'custom',
+  DATASOURCE = 'datasource',
 }
 
 /**
  * Permission level
  */
 export enum PermissionLevel {
-  VIEW = "view",
-  EDIT = "edit",
-  ADMIN = "admin"
+  VIEW = 'view',
+  EDIT = 'edit',
+  ADMIN = 'admin',
 }
 
 /**
  * Permission type
  */
 export enum PermissionType {
-  USER = "user",
-  GROUP = "group",
-  ROLE = "role"
+  USER = 'user',
+  GROUP = 'group',
+  ROLE = 'role',
 }
 
 /**
  * Archive format
  */
 export enum ArchiveFormat {
-  JSON = "json",
-  PARQUET = "parquet",
-  GZIP = "gzip",
-  TAR = "tar"
+  JSON = 'json',
+  PARQUET = 'parquet',
+  GZIP = 'gzip',
+  TAR = 'tar',
 }
 
 /**
  * Export destination type
  */
 export enum ExportDestinationType {
-  S3 = "s3",
-  BLOB_STORAGE = "blob-storage",
-  CLOUD_STORAGE = "cloud-storage",
-  DATABASE = "database",
-  WEBHOOK = "webhook"
+  S3 = 's3',
+  BLOB_STORAGE = 'blob-storage',
+  CLOUD_STORAGE = 'cloud-storage',
+  DATABASE = 'database',
+  WEBHOOK = 'webhook',
 }
 
 /**
  * Alarm action type
  */
 export enum AlarmActionType {
-  SNS = "sns",
-  SQS = "sqs",
-  LAMBDA = "lambda",
-  AUTO_SCALING = "auto-scaling",
-  EC2 = "ec2"
+  SNS = 'sns',
+  SQS = 'sqs',
+  LAMBDA = 'lambda',
+  AUTO_SCALING = 'auto-scaling',
+  EC2 = 'ec2',
 }
 
 /**
  * Field type
  */
 export enum FieldType {
-  STRING = "string",
-  NUMBER = "number",
-  BOOLEAN = "boolean",
-  DATE = "date",
-  IP_ADDRESS = "ip-address"
+  STRING = 'string',
+  NUMBER = 'number',
+  BOOLEAN = 'boolean',
+  DATE = 'date',
+  IP_ADDRESS = 'ip-address',
 }
 
 /**
  * Condition type
  */
 export enum ConditionType {
-  METRIC = "metric",
-  LOG = "log",
-  TRACE = "trace",
-  COMPOSITE = "composite"
+  METRIC = 'metric',
+  LOG = 'log',
+  TRACE = 'trace',
+  COMPOSITE = 'composite',
 }
 
 /**
  * Data source type
  */
 export enum DataSourceType {
-  METRICS = "metrics",
-  LOGS = "logs",
-  TRACES = "traces",
-  EVENTS = "events"
+  METRICS = 'metrics',
+  LOGS = 'logs',
+  TRACES = 'traces',
+  EVENTS = 'events',
 }
 
 /**
  * Lifecycle action
  */
 export enum LifecycleAction {
-  DELETE = "delete",
-  ARCHIVE = "archive",
-  TRANSITION = "transition"
+  DELETE = 'delete',
+  ARCHIVE = 'archive',
+  TRANSITION = 'transition',
 }
 
 // Output interfaces
@@ -1639,30 +1639,30 @@ export interface AlertPolicyOutput {
  * Monitoring status
  */
 export enum MonitoringStatus {
-  ACTIVE = "active",
-  INACTIVE = "inactive",
-  CREATING = "creating",
-  DELETING = "deleting",
-  ERROR = "error"
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  CREATING = 'creating',
+  DELETING = 'deleting',
+  ERROR = 'error',
 }
 
 /**
  * Alarm state
  */
 export enum AlarmState {
-  OK = "ok",
-  ALARM = "alarm",
-  INSUFFICIENT_DATA = "insufficient-data"
+  OK = 'ok',
+  ALARM = 'alarm',
+  INSUFFICIENT_DATA = 'insufficient-data',
 }
 
 /**
  * Alert rule state
  */
 export enum AlertRuleState {
-  ENABLED = "enabled",
-  DISABLED = "disabled",
-  FIRING = "firing",
-  PENDING = "pending"
+  ENABLED = 'enabled',
+  DISABLED = 'disabled',
+  FIRING = 'firing',
+  PENDING = 'pending',
 }
 
 /**
@@ -1672,22 +1672,22 @@ export const DEFAULT_MONITORING_CONFIG: Partial<MonitoringConfig> = {
   metrics: {
     enabled: true,
     collectionInterval: 60,
-    highResolution: false
+    highResolution: false,
   },
   logging: {
-    enabled: true
+    enabled: true,
   },
   alerting: {
-    enabled: false
+    enabled: false,
   },
   retention: {
     metricsRetentionDays: 30,
-    logsRetentionDays: 7
+    logsRetentionDays: 7,
   },
   export: {
     enabled: false,
     format: ExportFormat.JSON,
     frequency: ExportFrequency.DAILY,
-    destinations: []
-  }
+    destinations: [],
+  },
 };

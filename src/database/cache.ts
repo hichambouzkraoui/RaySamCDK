@@ -1,6 +1,6 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
 import {
   CacheConfig,
   CacheOutput,
@@ -8,15 +8,15 @@ import {
   CacheParameter,
   CacheUser,
   CacheUserGroup,
-  DEFAULT_CACHE_CONFIG
-} from "./cache-config";
-import { AwsCache } from "./providers/aws-cache";
-import { AzureCache } from "./providers/azure-cache";
-import { GcpCache } from "./providers/gcp-cache";
+  DEFAULT_CACHE_CONFIG,
+} from './cache-config';
+import { AwsCache } from './providers/aws-cache';
+import { AzureCache } from './providers/azure-cache';
+import { GcpCache } from './providers/gcp-cache';
 
 /**
  * Multi-cloud cache service
- * 
+ *
  * Provides unified caching capabilities across AWS ElastiCache,
  * Azure Cache for Redis, and GCP Memorystore.
  */
@@ -30,15 +30,15 @@ export class Cache extends BaseResource {
       provider: config.provider,
       region: config.region,
       name: config.name,
-      tags: config.tags
+      tags: config.tags,
     };
-    
+
     super(scope, id, baseConfig);
-    
+
     // Merge with default configuration
     this.config = {
       ...DEFAULT_CACHE_CONFIG,
-      ...config
+      ...config,
     };
 
     // Validate configuration
@@ -97,105 +97,109 @@ export class Cache extends BaseResource {
   private validateCacheConfig(config: CacheConfig): void {
     // Validate required fields
     if (!config.clusterName || config.clusterName.trim().length === 0) {
-      throw new Error("Cache cluster name is required");
+      throw new Error('Cache cluster name is required');
     }
 
     if (!config.region || config.region.trim().length === 0) {
-      throw new Error("Region is required");
+      throw new Error('Region is required');
     }
 
     // Validate cluster name format
     const namePattern = /^[a-zA-Z][a-zA-Z0-9-]*$/;
     if (!namePattern.test(config.clusterName)) {
-      throw new Error("Cache cluster name must start with a letter and contain only letters, numbers, and hyphens");
+      throw new Error(
+        'Cache cluster name must start with a letter and contain only letters, numbers, and hyphens'
+      );
     }
 
     // Validate cluster name length
     if (config.clusterName.length > 50) {
-      throw new Error("Cache cluster name cannot exceed 50 characters");
+      throw new Error('Cache cluster name cannot exceed 50 characters');
     }
 
     // Validate engine-specific configurations
     if (config.engine === CacheEngine.REDIS || config.engine?.startsWith('redis')) {
       // Redis-specific validations
       if (config.port && (config.port < 1024 || config.port > 65535)) {
-        throw new Error("Redis port must be between 1024 and 65535");
+        throw new Error('Redis port must be between 1024 and 65535');
       }
 
       // Validate Redis clustering
       if (config.clustering?.clusterModeEnabled) {
         if (!config.clustering.numShards || config.clustering.numShards < 1) {
-          throw new Error("Number of shards must be at least 1 for Redis cluster mode");
+          throw new Error('Number of shards must be at least 1 for Redis cluster mode');
         }
         if (config.clustering.replicasPerShard && config.clustering.replicasPerShard > 5) {
-          throw new Error("Maximum 5 replicas per shard allowed for Redis");
+          throw new Error('Maximum 5 replicas per shard allowed for Redis');
         }
       }
 
       // Validate Redis replication
       if (config.replication) {
         if (config.replication.numCacheClusters && config.replication.numCacheClusters > 6) {
-          throw new Error("Maximum 6 cache clusters allowed in Redis replication group");
+          throw new Error('Maximum 6 cache clusters allowed in Redis replication group');
         }
         if (config.replication.numNodeGroups && config.replication.numNodeGroups > 500) {
-          throw new Error("Maximum 500 node groups allowed in Redis replication group");
+          throw new Error('Maximum 500 node groups allowed in Redis replication group');
         }
       }
     } else if (config.engine === CacheEngine.MEMCACHED || config.engine?.startsWith('memcached')) {
       // Memcached-specific validations
       if (config.port && (config.port < 1024 || config.port > 65535)) {
-        throw new Error("Memcached port must be between 1024 and 65535");
+        throw new Error('Memcached port must be between 1024 and 65535');
       }
 
       if (config.numCacheNodes && config.numCacheNodes > 40) {
-        throw new Error("Maximum 40 cache nodes allowed for Memcached");
+        throw new Error('Maximum 40 cache nodes allowed for Memcached');
       }
 
       // Memcached doesn't support certain features
       if (config.replication) {
-        throw new Error("Replication is not supported for Memcached");
+        throw new Error('Replication is not supported for Memcached');
       }
       if (config.clustering?.clusterModeEnabled) {
-        throw new Error("Cluster mode is not supported for Memcached");
+        throw new Error('Cluster mode is not supported for Memcached');
       }
       if (config.encryption?.inTransitEnabled) {
-        console.warn("In-transit encryption is not supported for Memcached");
+        console.warn('In-transit encryption is not supported for Memcached');
       }
     }
 
     // Validate node configuration
     if (config.numCacheNodes && config.numCacheNodes < 1) {
-      throw new Error("Number of cache nodes must be at least 1");
+      throw new Error('Number of cache nodes must be at least 1');
     }
 
     // Validate availability zones
     if (config.availabilityZones && config.numCacheNodes) {
       if (config.availabilityZones.length > config.numCacheNodes) {
-        throw new Error("Number of availability zones cannot exceed number of cache nodes");
+        throw new Error('Number of availability zones cannot exceed number of cache nodes');
       }
     }
 
     // Validate backup configuration
     if (config.backup) {
       if (config.backup.retentionPeriod < 0 || config.backup.retentionPeriod > 35) {
-        throw new Error("Backup retention period must be between 0 and 35 days");
+        throw new Error('Backup retention period must be between 0 and 35 days');
       }
     }
 
     // Validate snapshot configuration
     if (config.snapshot) {
-      if (config.snapshot.snapshotRetentionLimit && 
-          (config.snapshot.snapshotRetentionLimit < 0 || config.snapshot.snapshotRetentionLimit > 35)) {
-        throw new Error("Snapshot retention limit must be between 0 and 35 days");
+      if (
+        config.snapshot.snapshotRetentionLimit &&
+        (config.snapshot.snapshotRetentionLimit < 0 || config.snapshot.snapshotRetentionLimit > 35)
+      ) {
+        throw new Error('Snapshot retention limit must be between 0 and 35 days');
       }
     }
 
     // Validate authentication
     if (config.authentication?.enabled) {
       if (config.engine === CacheEngine.MEMCACHED || config.engine?.startsWith('memcached')) {
-        throw new Error("Authentication is not supported for Memcached");
+        throw new Error('Authentication is not supported for Memcached');
       }
-      
+
       if (config.authentication.users) {
         config.authentication.users.forEach((user, index) => {
           if (!user.userId || user.userId.trim().length === 0) {
@@ -223,10 +227,10 @@ export class Cache extends BaseResource {
     if (config.encryption) {
       if (config.engine === CacheEngine.MEMCACHED || config.engine?.startsWith('memcached')) {
         if (config.encryption.atRestEnabled) {
-          console.warn("Encryption at rest is not supported for Memcached");
+          console.warn('Encryption at rest is not supported for Memcached');
         }
         if (config.encryption.inTransitEnabled) {
-          console.warn("Encryption in transit is not supported for Memcached");
+          console.warn('Encryption in transit is not supported for Memcached');
         }
       }
     }
@@ -245,27 +249,29 @@ export class Cache extends BaseResource {
 
     // Validate subnet configuration
     if (config.subnetIds && config.subnetIds.length < 2) {
-      console.warn("At least 2 subnets in different availability zones are recommended for high availability");
+      console.warn(
+        'At least 2 subnets in different availability zones are recommended for high availability'
+      );
     }
 
     // Provider-specific validations
     if (config.provider === CloudProvider.AWS) {
       // AWS-specific validations
       if (config.globalDatastore && config.engine !== CacheEngine.REDIS) {
-        throw new Error("Global datastore is only supported for Redis on AWS");
+        throw new Error('Global datastore is only supported for Redis on AWS');
       }
     } else if (config.provider === CloudProvider.AZURE) {
       // Azure-specific validations
       if (config.engine !== CacheEngine.REDIS && !config.engine?.startsWith('redis')) {
-        throw new Error("Azure Cache for Redis only supports Redis engine");
+        throw new Error('Azure Cache for Redis only supports Redis engine');
       }
       if (config.clustering?.clusterModeEnabled) {
-        console.warn("Redis clustering on Azure requires Premium tier");
+        console.warn('Redis clustering on Azure requires Premium tier');
       }
     } else if (config.provider === CloudProvider.GCP) {
       // GCP-specific validations
       if (config.dataTieringEnabled) {
-        console.warn("Data tiering on GCP Memorystore requires specific instance types");
+        console.warn('Data tiering on GCP Memorystore requires specific instance types');
       }
     }
   }

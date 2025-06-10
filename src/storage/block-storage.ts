@@ -1,20 +1,20 @@
-import { Construct } from "constructs";
-import { BaseResource } from "../core/base-resource";
-import { CloudProvider, BaseResourceConfig } from "../core/types";
+import { Construct } from 'constructs';
+import { BaseResource } from '../core/base-resource';
+import { CloudProvider, BaseResourceConfig } from '../core/types';
 import {
   BlockStorageConfig,
   BlockStorageOutput,
   BlockStorageType,
   VolumeAttachmentConfig,
-  DEFAULT_BLOCK_STORAGE_CONFIG
-} from "./block-storage-config";
-import { AwsBlockStorage } from "./providers/aws-block-storage";
-import { AzureBlockStorage } from "./providers/azure-block-storage";
-import { GcpBlockStorage } from "./providers/gcp-block-storage";
+  DEFAULT_BLOCK_STORAGE_CONFIG,
+} from './block-storage-config';
+import { AwsBlockStorage } from './providers/aws-block-storage';
+import { AzureBlockStorage } from './providers/azure-block-storage';
+import { GcpBlockStorage } from './providers/gcp-block-storage';
 
 /**
  * Multi-cloud block storage service
- * 
+ *
  * Provides unified block storage capabilities across AWS EBS,
  * Azure Managed Disks, and GCP Persistent Disks.
  */
@@ -28,15 +28,15 @@ export class BlockStorage extends BaseResource {
       provider: config.provider,
       region: config.region,
       name: config.name,
-      tags: config.tags
+      tags: config.tags,
     };
-    
+
     super(scope, id, baseConfig);
-    
+
     // Merge with default configuration
     this.config = {
       ...DEFAULT_BLOCK_STORAGE_CONFIG,
-      ...config
+      ...config,
     };
 
     // Validate configuration
@@ -95,26 +95,28 @@ export class BlockStorage extends BaseResource {
   private validateBlockStorageConfig(config: BlockStorageConfig): void {
     // Validate required fields
     if (!config.volumeName || config.volumeName.trim().length === 0) {
-      throw new Error("Volume name is required");
+      throw new Error('Volume name is required');
     }
 
     if (!config.region || config.region.trim().length === 0) {
-      throw new Error("Region is required");
+      throw new Error('Region is required');
     }
 
     if (!config.sizeGb || config.sizeGb <= 0) {
-      throw new Error("Volume size must be greater than 0");
+      throw new Error('Volume size must be greater than 0');
     }
 
     // Validate volume name format
     const namePattern = /^[a-zA-Z0-9][a-zA-Z0-9-_]*$/;
     if (!namePattern.test(config.volumeName)) {
-      throw new Error("Volume name must start with a letter or number and contain only letters, numbers, hyphens, and underscores");
+      throw new Error(
+        'Volume name must start with a letter or number and contain only letters, numbers, hyphens, and underscores'
+      );
     }
 
     // Validate volume name length
     if (config.volumeName.length > 255) {
-      throw new Error("Volume name cannot exceed 255 characters");
+      throw new Error('Volume name cannot exceed 255 characters');
     }
 
     // Provider-specific validations
@@ -129,55 +131,64 @@ export class BlockStorage extends BaseResource {
     // Validate IOPS configuration
     if (config.iops) {
       if (config.iops < 100 || config.iops > 64000) {
-        throw new Error("IOPS must be between 100 and 64000");
+        throw new Error('IOPS must be between 100 and 64000');
       }
 
       // Check if volume type supports IOPS
       const iopsVolumeTypes = [
-        BlockStorageType.IO1, BlockStorageType.IO2, 
-        BlockStorageType.GP3, BlockStorageType.ULTRASSD_LRS,
-        BlockStorageType.PD_EXTREME
+        BlockStorageType.IO1,
+        BlockStorageType.IO2,
+        BlockStorageType.GP3,
+        BlockStorageType.ULTRASSD_LRS,
+        BlockStorageType.PD_EXTREME,
       ];
-      
+
       if (config.volumeType && !iopsVolumeTypes.includes(config.volumeType)) {
-        console.warn(`IOPS configuration may not be supported for volume type: ${config.volumeType}`);
+        console.warn(
+          `IOPS configuration may not be supported for volume type: ${config.volumeType}`
+        );
       }
     }
 
     // Validate throughput configuration
     if (config.throughput) {
       if (config.throughput < 125 || config.throughput > 1000) {
-        throw new Error("Throughput must be between 125 and 1000 MB/s");
+        throw new Error('Throughput must be between 125 and 1000 MB/s');
       }
 
       // Check if volume type supports throughput
       const throughputVolumeTypes = [BlockStorageType.GP3, BlockStorageType.ULTRASSD_LRS];
-      
+
       if (config.volumeType && !throughputVolumeTypes.includes(config.volumeType)) {
-        console.warn(`Throughput configuration may not be supported for volume type: ${config.volumeType}`);
+        console.warn(
+          `Throughput configuration may not be supported for volume type: ${config.volumeType}`
+        );
       }
     }
 
     // Validate snapshot configuration
     if (config.snapshot?.snapshotSchedule) {
       const schedule = config.snapshot.snapshotSchedule;
-      
+
       if (schedule.hour !== undefined && (schedule.hour < 0 || schedule.hour > 23)) {
-        throw new Error("Snapshot schedule hour must be between 0 and 23");
+        throw new Error('Snapshot schedule hour must be between 0 and 23');
       }
-      
+
       if (schedule.dayOfWeek !== undefined && (schedule.dayOfWeek < 0 || schedule.dayOfWeek > 6)) {
-        throw new Error("Snapshot schedule day of week must be between 0 and 6");
+        throw new Error('Snapshot schedule day of week must be between 0 and 6');
       }
-      
-      if (schedule.dayOfMonth !== undefined && (schedule.dayOfMonth < 1 || schedule.dayOfMonth > 31)) {
-        throw new Error("Snapshot schedule day of month must be between 1 and 31");
+
+      if (
+        schedule.dayOfMonth !== undefined &&
+        (schedule.dayOfMonth < 1 || schedule.dayOfMonth > 31)
+      ) {
+        throw new Error('Snapshot schedule day of month must be between 1 and 31');
       }
     }
 
     if (config.snapshot?.retentionDays !== undefined) {
       if (config.snapshot.retentionDays < 1 || config.snapshot.retentionDays > 365) {
-        throw new Error("Snapshot retention days must be between 1 and 365");
+        throw new Error('Snapshot retention days must be between 1 and 365');
       }
     }
   }
@@ -193,7 +204,7 @@ export class BlockStorage extends BaseResource {
       [BlockStorageType.IO1]: 4,
       [BlockStorageType.IO2]: 4,
       [BlockStorageType.ST1]: 125,
-      [BlockStorageType.SC1]: 125
+      [BlockStorageType.SC1]: 125,
     };
 
     const maxSizes: Record<string, number> = {
@@ -202,7 +213,7 @@ export class BlockStorage extends BaseResource {
       [BlockStorageType.IO1]: 16384,
       [BlockStorageType.IO2]: 65536,
       [BlockStorageType.ST1]: 16384,
-      [BlockStorageType.SC1]: 16384
+      [BlockStorageType.SC1]: 16384,
     };
 
     if (config.volumeType) {
@@ -220,7 +231,10 @@ export class BlockStorage extends BaseResource {
 
     // Validate IOPS for AWS volume types
     if (config.iops && config.volumeType) {
-      if (config.volumeType === BlockStorageType.IO1 || config.volumeType === BlockStorageType.IO2) {
+      if (
+        config.volumeType === BlockStorageType.IO1 ||
+        config.volumeType === BlockStorageType.IO2
+      ) {
         const maxIops = config.volumeType === BlockStorageType.IO2 ? 64000 : 32000;
         if (config.iops > maxIops) {
           throw new Error(`${config.volumeType} volumes cannot exceed ${maxIops} IOPS`);
@@ -229,7 +243,9 @@ export class BlockStorage extends BaseResource {
         // IOPS to size ratio validation
         const maxRatio = config.volumeType === BlockStorageType.IO2 ? 1000 : 50;
         if (config.iops > config.sizeGb * maxRatio) {
-          throw new Error(`${config.volumeType} IOPS cannot exceed ${maxRatio}:1 ratio with volume size`);
+          throw new Error(
+            `${config.volumeType} IOPS cannot exceed ${maxRatio}:1 ratio with volume size`
+          );
         }
       }
     }
@@ -244,14 +260,14 @@ export class BlockStorage extends BaseResource {
       [BlockStorageType.STANDARD_LRS]: 1,
       [BlockStorageType.STANDARDSSD_LRS]: 1,
       [BlockStorageType.PREMIUM_LRS]: 1,
-      [BlockStorageType.ULTRASSD_LRS]: 4
+      [BlockStorageType.ULTRASSD_LRS]: 4,
     };
 
     const maxSizes: Record<string, number> = {
       [BlockStorageType.STANDARD_LRS]: 32767,
       [BlockStorageType.STANDARDSSD_LRS]: 32767,
       [BlockStorageType.PREMIUM_LRS]: 32767,
-      [BlockStorageType.ULTRASSD_LRS]: 65536
+      [BlockStorageType.ULTRASSD_LRS]: 65536,
     };
 
     if (config.volumeType) {
@@ -270,17 +286,21 @@ export class BlockStorage extends BaseResource {
     // Ultra SSD specific validations
     if (config.volumeType === BlockStorageType.ULTRASSD_LRS) {
       if (config.iops && (config.iops < 2 || config.iops > 160000)) {
-        throw new Error("Ultra SSD IOPS must be between 2 and 160000");
+        throw new Error('Ultra SSD IOPS must be between 2 and 160000');
       }
 
       if (config.throughput && (config.throughput < 1 || config.throughput > 2000)) {
-        throw new Error("Ultra SSD throughput must be between 1 and 2000 MB/s");
+        throw new Error('Ultra SSD throughput must be between 1 and 2000 MB/s');
       }
     }
 
     // Multi-attach validation
-    if (config.multiAttach && config.volumeType !== BlockStorageType.PREMIUM_LRS && config.volumeType !== BlockStorageType.ULTRASSD_LRS) {
-      throw new Error("Multi-attach is only supported for Premium SSD and Ultra SSD disks");
+    if (
+      config.multiAttach &&
+      config.volumeType !== BlockStorageType.PREMIUM_LRS &&
+      config.volumeType !== BlockStorageType.ULTRASSD_LRS
+    ) {
+      throw new Error('Multi-attach is only supported for Premium SSD and Ultra SSD disks');
     }
   }
 
@@ -293,14 +313,14 @@ export class BlockStorage extends BaseResource {
       [BlockStorageType.PD_STANDARD]: 10,
       [BlockStorageType.PD_BALANCED]: 10,
       [BlockStorageType.PD_SSD]: 10,
-      [BlockStorageType.PD_EXTREME]: 500
+      [BlockStorageType.PD_EXTREME]: 500,
     };
 
     const maxSizes: Record<string, number> = {
       [BlockStorageType.PD_STANDARD]: 65536,
       [BlockStorageType.PD_BALANCED]: 65536,
       [BlockStorageType.PD_SSD]: 65536,
-      [BlockStorageType.PD_EXTREME]: 65536
+      [BlockStorageType.PD_EXTREME]: 65536,
     };
 
     if (config.volumeType) {
@@ -319,11 +339,11 @@ export class BlockStorage extends BaseResource {
     // Extreme persistent disk specific validations
     if (config.volumeType === BlockStorageType.PD_EXTREME) {
       if (config.iops && (config.iops < 10000 || config.iops > 100000)) {
-        throw new Error("Extreme persistent disk IOPS must be between 10000 and 100000");
+        throw new Error('Extreme persistent disk IOPS must be between 10000 and 100000');
       }
 
       if (!config.iops) {
-        throw new Error("IOPS must be specified for Extreme persistent disks");
+        throw new Error('IOPS must be specified for Extreme persistent disks');
       }
     }
 
@@ -331,7 +351,7 @@ export class BlockStorage extends BaseResource {
     if (config.multiAttach) {
       const supportedTypes = [BlockStorageType.PD_SSD, BlockStorageType.PD_STANDARD];
       if (config.volumeType && !supportedTypes.includes(config.volumeType)) {
-        throw new Error("Multi-writer is only supported for pd-ssd and pd-standard disks");
+        throw new Error('Multi-writer is only supported for pd-ssd and pd-standard disks');
       }
     }
   }
@@ -362,7 +382,7 @@ export class BlockStorage extends BaseResource {
    */
   public async resizeVolume(newSizeGb: number): Promise<void> {
     if (newSizeGb <= this.config.sizeGb) {
-      throw new Error("New size must be larger than current size");
+      throw new Error('New size must be larger than current size');
     }
     return this.providerBlockStorage.resizeVolume(newSizeGb);
   }
