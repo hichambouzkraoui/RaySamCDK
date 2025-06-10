@@ -1,0 +1,119 @@
+6fa5598bbb8eb3197f659d6e2073cd1f
+"use strict";
+/**
+ * Multi-Cloud CDK Library - Azure Blob Storage Implementation
+ *
+ * This file contains the Azure-specific implementation for object storage
+ * using Azure Blob Storage through Terraform CDK.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AzureObjectStorage = void 0;
+const base_resource_1 = require("../../core/base-resource");
+/**
+ * Azure Blob Storage implementation
+ *
+ * Note: This is a stub implementation. The actual implementation will be available
+ * after running 'cdktf get' to generate the Azure provider bindings.
+ */
+class AzureObjectStorage extends base_resource_1.BaseResource {
+    constructor(scope, id, config) {
+        super(scope, id, config);
+        this.config = config;
+        // Generate placeholder IDs for now
+        this.storageAccountName = `sa${Math.random().toString(36).substring(2, 11)}`;
+        this.containerId = config.bucketName;
+        this.resourceArn = `/subscriptions/sub-id/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/${this.storageAccountName}/blobServices/default/containers/${config.bucketName}`;
+    }
+    /**
+     * Creates the Azure Blob Storage container and related resources
+     *
+     * Note: This is a stub implementation. The actual Azure resources will be created
+     * when the Azure provider bindings are available.
+     */
+    createResource() {
+        var _a, _b, _c, _d;
+        console.log(`Creating Azure Blob Storage container: ${this.config.bucketName} in region: ${this.region}`);
+        console.log(`Storage account: ${this.storageAccountName}`);
+        console.log(`Access tier: ${this.config.accessTier}`);
+        console.log(`Encryption: ${(_a = this.config.encryption) === null || _a === void 0 ? void 0 : _a.type}`);
+        if ((_b = this.config.lifecycleRules) === null || _b === void 0 ? void 0 : _b.length) {
+            console.log(`Lifecycle management rules: ${this.config.lifecycleRules.length} configured`);
+        }
+        if (this.config.website) {
+            console.log(`Static website hosting: enabled (index: ${this.config.website.indexDocument})`);
+        }
+        if ((_d = (_c = this.config.cors) === null || _c === void 0 ? void 0 : _c.rules) === null || _d === void 0 ? void 0 : _d.length) {
+            console.log(`CORS rules: ${this.config.cors.rules.length} configured`);
+        }
+        // In a real implementation, this would create:
+        // - Azure Storage Account
+        // - Blob Storage Container
+        // - Storage account encryption settings
+        // - Container access policy
+        // - Lifecycle management policy
+        // - CORS rules
+        // - Static website configuration
+        // - Event Grid subscriptions (for notifications)
+    }
+    /**
+     * Get the container name
+     */
+    getResourceId() {
+        return this.containerId;
+    }
+    /**
+     * Get the container resource ID
+     */
+    getResourceArn() {
+        return this.resourceArn;
+    }
+    /**
+     * Get Blob Storage container output information
+     */
+    getStorageOutput() {
+        const domainName = `${this.storageAccountName}.blob.core.windows.net`;
+        const websiteEndpoint = this.config.website ?
+            `${this.storageAccountName}.z13.web.core.windows.net` : undefined;
+        return {
+            bucketId: this.containerId,
+            bucketName: this.config.bucketName,
+            arn: this.resourceArn,
+            domainName,
+            websiteEndpoint,
+            regionalDomainName: domainName,
+            url: `https://${domainName}/${this.config.bucketName}`
+        };
+    }
+    /**
+     * Upload a blob to Azure Storage (stub implementation)
+     */
+    uploadObject(key, content) {
+        console.log(`Uploading blob ${key} (${content.length} bytes) to Azure Storage container ${this.config.bucketName}`);
+        // In a real implementation, this would use Azure SDK to upload the blob
+    }
+    /**
+     * Download a blob from Azure Storage (stub implementation)
+     */
+    async downloadObject(key) {
+        console.log(`Downloading blob ${key} from Azure Storage container ${this.config.bucketName}`);
+        // In a real implementation, this would use Azure SDK to download the blob
+        return Buffer.from(`Mock content for ${key}`);
+    }
+    /**
+     * Delete a blob from Azure Storage (stub implementation)
+     */
+    deleteObject(key) {
+        console.log(`Deleting blob ${key} from Azure Storage container ${this.config.bucketName}`);
+        // In a real implementation, this would use Azure SDK to delete the blob
+    }
+    /**
+     * List blobs in Azure Storage container (stub implementation)
+     */
+    async listObjects(prefix) {
+        console.log(`Listing blobs in Azure Storage container ${this.config.bucketName}${prefix ? ` with prefix ${prefix}` : ''}`);
+        // In a real implementation, this would use Azure SDK to list blobs
+        return [`${prefix || ''}file1.txt`, `${prefix || ''}file2.txt`];
+    }
+}
+exports.AzureObjectStorage = AzureObjectStorage;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9zdG9yYWdlL3Byb3ZpZGVycy9henVyZS1vYmplY3Qtc3RvcmFnZS50cyIsIm1hcHBpbmdzIjoiO0FBQUE7Ozs7O0dBS0c7OztBQU9ILDREQUF3RDtBQUV4RDs7Ozs7R0FLRztBQUNILE1BQWEsa0JBQW1CLFNBQVEsNEJBQVk7SUFNbEQsWUFBWSxLQUFnQixFQUFFLEVBQVUsRUFBRSxNQUEyQjtRQUNuRSxLQUFLLENBQUMsS0FBSyxFQUFFLEVBQUUsRUFBRSxNQUFNLENBQUMsQ0FBQztRQUN6QixJQUFJLENBQUMsTUFBTSxHQUFHLE1BQU0sQ0FBQztRQUVyQixtQ0FBbUM7UUFDbkMsSUFBSSxDQUFDLGtCQUFrQixHQUFHLEtBQUssSUFBSSxDQUFDLE1BQU0sRUFBRSxDQUFDLFFBQVEsQ0FBQyxFQUFFLENBQUMsQ0FBQyxTQUFTLENBQUMsQ0FBQyxFQUFFLEVBQUUsQ0FBQyxFQUFFLENBQUM7UUFDN0UsSUFBSSxDQUFDLFdBQVcsR0FBRyxNQUFNLENBQUMsVUFBVSxDQUFDO1FBQ3JDLElBQUksQ0FBQyxXQUFXLEdBQUcsdUZBQXVGLElBQUksQ0FBQyxrQkFBa0Isb0NBQW9DLE1BQU0sQ0FBQyxVQUFVLEVBQUUsQ0FBQztJQUMzTCxDQUFDO0lBRUQ7Ozs7O09BS0c7SUFDTyxjQUFjOztRQUN0QixPQUFPLENBQUMsR0FBRyxDQUFDLDBDQUEwQyxJQUFJLENBQUMsTUFBTSxDQUFDLFVBQVUsZUFBZSxJQUFJLENBQUMsTUFBTSxFQUFFLENBQUMsQ0FBQztRQUMxRyxPQUFPLENBQUMsR0FBRyxDQUFDLG9CQUFvQixJQUFJLENBQUMsa0JBQWtCLEVBQUUsQ0FBQyxDQUFDO1FBQzNELE9BQU8sQ0FBQyxHQUFHLENBQUMsZ0JBQWdCLElBQUksQ0FBQyxNQUFNLENBQUMsVUFBVSxFQUFFLENBQUMsQ0FBQztRQUN0RCxPQUFPLENBQUMsR0FBRyxDQUFDLGVBQWUsTUFBQSxJQUFJLENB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QUMsTUFBTSxDQUFDLFVBQVUsR0FBRyxNQUFNLENBQUMsQ0FBQyxDQUFDLGdCQUFnQixNQUFNLEVBQUUsQ0FBQyxDQUFDLENBQUMsRUFBRSxFQUFFLENBQUMsQ0FBQztRQUMzSCxtRUFBbUU7UUFDbkUsT0FBTyxDQUFDLEdBQUcsTUFBTSxJQUFJLEVBQUUsV0FBVyxFQUFFLEdBQUcsTUFBTSxJQUFJLEVBQUUsV0FBVyxDQUFDLENBQUM7SUFDbEUsQ0FBQztDQUNGO0FBckhELGdEQXFIQyIsIm5hbWVzIjpbXSwic291cmNlcyI6WyIvVXNlcnMvaGljaGFtYm91emtyYW91aS9Eb2N1bWVudHMvYXVnbWVudC1wcm9qZWN0cy9SYXlTYW1DREsvc3JjL3N0b3JhZ2UvcHJvdmlkZXJzL2F6dXJlLW9iamVjdC1zdG9yYWdlLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxuICogTXVsdGktQ2xvdWQgQ0RLIExpYnJhcnkgLSBBenVyZSBCbG9iIFN0b3JhZ2UgSW1wbGVtZW50YXRpb25cbiAqIFxuICogVGhpcyBmaWxlIGNvbnRhaW5zIHRoZSBBenVyZS1zcGVjaWZpYyBpbXBsZW1lbnRhdGlvbiBmb3Igb2JqZWN0IHN0b3JhZ2VcbiAqIHVzaW5nIEF6dXJlIEJsb2IgU3RvcmFnZSB0aHJvdWdoIFRlcnJhZm9ybSBDREsuXG4gKi9cblxuaW1wb3J0IHsgQ29uc3RydWN0IH0gZnJvbSBcImNvbnN0cnVjdHNcIjtcbi8vIE5vdGU6IFRoZXNlIGltcG9ydHMgd2lsbCBiZSBhdmFpbGFibGUgYWZ0ZXIgcnVubmluZyAnY2RrdGYgZ2V0J1xuLy8gRm9yIG5vdywgd2UnbGwgY3JlYXRlIHN0dWIgaW1wbGVtZW50YXRpb25zXG5cbmltcG9ydCB7IE9iamVjdFN0b3JhZ2VDb25maWcsIE9iamVjdFN0b3JhZ2VPdXRwdXQgfSBmcm9tIFwiLi4vb2JqZWN0LXN0b3JhZ2UtY29uZmlnXCI7XG5pbXBvcnQgeyBCYXNlUmVzb3VyY2UgfSBmcm9tIFwiLi4vLi4vY29yZS9iYXNlLXJlc291cmNlXCI7XG5cbi8qKlxuICogQXp1cmUgQmxvYiBTdG9yYWdlIGltcGxlbWVudGF0aW9uXG4gKiBcbiAqIE5vdGU6IFRoaXMgaXMgYSBzdHViIGltcGxlbWVudGF0aW9uLiBUaGUgYWN0dWFsIGltcGxlbWVudGF0aW9uIHdpbGwgYmUgYXZhaWxhYmxlXG4gKiBhZnRlciBydW5uaW5nICdjZGt0ZiBnZXQnIHRvIGdlbmVyYXRlIHRoZSBBenVyZSBwcm92aWRlciBiaW5kaW5ncy5cbiAqL1xuZXhwb3J0IGNsYXNzIEF6dXJlT2JqZWN0U3RvcmFnZSBleHRlbmRzIEJhc2VSZXNvdXJjZSB7XG4gIHByb3RlY3RlZCByZWFkb25seSBjb25maWc6IE9iamVjdFN0b3JhZ2VDb25maWc7XG4gIHByaXZhdGUgcmVhZG9ubHkgY29udGFpbmVySWQ6IHN0cmluZztcbiAgcHJpdmF0ZSByZWFkb25seSByZXNvdXJjZUFybjogc3RyaW5nO1xuICBwcml2YXRlIHJlYWRvbmx5IHN0b3JhZ2VBY2NvdW50TmFtZTogc3RyaW5nO1xuXG4gIGNvbnN0cnVjdG9yKHNjb3BlOiBDb25zdHJ1Y3QsIGlkOiBzdHJpbmcsIGNvbmZpZzogT2JqZWN0U3RvcmFnZUNvbmZpZykge1xuICAgIHN1cGVyKHNjb3BlLCBpZCwgY29uZmlnKTtcbiAgICB0aGlzLmNvbmZpZyA9IGNvbmZpZztcbiAgICBcbiAgICAvLyBHZW5lcmF0ZSBwbGFjZWhvbGRlciBJRHMgZm9yIG5vd1xuICAgIHRoaXMuc3RvcmFnZUFjY291bnROYW1lID0gYHNhJHtNYXRoLnJhbmRvbSgpLnRvU3RyaW5nKDM2KS5zdWJzdHJpbmcoMiwgMTEpfWA7XG4gICAgdGhpcy5jb250YWluZXJJZCA9IGNvbmZpZy5idWNrZXROYW1lO1xuICAgIHRoaXMucmVzb3VyY2VBcm4gPSBgL3N1YnNjcmlwdGlvbnMvc3ViLWlkL3Jlc291cmNlR3JvdXBzL3JnL3Byb3ZpZGVycy9NaWNyb3NvZnQuU3RvcmFnZS9zdG9yYWdlQWNjb3VudHMvJHt0aGlzLnN0b3JhZ2VBY2NvdW50TmFtZX0vYmxvYlNlcnZpY2VzL2RlZmF1bHQvY29udGFpbmVycy8ke2NvbmZpZy5idWNrZXROYW1lfWA7XG4gIH1cblxuICAvKipcbiAgICogQ3JlYXRlcyB0aGUgQXp1cmUgQmxvYiBTdG9yYWdlIGNvbnRhaW5lciBhbmQgcmVsYXRlZCByZXNvdXJjZXNcbiAgICogXG4gICAqIE5vdGU6IFRoaXMgaXMgYSBzdHViIGltcGxlbWVudGF0aW9uLiBUaGUgYWN0dWFsIEF6dXJlIHJlc291cmNlcyB3aWxsIGJlIGNyZWF0ZWRcbiAgICogd2hlbiB0aGUgQXp1cmUgcHJvdmlkZXIgYmluZGluZ3MgYXJlIGF2YWlsYWJsZS5cbiAgICovXG4gIHByb3RlY3RlZCBjcmVhdGVSZXNvdXJjZSgpOiB2b2lkIHtcbiAgICBjb25zb2xlLmxvZyhgQ3JlYXRpbmcgQXp1cmUgQmxvYiBTdG9yYWdlIGNvbnRhaW5lcjogJHt0aGlzLmNvbmZpZy5idWNrZXROYW1lfSBpbiByZWdpb246ICR7dGhpcy5yZWdpb259YCk7XG4gICAgY29uc29sZS5sb2coYFN0b3JhZ2UgYWNjb3VudDogJHt0aGlzLnN0b3JhZ2VBY2NvdW50TmFtZX1gKTtcbiAgICBjb25zb2xlLmxvZyhgQWNjZXNzIHRpZXI6ICR7dGhpcy5jb25maWcuYWNjZXNzVGllcn1gKTtcbiAgICBjb25zb2xlLmxvZyhgRW5jcnlwdGlvbjogJHt0aGlzLmNvbmZpZy5lbmNyeXB0aW9uPy50eXBlfWApO1xuICAgIFxuICAgIGlmICh0aGlzLmNvbmZpZy5saWZlY3ljbGVSdWxlcz8ubGVuZ3RoKSB7XG4gICAgICBjb25zb2xlLmxvZyhgTGlmZWN5Y2xlIG1hbmFnZW1lbnQgcnVsZXM6ICR7dGhpcy5jb25maWcubGlmZWN5Y2xlUnVsZXMubGVuZ3RofSBjb25maWd1cmVkYCk7XG4gICAgfVxuICAgIFxuICAgIGlmICh0aGlzLmNvbmZpZy53ZWJzaXRlKSB7XG4gICAgICBjb25zb2xlLmxvZyhgU3RhdGljIHdlYnNpdGUgaG9zdGluZzogZW5hYmxlZCAoaW5kZXg6ICR7dGhpcy5jb25maWcud2Vic2l0ZS5pbmRleERvY3VtZW50fSlgKTtcbiAgICB9XG4gICAgXG4gICAgaWYgKHRoaXMuY29uZmlnLmNvcnM/LnJ1bGVzPy5sZW5ndGgpIHtcbiAgICAgIGNvbnNvbGUubG9nKGBDT1JTIHJ1bGVzOiAke3RoaXMuY29uZmlnLmNvcnMucnVsZXMubGVuZ3RofSBjb25maWd1cmVkYCk7XG4gICAgfVxuICAgIFxuICAgIC8vIEluIGEgcmVhbCBpbXBsZW1lbnRhdGlvbiwgdGhpcyB3b3VsZCBjcmVhdGU6XG4gICAgLy8gLSBBenVyZSBTdG9yYWdlIEFjY291bnRcbiAgICAvLyAtIEJsb2IgU3RvcmFnZSBDb250YWluZXJcbiAgICAvLyAtIFN0b3JhZ2UgYWNjb3VudCBlbmNyeXB0aW9uIHNldHRpbmdzXG4gICAgLy8gLSBDb250YWluZXIgYWNjZXNzIHBvbGljeVxuICAgIC8vIC0gTGlmZWN5Y2xlIG1hbmFnZW1lbnQgcG9saWN5XG4gICAgLy8gLSBDT1JTIHJ1bGVzXG4gICAgLy8gLSBTdGF0aWMgd2Vic2l0ZSBjb25maWd1cmF0aW9uXG4gICAgLy8gLSBFdmVudCBHcmlkIHN1YnNjcmlwdGlvbnMgKGZvciBub3RpZmljYXRpb25zKVxuICB9XG5cbiAgLyoqXG4gICAqIEdldCB0aGUgY29udGFpbmVyIG5hbWVcbiAgICovXG4gIHB1YmxpYyBnZXRSZXNvdXJjZUlkKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMuY29udGFpbmVySWQ7XG4gIH1cblxuICAvKipcbiAgICogR2V0IHRoZSBjb250YWluZXIgcmVzb3VyY2UgSURcbiAgICovXG4gIHB1YmxpYyBnZXRSZXNvdXJjZUFybigpOiBzdHJpbmcge1xuICAgIHJldHVybiB0aGlzLnJlc291cmNlQXJuO1xuICB9XG5cbiAgLyoqXG4gICAqIEdldCBCbG9iIFN0b3JhZ2UgY29udGFpbmVyIG91dHB1dCBpbmZvcm1hdGlvblxuICAgKi9cbiAgcHVibGljIGdldFN0b3JhZ2VPdXRwdXQoKTogT2JqZWN0U3RvcmFnZU91dHB1dCB7XG4gICAgY29uc3QgZG9tYWluTmFtZSA9IGAke3RoaXMuc3RvcmFnZUFjY291bnROYW1lfS5ibG9iLmNvcmUud2luZG93cy5uZXRgO1xuICAgIGNvbnN0IHdlYnNpdGVFbmRwb2ludCA9IHRoaXMuY29uZmlnLndlYnNpdGUgP1xuICAgICAgYCR7dGhpcy5zdG9yYWdlQWNjb3VudE5hbWV9LnoxMy53ZWIuY29yZS53aW5kb3dzLm5ldGAgOiB1bmRlZmluZWQ7XG5cbiAgICByZXR1cm4ge1xuICAgICAgYnVja2V0SWQ6IHRoaXMuY29udGFpbmVySWQsXG4gICAgICBidWNrZXROYW1lOiB0aGlzLmNvbmZpZy5idWNrZXROYW1lLFxuICAgICAgYXJuOiB0aGlzLnJlc291cmNlQXJuLFxuICAgICAgZG9tYWluTmFtZSxcbiAgICAgIHdlYnNpdGVFbmRwb2ludCxcbiAgICAgIHJlZ2lvbmFsRG9tYWluTmFtZTogZG9tYWluTmFtZSxcbiAgICAgIHVybDogYGh0dHBzOi8vJHtkb21haW5OYW1lfS8ke3RoaXMuY29uZmlnLmJ1Y2tldE5hbWV9YFxuICAgIH07XG4gIH1cblxuICAvKipcbiAgICogVXBsb2FkIGEgYmxvYiB0byBBenVyZSBTdG9yYWdlIChzdHViIGltcGxlbWVudGF0aW9uKVxuICAgKi9cbiAgcHVibGljIHVwbG9hZE9iamVjdChrZXk6IHN0cmluZywgY29udGVudDogc3RyaW5nIHwgQnVmZmVyKTogdm9pZCB7XG4gICAgY29uc29sZS5sb2coYFVwbG9hZGluZyBibG9iICR7a2V5fSAoJHtjb250ZW50Lmxlbmd0aH0gYnl0ZXMpIHRvIEF6dXJlIFN0b3JhZ2UgY29udGFpbmVyICR7dGhpcy5jb25maWcuYnVja2V0TmFtZX1gKTtcbiAgICAvLyBJbiBhIHJlYWwgaW1wbGVtZW50YXRpb24sIHRoaXMgd291bGQgdXNlIEF6dXJlIFNESyB0byB1cGxvYWQgdGhlIGJsb2JcbiAgfVxuXG4gIC8qKlxuICAgKiBEb3dubG9hZCBhIGJsb2IgZnJvbSBBenVyZSBTdG9yYWdlIChzdHViIGltcGxlbWVudGF0aW9uKVxuICAgKi9cbiAgcHVibGljIGFzeW5jIGRvd25sb2FkT2JqZWN0KGtleTogc3RyaW5nKTogUHJvbWlzZTxCdWZmZXI+IHtcbiAgICBjb25zb2xlLmxvZyhgRG93bmxvYWRpbmcgYmxvYiAke2tleX0gZnJvbSBBenVyZSBTdG9yYWdlIGNvbnRhaW5lciAke3RoaXMuY29uZmlnLmJ1Y2tldE5hbWV9YCk7XG4gICAgLy8gSW4gYSByZWFsIGltcGxlbWVudGF0aW9uLCB0aGlzIHdvdWxkIHVzZSBBenVyZSBTREsgdG8gZG93bmxvYWQgdGhlIGJsb2JcbiAgICByZXR1cm4gQnVmZmVyLmZyb20oYE1vY2sgY29udGVudCBmb3IgJHtrZXl9YCk7XG4gIH1cblxuICAvKipcbiAgICogRGVsZXRlIGEgYmxvYiBmcm9tIEF6dXJlIFN0b3JhZ2UgKHN0dWIgaW1wbGVtZW50YXRpb24pXG4gICAqL1xuICBwdWJsaWMgZGVsZXRlT2JqZWN0KGtleTogc3RyaW5nKTogdm9pZCB7XG4gICAgY29uc29sZS5sb2coYERlbGV0aW5nIGJsb2IgJHtrZXl9IGZyb20gQXp1cmUgU3RvcmFnZSBjb250YWluZXIgJHt0aGlzLmNvbmZpZy5idWNrZXROYW1lfWApO1xuICAgIC8vIEluIGEgcmVhbCBpbXBsZW1lbnRhdGlvbiwgdGhpcyB3b3VsZCB1c2UgQXp1cmUgU0RLIHRvIGRlbGV0ZSB0aGUgYmxvYlxuICB9XG5cbiAgLyoqXG4gICAqIExpc3QgYmxvYnMgaW4gQXp1cmUgU3RvcmFnZSBjb250YWluZXIgKHN0dWIgaW1wbGVtZW50YXRpb24pXG4gICAqL1xuICBwdWJsaWMgYXN5bmMgbGlzdE9iamVjdHMocHJlZml4Pzogc3RyaW5nKTogUHJvbWlzZTxzdHJpbmdbXT4ge1xuICAgIGNvbnNvbGUubG9nKGBMaXN0aW5nIGJsb2JzIGluIEF6dXJlIFN0b3JhZ2UgY29udGFpbmVyICR7dGhpcy5jb25maWcuYnVja2V0TmFtZX0ke3ByZWZpeCA/IGAgd2l0aCBwcmVmaXggJHtwcmVmaXh9YCA6ICcnfWApO1xuICAgIC8vIEluIGEgcmVhbCBpbXBsZW1lbnRhdGlvbiwgdGhpcyB3b3VsZCB1c2UgQXp1cmUgU0RLIHRvIGxpc3QgYmxvYnNcbiAgICByZXR1cm4gW2Ake3ByZWZpeCB8fCAnJ31maWxlMS50eHRgLCBgJHtwcmVmaXggfHwgJyd9ZmlsZTIudHh0YF07XG4gIH1cbn1cbiJdLCJ2ZXJzaW9uIjozfQ==

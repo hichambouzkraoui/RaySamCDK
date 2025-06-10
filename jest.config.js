@@ -78,7 +78,7 @@ module.exports = {
   // globals: {},
 
   // The maximum amount of workers used to run your tests. Can be specified as % or a number. E.g. maxWorkers: 10% will use 10% of your CPU amount + 1 as the maximum worker number. maxWorkers: 2 will use a maximum of 2 workers.
-  // maxWorkers: "50%",
+  maxWorkers: "50%",
 
   // An array of directory names to be searched recursively up from the requiring module's location
   // moduleDirectories: [
@@ -155,12 +155,18 @@ module.exports = {
 
   // The glob patterns Jest uses to detect test files
   testMatch: [
-    "**/__tests__/**/*.ts",
-    "**/?(*.)+(spec|test).ts"
+    "**/__tests__/**/*.test.ts",
+    "**/__tests__/**/*.spec.ts"
   ],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
-  testPathIgnorePatterns: ["/node_modules/", ".d.ts", ".js"],
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "/dist/",
+    "/coverage/",
+    ".d.ts",
+    ".js"
+  ],
 
   // The regexp pattern or array of patterns that Jest uses to detect test files
   // testRegex: [],
@@ -190,7 +196,17 @@ module.exports = {
   // unmockedModulePathPatterns: undefined,
 
   // Indicates whether each individual test should be reported during the run
-  // verbose: undefined,
+  verbose: true,
+
+  // Test timeout in milliseconds
+  testTimeout: 30000,
+
+  // Display name for the test suite
+  displayName: "Multi-Cloud CDK Tests",
+
+  // Cache configuration
+  cache: true,
+  cacheDirectory: "<rootDir>/.jest-cache",
 
   // An array of regexp patterns that are matched against all source file paths before re-running tests in watch mode
   // watchPathIgnorePatterns: [],

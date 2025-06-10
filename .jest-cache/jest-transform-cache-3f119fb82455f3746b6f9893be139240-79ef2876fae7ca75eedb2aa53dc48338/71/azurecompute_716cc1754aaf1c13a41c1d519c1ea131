@@ -1,0 +1,83 @@
+6648b063dd10f76acdadf8e2aeaa2f55
+"use strict";
+/**
+ * Multi-Cloud CDK Library - Azure Compute Implementation
+ *
+ * This file contains the Azure-specific implementation for compute instances
+ * using Azure Virtual Machines through Terraform CDK.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AzureComputeInstance = void 0;
+const base_resource_1 = require("../../core/base-resource");
+/**
+ * Azure Virtual Machine compute instance implementation
+ *
+ * Note: This is a stub implementation. The actual implementation will be available
+ * after running 'cdktf get' to generate the Azure provider bindings.
+ */
+class AzureComputeInstance extends base_resource_1.BaseResource {
+    constructor(scope, id, config) {
+        super(scope, id, config);
+        this.config = config;
+        // Generate placeholder IDs for now
+        this.instanceId = `azure-vm-${Math.random().toString(36).substring(2, 11)}`;
+        this.resourceArn = `/subscriptions/sub-id/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/${this.instanceId}`;
+    }
+    /**
+     * Creates the Azure VM and related resources
+     *
+     * Note: This is a stub implementation. The actual Azure resources will be created
+     * when the Azure provider bindings are available.
+     */
+    createResource() {
+        console.log(`Creating Azure VM: ${this.resourceName} in region: ${this.region}`);
+        console.log(`Instance type: ${this.config.instanceType}`);
+        console.log(`Operating system: ${this.config.operatingSystem}`);
+        console.log(`Image ID: ${this.config.imageId}`);
+        // In a real implementation, this would create:
+        // - Azure Resource Group
+        // - Virtual Network and Subnet (if not provided)
+        // - Network Security Group
+        // - Public IP (if requested)
+        // - Network Interface
+        // - Virtual Machine
+        // - Managed Disks (if specified)
+    }
+    /**
+     * Get the VM resource ID
+     */
+    getResourceId() {
+        return this.instanceId;
+    }
+    /**
+     * Get the VM resource ARN (Azure uses resource IDs)
+     */
+    getResourceArn() {
+        return this.resourceArn;
+    }
+    /**
+     * Get instance output information
+     */
+    getInstanceOutput() {
+        var _a, _b, _c;
+        return {
+            instanceId: this.instanceId,
+            publicIp: ((_a = this.config.network) === null || _a === void 0 ? void 0 : _a.assignPublicIp) ? "20.1.2.3" : undefined,
+            privateIp: "10.0.1.4",
+            publicDnsName: ((_b = this.config.network) === null || _b === void 0 ? void 0 : _b.assignPublicIp) ? `${this.instanceId}.eastus.cloudapp.azure.com` : undefined,
+            privateDnsName: undefined,
+            state: "running",
+            availabilityZone: undefined,
+            instanceType: this.config.instanceType,
+            imageId: this.config.imageId,
+            keyName: undefined,
+            securityGroups: ["azure-nsg-123"],
+            subnetId: (_c = this.config.network) === null || _c === void 0 ? void 0 : _c.subnetId,
+            vpcId: undefined,
+            launchTime: new Date().toISOString(),
+            arn: this.resourceArn
+        };
+    }
+}
+exports.AzureComputeInstance = AzureComputeInstance;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9jb21wdXRlL3Byb3ZpZGVycy9henVyZS1jb21wdXRlLnRzIiwibWFwcGluZ3MiOiI7QUFBQTs7Ozs7R0FLRzs7O0FBT0gsNERBQXdEO0FBRXhEOzs7OztHQUtHO0FBQ0gsTUFBYSxvQkFBcUIsU0FBUSw0QkFBWTtJQUtwRCxZQUFZLEtBQWdCLEVBQUUsRUFBVSxFQUFFLE1BQTZCO1FBQ3JFLEtBQUssQ0FBQyxLQUFLLEVBQUUsRUFBRSxFQUFFLE1BQU0sQ0FBQyxDQUFDO1FBQ3pCLElBQUksQ0FBQyxNQUFNLEdBQUcsTUFBTSxDQUFDO1FBRXJCLG1DQUFtQztRQUNuQyxJQUFJLENBQUMsVUFBVSxHQUFHLFlBQVksSUFBSSxDQUFDLE1BQU0sRUFBRSxDQUFDLFFBQVEsQ0FBQyxFQUFFLENBQUMsQ0FBQyxTQUFTLENBQUMsQ0FBQyxFQUFFLEVBQUUsQ0FBQyxFQUFFLENBQUM7UUFDNUUsSUFBSSxDQUFDLFdBQVcsR0FBRyx1RkFBdUYsSUFBSSxDQUFDLFVBQVUsRUFBRSxDQUFDO0lBQzlILENBQUM7SUFFRDs7Ozs7T0FLRztJQUNPLGNBQWM7UUFDdEIsT0FBTyxDQUFDLEdBQUcsQ0FBQyxzQkFBc0IsSUFBSSxDQUFDLFlBQVksZUFBZSxJQUFJLENBQUMsTUFBTSxFQUFFLENBQUMsQ0FBQztRQUNqRixPQUFPLENBQUMsR0FBRyxDQUFDLGtCQUFrQixJQUFJLENBQUMsTUFBTSxDQUFDLFlBQVksRUFBRSxDQUFDLENBQUM7UUFDMUQsT0FBTyxDQUFDLEdBQUcsQ0FBQyxxQkFBcUIsSUFBSSxDQUFDLE1BQU0sQ0FBQyxlQUFlLEVBQUUsQ0FBQyxDQUFDO1FBQ2hFLE9BQU8sQ0FBQyxHQUFHLENBQUMsYUFBYSxJQUFJLENBQUMsTUFBTSxDQUFDLE9BQU8sRUFBRSxDQUFDLENBQUM7UUFFaEQsK0NBQStDO1FBQy9DLHlCQUF5QjtRQUN6QixpREFBaUQ7UUFDakQsMkJBQTJCO1FBQzNCLDZCQUE2QjtRQUM3QixzQkFBc0I7UUFDdEIsb0JBQW9CO1FBQ3BCLGlDQUFpQztJQUNuQyxDQUFDO0lBRUQ7O09BRUc7SUFDSSxhQUFhO1FBQ2xCLE9BQU8sSUFBSSxDQUFDLFVBQVUsQ0FBQztJQUN6QixDQUFDO0lBRUQ7O09BRUc7SUFDSSxjQUFjO1FBQ25CLE9BQU8sSUFBSSxDQUFDLFdBQVcsQ0FBQztJQUMxQixDQUFDO0lBRUQ7O09BRUc7SUFDSSxpQkFBaUI7O1FBQ3RCLE9BQU87WUFDTCxVQUFVLEVBQUUsSUFBSSxDQUFDLFVBQVU7WUFDM0IsUUFBUSxFQUFFLENBQUEsTUFBQSxJQUFJLENBQUMsTUFBTSxDQUFDLE9BQU8sMENBQUUsY0FBYyxFQUFDLENBQUMsQ0FBQyxVQUFVLENBQUMsQ0FBQyxDQUFDLFNBQVM7WUFDdEUsU0FBUyxFQUFFLFVBQVU7WUFDckIsYUFBYSxFQUFFLENBQUEsTUFBQSxJQUFJLENBQUMsTUFBTSxDQUFDLE9BQU8sMENBQUUsY0FBYyxFQUFDLENBQUMsQ0FBQyxHQUFHLElBQUksQ0FBQyxVQUFVLDRCQUE0QixDQUFDLENBQUMsQ0FBQyxTQUFTO1lBQy9HLGNBQWMsRUFBRSxTQUFTO1lBQ3pCLEtBQUssRUFBRSxTQUFTO1lBQ2hCLGdCQUFnQixFQUFFLFNBQVM7WUFDM0IsWUFBWSxFQUFFLElBQUksQ0FBQyxNQUFNLENBQUMsWUFBWTtZQUN0QyxPQUFPLEVBQUUsSUFBSSxDQUFDLE1BQU0sQ0FBQyxPQUFRO1lBQzdCLE9BQU8sRUFBRSxTQUFTO1lBQ2xCLGNBQWMsRUFBRSxDQUFDLGVBQWUsQ0FBQztZQUNqQyxRQUFRLEVBQUUsTUFBQSxJQUFJLENBQUMsTUFBTSxDQUFDLE9BQU8sMENBQUUsUUFBUTtZQUN2QyxLQUFLLEVBQUUsU0FBUztZQUNoQixVQUFVLEVBQUUsSUFBSSxJQUFJLEVBQUUsQ0FBQyxXQUFXLEVBQUU7WUFDcEMsR0FBRyxFQUFFLElBQUksQ0FBQyxXQUFXO1NBQ3RCLENBQUM7SUFDSixDQUFDO0NBQ0Y7QUF4RUQsb0RBd0VDIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIi9Vc2Vycy9oaWNoYW1ib3V6a3Jhb3VpL0RvY3VtZW50cy9hdWdtZW50LXByb2plY3RzL1JheVNhbUNESy9zcmMvY29tcHV0ZS9wcm92aWRlcnMvYXp1cmUtY29tcHV0ZS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIE11bHRpLUNsb3VkIENESyBMaWJyYXJ5IC0gQXp1cmUgQ29tcHV0ZSBJbXBsZW1lbnRhdGlvblxuICogXG4gKiBUaGlzIGZpbGUgY29udGFpbnMgdGhlIEF6dXJlLXNwZWNpZmljIGltcGxlbWVudGF0aW9uIGZvciBjb21wdXRlIGluc3RhbmNlc1xuICogdXNpbmcgQXp1cmUgVmlydHVhbCBNYWNoaW5lcyB0aHJvdWdoIFRlcnJhZm9ybSBDREsuXG4gKi9cblxuaW1wb3J0IHsgQ29uc3RydWN0IH0gZnJvbSBcImNvbnN0cnVjdHNcIjtcbi8vIE5vdGU6IFRoZXNlIGltcG9ydHMgd2lsbCBiZSBhdmFpbGFibGUgYWZ0ZXIgcnVubmluZyAnY2RrdGYgZ2V0J1xuLy8gRm9yIG5vdywgd2UnbGwgY3JlYXRlIHN0dWIgaW1wbGVtZW50YXRpb25zXG5cbmltcG9ydCB7IENvbXB1dGVJbnN0YW5jZUNvbmZpZywgQ29tcHV0ZUluc3RhbmNlT3V0cHV0IH0gZnJvbSBcIi4uL2NvbXB1dGUtY29uZmlnXCI7XG5pbXBvcnQgeyBCYXNlUmVzb3VyY2UgfSBmcm9tIFwiLi4vLi4vY29yZS9iYXNlLXJlc291cmNlXCI7XG5cbi8qKlxuICogQXp1cmUgVmlydHVhbCBNYWNoaW5lIGNvbXB1dGUgaW5zdGFuY2UgaW1wbGVtZW50YXRpb25cbiAqXG4gKiBOb3RlOiBUaGlzIGlzIGEgc3R1YiBpbXBsZW1lbnRhdGlvbi4gVGhlIGFjdHVhbCBpbXBsZW1lbnRhdGlvbiB3aWxsIGJlIGF2YWlsYWJsZVxuICogYWZ0ZXIgcnVubmluZyAnY2RrdGYgZ2V0JyB0byBnZW5lcmF0ZSB0aGUgQXp1cmUgcHJvdmlkZXIgYmluZGluZ3MuXG4gKi9cbmV4cG9ydCBjbGFzcyBBenVyZUNvbXB1dGVJbnN0YW5jZSBleHRlbmRzIEJhc2VSZXNvdXJjZSB7XG4gIHByb3RlY3RlZCByZWFkb25seSBjb25maWc6IENvbXB1dGVJbnN0YW5jZUNvbmZpZztcbiAgcHJpdmF0ZSByZWFkb25seSBpbnN0YW5jZUlkOiBzdHJpbmc7XG4gIHByaXZhdGUgcmVhZG9ubHkgcmVzb3VyY2VBcm46IHN0cmluZztcblxuICBjb25zdHJ1Y3RvcihzY29wZTogQ29uc3RydWN0LCBpZDogc3RyaW5nLCBjb25maWc6IENvbXB1dGVJbnN0YW5jZUNvbmZpZykge1xuICAgIHN1cGVyKHNjb3BlLCBpZCwgY29uZmlnKTtcbiAgICB0aGlzLmNvbmZpZyA9IGNvbmZpZztcblxuICAgIC8vIEdlbmVyYXRlIHBsYWNlaG9sZGVyIElEcyBmb3Igbm93XG4gICAgdGhpcy5pbnN0YW5jZUlkID0gYGF6dXJlLXZtLSR7TWF0aC5yYW5kb20oKS50b1N0cmluZygzNikuc3Vic3RyaW5nKDIsIDExKX1gO1xuICAgIHRoaXMucmVzb3VyY2VBcm4gPSBgL3N1YnNjcmlwdGlvbnMvc3ViLWlkL3Jlc291cmNlR3JvdXBzL3JnL3Byb3ZpZGVycy9NaWNyb3NvZnQuQ29tcHV0ZS92aXJ0dWFsTWFjaGluZXMvJHt0aGlzLmluc3RhbmNlSWR9YDtcbiAgfVxuXG4gIC8qKlxuICAgKiBDcmVhdGVzIHRoZSBBenVyZSBWTSBhbmQgcmVsYXRlZCByZXNvdXJjZXNcbiAgICpcbiAgICogTm90ZTogVGhpcyBpcyBhIHN0dWIgaW1wbGVtZW50YXRpb24uIFRoZSBhY3R1YWwgQXp1cmUgcmVzb3VyY2VzIHdpbGwgYmUgY3JlYXRlZFxuICAgKiB3aGVuIHRoZSBBenVyZSBwcm92aWRlciBiaW5kaW5ncyBhcmUgYXZhaWxhYmxlLlxuICAgKi9cbiAgcHJvdGVjdGVkIGNyZWF0ZVJlc291cmNlKCk6IHZvaWQge1xuICAgIGNvbnNvbGUubG9nKGBDcmVhdGluZyBBenVyZSBWTTogJHt0aGlzLnJlc291cmNlTmFtZX0gaW4gcmVnaW9uOiAke3RoaXMucmVnaW9ufWApO1xuICAgIGNvbnNvbGUubG9nKGBJbnN0YW5jZSB0eXBlOiAke3RoaXMuY29uZmlnLmluc3RhbmNlVHlwZX1gKTtcbiAgICBjb25zb2xlLmxvZyhgT3BlcmF0aW5nIHN5c3RlbTogJHt0aGlzLmNvbmZpZy5vcGVyYXRpbmdTeXN0ZW19YCk7XG4gICAgY29uc29sZS5sb2coYEltYWdlIElEOiAke3RoaXMuY29uZmlnLmltYWdlSWR9YCk7XG5cbiAgICAvLyBJbiBhIHJlYWwgaW1wbGVtZW50YXRpb24sIHRoaXMgd291bGQgY3JlYXRlOlxuICAgIC8vIC0gQXp1cmUgUmVzb3VyY2UgR3JvdXBcbiAgICAvLyAtIFZpcnR1YWwgTmV0d29yayBhbmQgU3VibmV0IChpZiBub3QgcHJvdmlkZWQpXG4gICAgLy8gLSBOZXR3b3JrIFNlY3VyaXR5IEdyb3VwXG4gICAgLy8gLSBQdWJsaWMgSVAgKGlmIHJlcXVlc3RlZClcbiAgICAvLyAtIE5ldHdvcmsgSW50ZXJmYWNlXG4gICAgLy8gLSBWaXJ0dWFsIE1hY2hpbmVcbiAgICAvLyAtIE1hbmFnZWQgRGlza3MgKGlmIHNwZWNpZmllZClcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgdGhlIFZNIHJlc291cmNlIElEXG4gICAqL1xuICBwdWJsaWMgZ2V0UmVzb3VyY2VJZCgpOiBzdHJpbmcge1xuICAgIHJldHVybiB0aGlzLmluc3RhbmNlSWQ7XG4gIH1cblxuICAvKipcbiAgICogR2V0IHRoZSBWTSByZXNvdXJjZSBBUk4gKEF6dXJlIHVzZXMgcmVzb3VyY2UgSURzKVxuICAgKi9cbiAgcHVibGljIGdldFJlc291cmNlQXJuKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMucmVzb3VyY2VBcm47XG4gIH1cblxuICAvKipcbiAgICogR2V0IGluc3RhbmNlIG91dHB1dCBpbmZvcm1hdGlvblxuICAgKi9cbiAgcHVibGljIGdldEluc3RhbmNlT3V0cHV0KCk6IENvbXB1dGVJbnN0YW5jZU91dHB1dCB7XG4gICAgcmV0dXJuIHtcbiAgICAgIGluc3RhbmNlSWQ6IHRoaXMuaW5zdGFuY2VJZCxcbiAgICAgIHB1YmxpY0lwOiB0aGlzLmNvbmZpZy5uZXR3b3JrPy5hc3NpZ25QdWJsaWNJcCA/IFwiMjAuMS4yLjNcIiA6IHVuZGVmaW5lZCxcbiAgICAgIHByaXZhdGVJcDogXCIxMC4wLjEuNFwiLFxuICAgICAgcHVibGljRG5zTmFtZTogdGhpcy5jb25maWcubmV0d29yaz8uYXNzaWduUHVibGljSXAgPyBgJHt0aGlzLmluc3RhbmNlSWR9LmVhc3R1cy5jbG91ZGFwcC5henVyZS5jb21gIDogdW5kZWZpbmVkLFxuICAgICAgcHJpdmF0ZURuc05hbWU6IHVuZGVmaW5lZCxcbiAgICAgIHN0YXRlOiBcInJ1bm5pbmdcIixcbiAgICAgIGF2YWlsYWJpbGl0eVpvbmU6IHVuZGVmaW5lZCxcbiAgICAgIGluc3RhbmNlVHlwZTogdGhpcy5jb25maWcuaW5zdGFuY2VUeXBlLFxuICAgICAgaW1hZ2VJZDogdGhpcy5jb25maWcuaW1hZ2VJZCEsXG4gICAgICBrZXlOYW1lOiB1bmRlZmluZWQsXG4gICAgICBzZWN1cml0eUdyb3VwczogW1wiYXp1cmUtbnNnLTEyM1wiXSxcbiAgICAgIHN1Ym5ldElkOiB0aGlzLmNvbmZpZy5uZXR3b3JrPy5zdWJuZXRJZCxcbiAgICAgIHZwY0lkOiB1bmRlZmluZWQsXG4gICAgICBsYXVuY2hUaW1lOiBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCksXG4gICAgICBhcm46IHRoaXMucmVzb3VyY2VBcm5cbiAgICB9O1xuICB9XG59XG4iXSwidmVyc2lvbiI6M30=

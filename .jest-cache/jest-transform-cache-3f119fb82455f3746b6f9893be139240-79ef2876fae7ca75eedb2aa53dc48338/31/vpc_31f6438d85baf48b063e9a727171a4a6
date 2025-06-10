@@ -1,0 +1,167 @@
+697f4df235aa181c5030fb8a3368db00
+"use strict";
+/**
+ * Multi-Cloud CDK Library - VPC/Virtual Network
+ *
+ * This file contains the main VPC class that abstracts
+ * Virtual Private Clouds across AWS VPC, Azure Virtual Networks, and GCP VPC.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CloudProvider = exports.Vpc = void 0;
+const base_resource_1 = require("../core/base-resource");
+const types_1 = require("../core/types");
+const vpc_config_1 = require("./vpc-config");
+const instance_mappings_1 = require("../core/instance-mappings");
+// Provider-specific implementations
+const aws_vpc_1 = require("./providers/aws-vpc");
+const azure_vpc_1 = require("./providers/azure-vpc");
+const gcp_vpc_1 = require("./providers/gcp-vpc");
+/**
+ * Multi-cloud VPC/Virtual Network abstraction
+ *
+ * This class provides a unified interface for creating VPCs/Virtual Networks
+ * across AWS VPC, Azure Virtual Networks, and GCP VPC.
+ */
+class Vpc extends base_resource_1.BaseResource {
+    constructor(scope, id, config) {
+        // Merge with defaults
+        const mergedConfig = {
+            ...vpc_config_1.DEFAULT_VPC_CONFIG,
+            ...config,
+            // Ensure region is set
+            region: config.region || instance_mappings_1.DEFAULT_REGIONS[config.provider],
+        };
+        super(scope, id, mergedConfig);
+    }
+    /**
+     * Validates VPC-specific configuration
+     */
+    validateConfig() {
+        super.validateConfig();
+        // Get the config from the base class
+        const config = this.config;
+        // Validate CIDR block
+        if (!config.cidrBlock) {
+            throw new Error('CIDR block is required for VPC');
+        }
+        // Validate CIDR format (basic validation)
+        const cidrRegex = /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/;
+        if (!cidrRegex.test(config.cidrBlock)) {
+            throw new Error(`Invalid CIDR block format: ${config.cidrBlock}`);
+        }
+        // Validate subnet configurations
+        if (config.subnets) {
+            config.subnets.forEach((subnet, index) => {
+                if (!subnet.name) {
+                    throw new Error(`Subnet ${index} must have a name`);
+                }
+                if (!subnet.cidrBlock) {
+                    throw new Error(`Subnet ${subnet.name} must have a CIDR block`);
+                }
+                if (!cidrRegex.test(subnet.cidrBlock)) {
+                    throw new Error(`Invalid CIDR block format for subnet ${subnet.name}: ${subnet.cidrBlock}`);
+                }
+            });
+        }
+    }
+    /**
+     * Creates the provider-specific VPC
+     */
+    createResource() {
+        // Get the config from the base class
+        const config = this.config;
+        // Create provider-specific VPC
+        switch (this.provider) {
+            case types_1.CloudProvider.AWS:
+                this.providerVpc = new aws_vpc_1.AwsVpc(this, 'aws-vpc', config);
+                break;
+            case types_1.CloudProvider.AZURE:
+                this.providerVpc = new azure_vpc_1.AzureVpc(this, 'azure-vnet', config);
+                break;
+            case types_1.CloudProvider.GCP:
+                this.providerVpc = new gcp_vpc_1.GcpVpc(this, 'gcp-vpc', config);
+                break;
+            default:
+                throw new Error(`Unsupported provider: ${this.provider}`);
+        }
+    }
+    /**
+     * Get the provider-specific resource ID
+     */
+    getResourceId() {
+        return this.providerVpc.getResourceId();
+    }
+    /**
+     * Get the provider-specific resource ARN/URI
+     */
+    getResourceArn() {
+        return this.providerVpc.getResourceArn();
+    }
+    /**
+     * Get VPC output information
+     */
+    getVpcOutput() {
+        if (!this.vpcOutput) {
+            this.vpcOutput = this.providerVpc.getVpcOutput();
+        }
+        return this.vpcOutput;
+    }
+    /**
+     * Get the VPC ID
+     */
+    getVpcId() {
+        return this.getVpcOutput().vpcId;
+    }
+    /**
+     * Get subnet IDs
+     */
+    getSubnetIds() {
+        return this.getVpcOutput().subnetIds;
+    }
+    /**
+     * Get a specific subnet ID by name
+     */
+    getSubnetId(subnetName) {
+        const subnetIds = this.getSubnetIds();
+        const subnetId = subnetIds[subnetName];
+        if (!subnetId) {
+            throw new Error(`Subnet '${subnetName}' not found`);
+        }
+        return subnetId;
+    }
+    /**
+     * Get the internet gateway ID
+     */
+    getInternetGatewayId() {
+        return this.getVpcOutput().internetGatewayId;
+    }
+    /**
+     * Get NAT gateway IDs
+     */
+    getNatGatewayIds() {
+        return this.getVpcOutput().natGatewayIds || [];
+    }
+    /**
+     * Get the default security group ID
+     */
+    getDefaultSecurityGroupId() {
+        return this.getVpcOutput().defaultSecurityGroupId;
+    }
+    /**
+     * Get route table IDs
+     */
+    getRouteTableIds() {
+        return this.getVpcOutput().routeTableIds;
+    }
+    /**
+     * Get CIDR block
+     */
+    getCidrBlock() {
+        return this.getVpcOutput().cidrBlock;
+    }
+}
+exports.Vpc = Vpc;
+// Re-export types for convenience
+var types_2 = require("../core/types");
+Object.defineProperty(exports, "CloudProvider", { enumerable: true, get: function () { return types_2.CloudProvider; } });
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9uZXR3b3JraW5nL3ZwYy50cyIsIm1hcHBpbmdzIjoiO0FBQUE7Ozs7O0dBS0c7OztBQUdILHlEQUFxRDtBQUNyRCx5Q0FBOEM7QUFDOUMsNkNBQXdFO0FBQ3hFLGlFQUE0RDtBQUU1RCxvQ0FBb0M7QUFDcEMsaURBQTZDO0FBQzdDLHFEQUFpRDtBQUNqRCxpREFBNkM7QUFFN0M7Ozs7O0dBS0c7QUFDSCxNQUFhLEdBQUksU0FBUSw0QkFBWTtJQUluQyxZQUFZLEtBQWdCLEVBQUUsRUFBVSxFQUFFLE1BQWlCO1FBQ3pELHNCQUFzQjtRQUN0QixNQUFNLFlBQVksR0FBRztZQUNuQixHQUFHLCtCQUFrQjtZQUNyQixHQUFHLE1BQU07WUFDVCx1QkFBdUI7WUFDdkIsTUFBTSxFQUFFLE1BQU0sQ0FBQyxNQUFNLElBQUksbUNBQWUsQ0FBQyxNQUFNLENBQUMsUUFBUSxDQUFDO1NBQzdDLENBQUM7UUFFZixLQUFLLENBQUMsS0FBSyxFQUFFLEVBQUUsRUFBRSxZQUFZLENBQUMsQ0FBQztJQUNqQyxDQUFDO0lBRUQ7O09BRUc7SUFDTyxjQUFjO1FBQ3RCLEtBQUssQ0FBQyxjQUFjLEVBQUUsQ0FBQztRQUV2QixxQ0FBcUM7UUFDckMsTUFBTSxNQUFNLEdBQUcsSUFBSSxDQUFDLE1BQW1CLENBQUM7UUFFeEMsc0JBQXNCO1FBQ3RCLElBQUksQ0FBQyxNQUFNLENBQUMsU0FBUyxFQUFFLENBQUM7WUFDdEIsTUFBTSxJQUFJLEtBQUssQ0FBQyxnQ0FBZ0MsQ0FBQyxDQUFDO1FBQ3BELENBQUM7UUFFRCwwQ0FBMEM7UUFDMUMsTUFBTSxTQUFTLEdBQUcsa0NBQWtDLENBQUM7UUFDckQsSUFBSSxDQUFDLFNBQVMsQ0FBQyxJQUFJLENBQUMsTUFBTSxDQUFDLFNBQVMsQ0FBQyxFQUFFLENBQUM7WUFDdEMsTUFBTSxJQUFJLEtBQUssQ0FBQyw4QkFBOEIsTUFBTSxDQUFDLFNBQVMsRUFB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QVUsYUFBYSxDQUFDLENBQUM7UUFDdEQsQ0FBQztRQUNELE9BQU8sUUFBUSxDQUFDO0lBQ2xCLENBQUM7SUFFRDs7T0FFRztJQUNJLG9CQUFvQjtRQUN6QixPQUFPLElBQUksQ0FBQyxZQUFZLEVBQUUsQ0FBQyxpQkFBaUIsQ0FBQztJQUMvQyxDQUFDO0lBRUQ7O09BRUc7SUFDSSxnQkFBZ0I7UUFDckIsT0FBTyxJQUFJLENBQUMsWUFBWSxFQUFFLENBQUMsYUFBYSxJQUFJLEVBQUUsQ0FBQztJQUNqRCxDQUFDO0lBRUQ7O09BRUc7SUFDSSx5QkFBeUI7UUFDOUIsT0FBTyxJQUFJLENBQUMsWUFBWSxFQUFFLENBQUMsc0JBQXNCLENBQUM7SUFDcEQsQ0FBQztJQUVEOztPQUVHO0lBQ0ksZ0JBQWdCO1FBQ3JCLE9BQU8sSUFBSSxDQUFDLFlBQVksRUFBRSxDQUFDLGFBQWEsQ0FBQztJQUMzQyxDQUFDO0lBRUQ7O09BRUc7SUFDSSxZQUFZO1FBQ2pCLE9BQU8sSUFBSSxDQUFDLFlBQVksRUFBRSxDQUFDLFNBQVMsQ0FBQztJQUN2QyxDQUFDO0NBQ0Y7QUFwS0Qsa0JBb0tDO0FBRUQsa0NBQWtDO0FBQ2xDLHVDQUE4QztBQUFyQyxzR0FBQSxhQUFhLE9BQUEiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9uZXR3b3JraW5nL3ZwYy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIE11bHRpLUNsb3VkIENESyBMaWJyYXJ5IC0gVlBDL1ZpcnR1YWwgTmV0d29ya1xuICpcbiAqIFRoaXMgZmlsZSBjb250YWlucyB0aGUgbWFpbiBWUEMgY2xhc3MgdGhhdCBhYnN0cmFjdHNcbiAqIFZpcnR1YWwgUHJpdmF0ZSBDbG91ZHMgYWNyb3NzIEFXUyBWUEMsIEF6dXJlIFZpcnR1YWwgTmV0d29ya3MsIGFuZCBHQ1AgVlBDLlxuICovXG5cbmltcG9ydCB7IENvbnN0cnVjdCB9IGZyb20gJ2NvbnN0cnVjdHMnO1xuaW1wb3J0IHsgQmFzZVJlc291cmNlIH0gZnJvbSAnLi4vY29yZS9iYXNlLXJlc291cmNlJztcbmltcG9ydCB7IENsb3VkUHJvdmlkZXIgfSBmcm9tICcuLi9jb3JlL3R5cGVzJztcbmltcG9ydCB7IFZwY0NvbmZpZywgVnBjT3V0cHV0LCBERUZBVUxUX1ZQQ19DT05GSUcgfSBmcm9tICcuL3ZwYy1jb25maWcnO1xuaW1wb3J0IHsgREVGQVVMVF9SRUdJT05TIH0gZnJvbSAnLi4vY29yZS9pbnN0YW5jZS1tYXBwaW5ncyc7XG5cbi8vIFByb3ZpZGVyLXNwZWNpZmljIGltcGxlbWVudGF0aW9uc1xuaW1wb3J0IHsgQXdzVnBjIH0gZnJvbSAnLi9wcm92aWRlcnMvYXdzLXZwYyc7XG5pbXBvcnQgeyBBenVyZVZwYyB9IGZyb20gJy4vcHJvdmlkZXJzL2F6dXJlLXZwYyc7XG5pbXBvcnQgeyBHY3BWcGMgfSBmcm9tICcuL3Byb3ZpZGVycy9nY3AtdnBjJztcblxuLyoqXG4gKiBNdWx0aS1jbG91ZCBWUEMvVmlydHVhbCBOZXR3b3JrIGFic3RyYWN0aW9uXG4gKlxuICogVGhpcyBjbGFzcyBwcm92aWRlcyBhIHVuaWZpZWQgaW50ZXJmYWNlIGZvciBjcmVhdGluZyBWUENzL1ZpcnR1YWwgTmV0d29ya3NcbiAqIGFjcm9zcyBBV1MgVlBDLCBBenVyZSBWaXJ0dWFsIE5ldHdvcmtzLCBhbmQgR0NQIFZQQy5cbiAqL1xuZXhwb3J0IGNsYXNzIFZwYyBleHRlbmRzIEJhc2VSZXNvdXJjZSB7XG4gIHByaXZhdGUgcHJvdmlkZXJWcGMhOiBBd3NWcGMgfCBBenVyZVZwYyB8IEdjcFZwYztcbiAgcHJpdmF0ZSB2cGNPdXRwdXQ/OiBWcGNPdXRwdXQ7XG5cbiAgY29uc3RydWN0b3Ioc2NvcGU6IENvbnN0cnVjdCwgaWQ6IHN0cmluZywgY29uZmlnOiBWcGNDb25maWcpIHtcbiAgICAvLyBNZXJnZSB3aXRoIGRlZmF1bHRzXG4gICAgY29uc3QgbWVyZ2VkQ29uZmlnID0ge1xuICAgICAgLi4uREVGQVVMVF9WUENfQ09ORklHLFxuICAgICAgLi4uY29uZmlnLFxuICAgICAgLy8gRW5zdXJlIHJlZ2lvbiBpcyBzZXRcbiAgICAgIHJlZ2lvbjogY29uZmlnLnJlZ2lvbiB8fCBERUZBVUxUX1JFR0lPTlNbY29uZmlnLnByb3ZpZGVyXSxcbiAgICB9IGFzIFZwY0NvbmZpZztcblxuICAgIHN1cGVyKHNjb3BlLCBpZCwgbWVyZ2VkQ29uZmlnKTtcbiAgfVxuXG4gIC8qKlxuICAgKiBWYWxpZGF0ZXMgVlBDLXNwZWNpZmljIGNvbmZpZ3VyYXRpb25cbiAgICovXG4gIHByb3RlY3RlZCB2YWxpZGF0ZUNvbmZpZygpOiB2b2lkIHtcbiAgICBzdXBlci52YWxpZGF0ZUNvbmZpZygpO1xuXG4gICAgLy8gR2V0IHRoZSBjb25maWcgZnJvbSB0aGUgYmFzZSBjbGFzc1xuICAgIGNvbnN0IGNvbmZpZyA9IHRoaXMuY29uZmlnIGFzIFZwY0NvbmZpZztcblxuICAgIC8vIFZhbGlkYXRlIENJRFIgYmxvY2tcbiAgICBpZiAoIWNvbmZpZy5jaWRyQmxvY2spIHtcbiAgICAgIHRocm93IG5ldyBFcnJvcignQ0lEUiBibG9jayBpcyByZXF1aXJlZCBmb3IgVlBDJyk7XG4gICAgfVxuXG4gICAgLy8gVmFsaWRhdGUgQ0lEUiBmb3JtYXQgKGJhc2ljIHZhbGlkYXRpb24pXG4gICAgY29uc3QgY2lkclJlZ2V4ID0gL14oXFxkezEsM31cXC4pezN9XFxkezEsM31cXC9cXGR7MSwyfSQvO1xuICAgIGlmICghY2lkclJlZ2V4LnRlc3QoY29uZmlnLmNpZHJCbG9jaykpIHtcbiAgICAgIHRocm93IG5ldyBFcnJvcihgSW52YWxpZCBDSURSIGJsb2NrIGZvcm1hdDogJHtjb25maWcuY2lkckJsb2NrfWApO1xuICAgIH1cblxuICAgIC8vIFZhbGlkYXRlIHN1Ym5ldCBjb25maWd1cmF0aW9uc1xuICAgIGlmIChjb25maWcuc3VibmV0cykge1xuICAgICAgY29uZmlnLnN1Ym5ldHMuZm9yRWFjaCgoc3VibmV0LCBpbmRleCkgPT4ge1xuICAgICAgICBpZiAoIXN1Ym5ldC5uYW1lKSB7XG4gICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBTdWJuZXQgJHtpbmRleH0gbXVzdCBoYXZlIGEgbmFtZWApO1xuICAgICAgICB9XG4gICAgICAgIGlmICghc3VibmV0LmNpZHJCbG9jaykge1xuICAgICAgICAgIHRocm93IG5ldyBFcnJvcihgU3VibmV0ICR7c3VibmV0Lm5hbWV9IG11c3QgaGF2ZSBhIENJRFIgYmxvY2tgKTtcbiAgICAgICAgfVxuICAgICAgICBpZiAoIWNpZHJSZWdleC50ZXN0KHN1Ym5ldC5jaWRyQmxvY2spKSB7XG4gICAgICAgICAgdGhyb3cgbmV3IEVycm9yKFxuICAgICAgICAgICAgYEludmFsaWQgQ0lEUiBibG9jayBmb3JtYXQgZm9yIHN1Ym5ldCAke3N1Ym5ldC5uYW1lfTogJHtzdWJuZXQuY2lkckJsb2NrfWBcbiAgICAgICAgICApO1xuICAgICAgICB9XG4gICAgICB9KTtcbiAgICB9XG4gIH1cblxuICAvKipcbiAgICogQ3JlYXRlcyB0aGUgcHJvdmlkZXItc3BlY2lmaWMgVlBDXG4gICAqL1xuICBwcm90ZWN0ZWQgY3JlYXRlUmVzb3VyY2UoKTogdm9pZCB7XG4gICAgLy8gR2V0IHRoZSBjb25maWcgZnJvbSB0aGUgYmFzZSBjbGFzc1xuICAgIGNvbnN0IGNvbmZpZyA9IHRoaXMuY29uZmlnIGFzIFZwY0NvbmZpZztcblxuICAgIC8vIENyZWF0ZSBwcm92aWRlci1zcGVjaWZpYyBWUENcbiAgICBzd2l0Y2ggKHRoaXMucHJvdmlkZXIpIHtcbiAgICAgIGNhc2UgQ2xvdWRQcm92aWRlci5BV1M6XG4gICAgICAgIHRoaXMucHJvdmlkZXJWcGMgPSBuZXcgQXdzVnBjKHRoaXMsICdhd3MtdnBjJywgY29uZmlnKTtcbiAgICAgICAgYnJlYWs7XG5cbiAgICAgIGNhc2UgQ2xvdWRQcm92aWRlci5BWlVSRTpcbiAgICAgICAgdGhpcy5wcm92aWRlclZwYyA9IG5ldyBBenVyZVZwYyh0aGlzLCAnYXp1cmUtdm5ldCcsIGNvbmZpZyk7XG4gICAgICAgIGJyZWFrO1xuXG4gICAgICBjYXNlIENsb3VkUHJvdmlkZXIuR0NQOlxuICAgICAgICB0aGlzLnByb3ZpZGVyVnBjID0gbmV3IEdjcFZwYyh0aGlzLCAnZ2NwLXZwYycsIGNvbmZpZyk7XG4gICAgICAgIGJyZWFrO1xuXG4gICAgICBkZWZhdWx0OlxuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYFVuc3VwcG9ydGVkIHByb3ZpZGVyOiAke3RoaXMucHJvdmlkZXJ9YCk7XG4gICAgfVxuICB9XG5cbiAgLyoqXG4gICAqIEdldCB0aGUgcHJvdmlkZXItc3BlY2lmaWMgcmVzb3VyY2UgSURcbiAgICovXG4gIHB1YmxpYyBnZXRSZXNvdXJjZUlkKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMucHJvdmlkZXJWcGMuZ2V0UmVzb3VyY2VJZCgpO1xuICB9XG5cbiAgLyoqXG4gICAqIEdldCB0aGUgcHJvdmlkZXItc3BlY2lmaWMgcmVzb3VyY2UgQVJOL1VSSVxuICAgKi9cbiAgcHVibGljIGdldFJlc291cmNlQXJuKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMucHJvdmlkZXJWcGMuZ2V0UmVzb3VyY2VBcm4oKTtcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgVlBDIG91dHB1dCBpbmZvcm1hdGlvblxuICAgKi9cbiAgcHVibGljIGdldFZwY091dHB1dCgpOiBWcGNPdXRwdXQge1xuICAgIGlmICghdGhpcy52cGNPdXRwdXQpIHtcbiAgICAgIHRoaXMudnBjT3V0cHV0ID0gdGhpcy5wcm92aWRlclZwYy5nZXRWcGNPdXRwdXQoKTtcbiAgICB9XG4gICAgcmV0dXJuIHRoaXMudnBjT3V0cHV0O1xuICB9XG5cbiAgLyoqXG4gICAqIEdldCB0aGUgVlBDIElEXG4gICAqL1xuICBwdWJsaWMgZ2V0VnBjSWQoKTogc3RyaW5nIHtcbiAgICByZXR1cm4gdGhpcy5nZXRWcGNPdXRwdXQoKS52cGNJZDtcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgc3VibmV0IElEc1xuICAgKi9cbiAgcHVibGljIGdldFN1Ym5ldElkcygpOiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+IHtcbiAgICByZXR1cm4gdGhpcy5nZXRWcGNPdXRwdXQoKS5zdWJuZXRJZHM7XG4gIH1cblxuICAvKipcbiAgICogR2V0IGEgc3BlY2lmaWMgc3VibmV0IElEIGJ5IG5hbWVcbiAgICovXG4gIHB1YmxpYyBnZXRTdWJuZXRJZChzdWJuZXROYW1lOiBzdHJpbmcpOiBzdHJpbmcge1xuICAgIGNvbnN0IHN1Ym5ldElkcyA9IHRoaXMuZ2V0U3VibmV0SWRzKCk7XG4gICAgY29uc3Qgc3VibmV0SWQgPSBzdWJuZXRJZHNbc3VibmV0TmFtZV07XG4gICAgaWYgKCFzdWJuZXRJZCkge1xuICAgICAgdGhyb3cgbmV3IEVycm9yKGBTdWJuZXQgJyR7c3VibmV0TmFtZX0nIG5vdCBmb3VuZGApO1xuICAgIH1cbiAgICByZXR1cm4gc3VibmV0SWQ7XG4gIH1cblxuICAvKipcbiAgICogR2V0IHRoZSBpbnRlcm5ldCBnYXRld2F5IElEXG4gICAqL1xuICBwdWJsaWMgZ2V0SW50ZXJuZXRHYXRld2F5SWQoKTogc3RyaW5nIHwgdW5kZWZpbmVkIHtcbiAgICByZXR1cm4gdGhpcy5nZXRWcGNPdXRwdXQoKS5pbnRlcm5ldEdhdGV3YXlJZDtcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgTkFUIGdhdGV3YXkgSURzXG4gICAqL1xuICBwdWJsaWMgZ2V0TmF0R2F0ZXdheUlkcygpOiBzdHJpbmdbXSB7XG4gICAgcmV0dXJuIHRoaXMuZ2V0VnBjT3V0cHV0KCkubmF0R2F0ZXdheUlkcyB8fCBbXTtcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgdGhlIGRlZmF1bHQgc2VjdXJpdHkgZ3JvdXAgSURcbiAgICovXG4gIHB1YmxpYyBnZXREZWZhdWx0U2VjdXJpdHlHcm91cElkKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMuZ2V0VnBjT3V0cHV0KCkuZGVmYXVsdFNlY3VyaXR5R3JvdXBJZDtcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgcm91dGUgdGFibGUgSURzXG4gICAqL1xuICBwdWJsaWMgZ2V0Um91dGVUYWJsZUlkcygpOiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+IHtcbiAgICByZXR1cm4gdGhpcy5nZXRWcGNPdXRwdXQoKS5yb3V0ZVRhYmxlSWRzO1xuICB9XG5cbiAgLyoqXG4gICAqIEdldCBDSURSIGJsb2NrXG4gICAqL1xuICBwdWJsaWMgZ2V0Q2lkckJsb2NrKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMuZ2V0VnBjT3V0cHV0KCkuY2lkckJsb2NrO1xuICB9XG59XG5cbi8vIFJlLWV4cG9ydCB0eXBlcyBmb3IgY29udmVuaWVuY2VcbmV4cG9ydCB7IENsb3VkUHJvdmlkZXIgfSBmcm9tICcuLi9jb3JlL3R5cGVzJztcbmV4cG9ydCB7IFZwY0NvbmZpZywgVnBjT3V0cHV0LCBTZWN1cml0eUdyb3VwQ29uZmlnLCBTdWJuZXRDb25maWcgfSBmcm9tICcuL3ZwYy1jb25maWcnO1xuIl0sInZlcnNpb24iOjN9

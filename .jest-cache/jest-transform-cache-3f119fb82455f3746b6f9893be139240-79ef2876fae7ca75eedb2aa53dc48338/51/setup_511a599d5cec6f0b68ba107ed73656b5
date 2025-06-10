@@ -1,0 +1,3 @@
+1a05ebd7553d379e2df35064cd2641e1
+const cdktf = require("cdktf");
+cdktf.Testing.setupJest();

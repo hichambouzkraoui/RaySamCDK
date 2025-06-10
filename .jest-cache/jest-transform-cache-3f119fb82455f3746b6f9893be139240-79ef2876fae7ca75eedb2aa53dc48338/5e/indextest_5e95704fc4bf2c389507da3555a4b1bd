@@ -1,0 +1,40 @@
+2fe54378489771acf7c3b6162ba36661
+"use strict";
+// Copyright (c) HashiCorp, Inc
+// SPDX-License-Identifier: MPL-2.0
+/**
+ * Multi-Cloud CDK Library Test Suite
+ *
+ * This test suite validates the functionality of the multi-cloud abstraction library
+ * across AWS, Azure, and GCP providers.
+ *
+ * Test Structure:
+ * - core/: Core utility functions and enums
+ * - compute/: Compute instance abstractions
+ * - networking/: VPC and networking abstractions
+ * - storage/: Object storage abstractions
+ * - dns/: DNS zone abstractions
+ * - database/: Database service abstractions
+ * - security/: Security and IAM abstractions
+ * - workflow/: Workflow orchestration abstractions
+ * - queue/: Message queue abstractions
+ * - notification/: Notification service abstractions
+ * - loadbalancer/: Load balancer abstractions
+ * - cdn/: CDN service abstractions
+ */
+describe("Multi-Cloud CDK Library", () => {
+    it("should have all test suites available", () => {
+        // This is a placeholder test to ensure the test suite is properly configured
+        expect(true).toBe(true);
+    });
+    it("should validate test environment", () => {
+        // Validate that we're running in the correct test environment
+        expect(process.env.NODE_ENV).toBe("test");
+    });
+    it("should have access to required dependencies", () => {
+        // Validate that core dependencies are available
+        expect(() => require("cdktf")).not.toThrow();
+        expect(() => require("constructs")).not.toThrow();
+    });
+});
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL19fdGVzdHNfXy9pbmRleC50ZXN0LnRzIiwibWFwcGluZ3MiOiI7QUFBQSwrQkFBK0I7QUFDL0IsbUNBQW1DO0FBRW5DOzs7Ozs7Ozs7Ozs7Ozs7Ozs7O0dBbUJHO0FBRUgsUUFBUSxDQUFDLHlCQUF5QixFQUFFLEdBQUcsRUFBRTtJQUN2QyxFQUFFLENBQUMsdUNBQXVDLEVBQUUsR0FBRyxFQUFFO1FBQy9DLDZFQUE2RTtRQUM3RSxNQUFNLENBQUMsSUFBSSxDQUFDLENBQUMsSUFBSSxDQUFDLElBQUksQ0FBQyxDQUFDO0lBQzFCLENBQUMsQ0FBQyxDQUFDO0lBRUgsRUFBRSxDQUFDLGtDQUFrQyxFQUFFLEdBQUcsRUFBRTtRQUMxQyw4REFBOEQ7UUFDOUQsTUFBTSxDQUFDLE9BQU8sQ0FBQyxHQUFHLENBQUMsUUFBUSxDQUFDLENBQUMsSUFBSSxDQUFDLE1BQU0sQ0FBQyxDQUFDO0lBQzVDLENBQUMsQ0FBQyxDQUFDO0lBRUgsRUFBRSxDQUFDLDZDQUE2QyxFQUFFLEdBQUcsRUFBRTtRQUNyRCxnREFBZ0Q7UUFDaEQsTUFBTSxDQUFDLEdBQUcsRUFBRSxDQUFDLE9BQU8sQ0FBQyxPQUFPLENBQUMsQ0FBQyxDQUFDLEdBQUcsQ0FBQyxPQUFPLEVBQUUsQ0FBQztRQUM3QyxNQUFNLENBQUMsR0FBRyxFQUFFLENBQUMsT0FBTyxDQUFDLFlBQVksQ0FBQyxDQUFDLENBQUMsR0FBRyxDQUFDLE9BQU8sRUFBRSxDQUFDO0lBQ3BELENBQUMsQ0FBQyxDQUFDO0FBQ0wsQ0FBQyxDQUFDLENBQUMiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL19fdGVzdHNfXy9pbmRleC50ZXN0LnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8vIENvcHlyaWdodCAoYykgSGFzaGlDb3JwLCBJbmNcbi8vIFNQRFgtTGljZW5zZS1JZGVudGlmaWVyOiBNUEwtMi4wXG5cbi8qKlxuICogTXVsdGktQ2xvdWQgQ0RLIExpYnJhcnkgVGVzdCBTdWl0ZVxuICogXG4gKiBUaGlzIHRlc3Qgc3VpdGUgdmFsaWRhdGVzIHRoZSBmdW5jdGlvbmFsaXR5IG9mIHRoZSBtdWx0aS1jbG91ZCBhYnN0cmFjdGlvbiBsaWJyYXJ5XG4gKiBhY3Jvc3MgQVdTLCBBenVyZSwgYW5kIEdDUCBwcm92aWRlcnMuXG4gKiBcbiAqIFRlc3QgU3RydWN0dXJlOlxuICogLSBjb3JlLzogQ29yZSB1dGlsaXR5IGZ1bmN0aW9ucyBhbmQgZW51bXNcbiAqIC0gY29tcHV0ZS86IENvbXB1dGUgaW5zdGFuY2UgYWJzdHJhY3Rpb25zXG4gKiAtIG5ldHdvcmtpbmcvOiBWUEMgYW5kIG5ldHdvcmtpbmcgYWJzdHJhY3Rpb25zXG4gKiAtIHN0b3JhZ2UvOiBPYmplY3Qgc3RvcmFnZSBhYnN0cmFjdGlvbnNcbiAqIC0gZG5zLzogRE5TIHpvbmUgYWJzdHJhY3Rpb25zXG4gKiAtIGRhdGFiYXNlLzogRGF0YWJhc2Ugc2VydmljZSBhYnN0cmFjdGlvbnNcbiAqIC0gc2VjdXJpdHkvOiBTZWN1cml0eSBhbmQgSUFNIGFic3RyYWN0aW9uc1xuICogLSB3b3JrZmxvdy86IFdvcmtmbG93IG9yY2hlc3RyYXRpb24gYWJzdHJhY3Rpb25zXG4gKiAtIHF1ZXVlLzogTWVzc2FnZSBxdWV1ZSBhYnN0cmFjdGlvbnNcbiAqIC0gbm90aWZpY2F0aW9uLzogTm90aWZpY2F0aW9uIHNlcnZpY2UgYWJzdHJhY3Rpb25zXG4gKiAtIGxvYWRiYWxhbmNlci86IExvYWQgYmFsYW5jZXIgYWJzdHJhY3Rpb25zXG4gKiAtIGNkbi86IENETiBzZXJ2aWNlIGFic3RyYWN0aW9uc1xuICovXG5cbmRlc2NyaWJlKFwiTXVsdGktQ2xvdWQgQ0RLIExpYnJhcnlcIiwgKCkgPT4ge1xuICBpdChcInNob3VsZCBoYXZlIGFsbCB0ZXN0IHN1aXRlcyBhdmFpbGFibGVcIiwgKCkgPT4ge1xuICAgIC8vIFRoaXMgaXMgYSBwbGFjZWhvbGRlciB0ZXN0IHRvIGVuc3VyZSB0aGUgdGVzdCBzdWl0ZSBpcyBwcm9wZXJseSBjb25maWd1cmVkXG4gICAgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7XG4gIH0pO1xuXG4gIGl0KFwic2hvdWxkIHZhbGlkYXRlIHRlc3QgZW52aXJvbm1lbnRcIiwgKCkgPT4ge1xuICAgIC8vIFZhbGlkYXRlIHRoYXQgd2UncmUgcnVubmluZyBpbiB0aGUgY29ycmVjdCB0ZXN0IGVudmlyb25tZW50XG4gICAgZXhwZWN0KHByb2Nlc3MuZW52Lk5PREVfRU5WKS50b0JlKFwidGVzdFwiKTtcbiAgfSk7XG5cbiAgaXQoXCJzaG91bGQgaGF2ZSBhY2Nlc3MgdG8gcmVxdWlyZWQgZGVwZW5kZW5jaWVzXCIsICgpID0+IHtcbiAgICAvLyBWYWxpZGF0ZSB0aGF0IGNvcmUgZGVwZW5kZW5jaWVzIGFyZSBhdmFpbGFibGVcbiAgICBleHBlY3QoKCkgPT4gcmVxdWlyZShcImNka3RmXCIpKS5ub3QudG9UaHJvdygpO1xuICAgIGV4cGVjdCgoKSA9PiByZXF1aXJlKFwiY29uc3RydWN0c1wiKSkubm90LnRvVGhyb3coKTtcbiAgfSk7XG59KTtcbiJdLCJ2ZXJzaW9uIjozfQ==

@@ -1,0 +1,104 @@
+b67e98b9b976c3c4170ab3a7b704f20c
+"use strict";
+/**
+ * Multi-Cloud CDK Library - AWS Compute Implementation
+ *
+ * This file contains the AWS-specific implementation for compute instances
+ * using AWS EC2 through Terraform CDK.
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AwsComputeInstance = void 0;
+const base_resource_1 = require("../../core/base-resource");
+/**
+ * AWS EC2 compute instance implementation
+ *
+ * Note: This is a stub implementation. The actual implementation will be available
+ * after running 'cdktf get' to generate the AWS provider bindings.
+ */
+class AwsComputeInstance extends base_resource_1.BaseResource {
+    constructor(scope, id, config) {
+        super(scope, id, config);
+        this.config = config;
+        // Generate placeholder IDs for now
+        this.instanceId = `i-${Math.random().toString(36).substring(2, 11)}`;
+        this.resourceArn = `arn:aws:ec2:${this.region}:123456789012:instance/${this.instanceId}`;
+    }
+    /**
+     * Creates the AWS EC2 instance and related resources
+     *
+     * Note: This is a stub implementation. The actual AWS resources will be created
+     * when the AWS provider bindings are available.
+     */
+    createResource() {
+        console.log(`Creating AWS EC2 instance: ${this.resourceName} in region: ${this.region}`);
+        console.log(`Instance type: ${this.config.instanceType}`);
+        console.log(`Operating system: ${this.config.operatingSystem}`);
+        console.log(`Image ID: ${this.config.imageId}`);
+        // In a real implementation, this would create:
+        // - AWS Provider configuration
+        // - VPC and Subnet (if not provided)
+        // - Security Group with appropriate rules
+        // - Key Pair (if SSH public key provided)
+        // - EC2 Instance
+        // - EBS Volumes (if specified)
+    }
+    /**
+     * Get the EC2 instance ID
+     */
+    getResourceId() {
+        return this.instanceId;
+    }
+    /**
+     * Get the EC2 instance ARN
+     */
+    getResourceArn() {
+        return this.resourceArn;
+    }
+    /**
+     * Get instance output information
+     */
+    getInstanceOutput() {
+        var _a, _b, _c, _d, _e;
+        return {
+            instanceId: this.instanceId,
+            publicIp: ((_a = this.config.network) === null || _a === void 0 ? void 0 : _a.assignPublicIp) ? "54.1.2.3" : undefined,
+            privateIp: "10.0.1.4",
+            publicDnsName: ((_b = this.config.network) === null || _b === void 0 ? void 0 : _b.assignPublicIp) ? `ec2-54-1-2-3.compute-1.amazonaws.com` : undefined,
+            privateDnsName: `ip-10-0-1-4.ec2.internal`,
+            state: "running",
+            availabilityZone: `${this.region}a`,
+            instanceType: this.config.instanceType,
+            imageId: this.config.imageId,
+            keyName: (_c = this.config.auth) === null || _c === void 0 ? void 0 : _c.sshKeyName,
+            securityGroups: ["sg-123456789"],
+            subnetId: (_d = this.config.network) === null || _d === void 0 ? void 0 : _d.subnetId,
+            vpcId: (_e = this.config.network) === null || _e === void 0 ? void 0 : _e.vpcId,
+            launchTime: new Date().toISOString(),
+            arn: this.resourceArn
+        };
+    }
+    /**
+     * Start the EC2 instance
+     */
+    start() {
+        // Note: This would require additional Terraform resources or AWS CLI calls
+        // For now, we'll throw an error indicating this needs to be implemented
+        throw new Error("Instance start/stop operations require additional implementation");
+    }
+    /**
+     * Stop the EC2 instance
+     */
+    stop() {
+        // Note: This would require additional Terraform resources or AWS CLI calls
+        throw new Error("Instance start/stop operations require additional implementation");
+    }
+    /**
+     * Restart the EC2 instance
+     */
+    restart() {
+        // Note: This would require additional Terraform resources or AWS CLI calls
+        throw new Error("Instance start/stop operations require additional implementation");
+    }
+}
+exports.AwsComputeInstance = AwsComputeInstance;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJmaWxlIjoiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9jb21wdXRlL3Byb3ZpZGVycy9hd3MtY29tcHV0ZS50cyIsIm1hcHBpbmdzIjoiO0FBQUE7Ozs7O0dBS0c7OztBQU9ILDREQUF3RDtBQUV4RDs7Ozs7R0FLRztBQUNILE1BQWEsa0JBQW1CLFNBQVEsNEJBQVk7SUFLbEQsWUFBWSxLQUFnQixFQUFFLEVBQVUsRUFBRSxNQUE2QjtRQUNyRSxLQUFLLENBQUMsS0FBSyxFQUFFLEVBQUUsRUFBRSxNQUFNLENBQUMsQ0FBQztRQUN6QixJQUFJLENBQUMsTUFBTSxHQUFHLE1BQU0sQ0FBQztRQUVyQixtQ0FBbUM7UUFDbkMsSUFBSSxDQUFDLFVBQVUsR0FBRyxLQUFLLElBQUksQ0FBQyxNQUFNLEVBQUUsQ0FBQyxRQUFRLENBQUMsRUFBRSxDQUFDLENBQUMsU0FBUyxDQUFDLENBQUMsRUFBRSxFQUFFLENBQUMsRUFBRSxDQUFDO1FBQ3JFLElBQUksQ0FBQyxXQUFXLEdBQUcsZUFBZSxJQUFJLENBQUMsTUFBTSwwQkFBMEIsSUFBSSxDQUFDLFVBQVUsRUFBRSxDQUFDO0lBQzNGLENBQUM7SUFFRDs7Ozs7T0FLRztJQUNPLGNBQWM7UUFDdEIsT0FBTyxDQUFDLEdBQUcsQ0FBQyw4QkFBOEIsSUFBSSxDQUFDLFlBQVksZUFBZSxJQUFJLENBQUMsTUFBTSxFQUFFLENBQUMsQ0FBQztRQUN6RixPQUFPLENBQUMsR0FBRyxDQUFDLGtCQUFrQixJQUFJLENBQUMsTUFBTSxDQUFDLFlBQVksRUFBRSxDQUFDLENBQUM7UUFDMUQsT0FBTyxDQUFDLEdBQUcsQ0FBQyxxQkFBcUIsSUFBSSxDQUFDLE1BQU0sQ0FBQyxlQUFlLEVBQUUsQ0FBQyxDQUFDO1FBQ2hFLE9BQU8sQ0FBQyxHQUFHLENBQUMsYUFBYSxJQUFJLENBQUMsTUFBTSxDQUFDLE9BQU8sRUFBRSxDQUFDLENBQUM7UUFFaEQsK0NBQStDO1FBQy9DLCtCQUErQjtRQUMvQixxQ0FBcUM7UUFDckMsMENBQTBDO1FBQzFDLDBDQUEwQztRQUMxQyxpQkFBaUI7UUFDakIsK0JBQStCO0lBQ2pDLENBQUM7SUFFRDs7T0FFRztJQUNJLGFBQWE7UUFDbEIsT0FBTyxJQUFJLENBQUMsVUFBVSxDQUFDO0lBQ3pCLENBQUM7SUFFRDs7T0FFRztJQUNJLGNBQWM7UUFDbkIsT0FBTyxJQUFJLENBQUMsV0FBVyxDQUFDO0lBQzFCLENBQUM7SUFFRDs7T0FFRztJQUNJLGlCQUFpQjs7UUFDdEIsT0FBTztZQUNMLFVBQVUsRUFBRSxJQUFJLENBQUMsVUFBVTtZQUMzQixRQUFRLEVBQUUsQ0FBQSxNQUFBLElBQUksQ0FBQyxNQUFNLENBQUMsT0FBTywwQ0FBRSxjQUFjLEVBQUMsQ0FBQyxDQUFDLFVBQVUsQ0FBQyxDQUFDLENBQUMsU0FBUztZQUN0RSxTQUFTLEVBQUUsVUFBVTtZQUNyQixhQUFhLEVBQUUsQ0FBQSxNQUFBLElBQUksQ0FBQyxNQUFNLENBQUMsT0FBTywwQ0FBRSxjQUFjLEVBQUMsQ0FBQyxDQUFDLHNDQUFzQyxDQUFDLENBQUMsQ0FBQyxTQUFTO1lBQ3ZHLGNBQWMsRUFBRSwwQkFBMEI7WUFDMUMsS0FBSyxFQUFFLFNBQVM7WUFDaEIsZ0JBQWdCLEVBQUUsR0FBRyxJQUFJLENBQUMsTUFBTSxHQUFHO1lBQ25DLFlBQVksRUFBRSxJQUFJLENBQUMsTUFBTSxDQUFDLFlBQVk7WUFDdEMsT0FBTyxFQUFFLElBQUksQ0FBQyxNQUFNLENBQUMsT0FBUTtZQUM3QixPQUFPLEVBQUUsTUFBQSxJQUFJLENBQUMsTUFBTSxDQUFDLElBQUksMENBQUUsVUFBVTtZQUNyQyxjQUFjLEVBQUUsQ0FBQyxjQUFjLENBQUM7WUFDaEMsUUFBUSxFQUFFLE1BQUEsSUFBSSxDQUFDLE1BQU0sQ0FBQyxPQUFPLDBDQUFFLFFBQVE7WUFDdkMsS0FBSyxFQUFFLE1BQUEsSUFBSSxDQUFDLE1BQU0sQ0FBQyxPQUFPLDBDQUFFLEtBQUs7WUFDakMsVUFBVSxFQUFFLElBQUksSUFBSSxFQUFFLENBQUMsV0FBVyxFQUFFO1lBQ3BDLEdBQUcsRUFBRSxJQUFJLENBQUMsV0FBVztTQUN0QixDQUFDO0lBQ0osQ0FBQztJQUVEOztPQUVHO0lBQ0ksS0FBSztRQUNWLDJFQUEyRTtRQUMzRSx3RUFBd0U7UUFDeEUsTUFBTSxJQUFJLEtBQUssQ0FBQyxrRUFBa0UsQ0FBQyxDQUFDO0lBQ3RGLENBQUM7SUFFRDs7T0FFRztJQUNJLElBQUk7UUFDVCwyRUFBMkU7UUFDM0UsTUFBTSxJQUFJLEtBQUssQ0FBQyxrRUFBa0UsQ0FBQyxDQUFDO0lBQ3RGLENBQUM7SUFFRDs7T0FFRztJQUNJLE9BQU87UUFDWiwyRUFBMkU7UUFDM0UsTUFBTSxJQUFJLEtBQUssQ0FBQyxrRUFBa0UsQ0FBQyxDQUFDO0lBQ3RGLENBQUM7Q0FDRjtBQWhHRCxnREFnR0MiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiL1VzZXJzL2hpY2hhbWJvdXprcmFvdWkvRG9jdW1lbnRzL2F1Z21lbnQtcHJvamVjdHMvUmF5U2FtQ0RLL3NyYy9jb21wdXRlL3Byb3ZpZGVycy9hd3MtY29tcHV0ZS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIE11bHRpLUNsb3VkIENESyBMaWJyYXJ5IC0gQVdTIENvbXB1dGUgSW1wbGVtZW50YXRpb25cbiAqIFxuICogVGhpcyBmaWxlIGNvbnRhaW5zIHRoZSBBV1Mtc3BlY2lmaWMgaW1wbGVtZW50YXRpb24gZm9yIGNvbXB1dGUgaW5zdGFuY2VzXG4gKiB1c2luZyBBV1MgRUMyIHRocm91Z2ggVGVycmFmb3JtIENESy5cbiAqL1xuXG5pbXBvcnQgeyBDb25zdHJ1Y3QgfSBmcm9tIFwiY29uc3RydWN0c1wiO1xuLy8gTm90ZTogVGhlc2UgaW1wb3J0cyB3aWxsIGJlIGF2YWlsYWJsZSBhZnRlciBydW5uaW5nICdjZGt0ZiBnZXQnXG4vLyBGb3Igbm93LCB3ZSdsbCBjcmVhdGUgc3R1YiBpbXBsZW1lbnRhdGlvbnNcblxuaW1wb3J0IHsgQ29tcHV0ZUluc3RhbmNlQ29uZmlnLCBDb21wdXRlSW5zdGFuY2VPdXRwdXQgfSBmcm9tIFwiLi4vY29tcHV0ZS1jb25maWdcIjtcbmltcG9ydCB7IEJhc2VSZXNvdXJjZSB9IGZyb20gXCIuLi8uLi9jb3JlL2Jhc2UtcmVzb3VyY2VcIjtcblxuLyoqXG4gKiBBV1MgRUMyIGNvbXB1dGUgaW5zdGFuY2UgaW1wbGVtZW50YXRpb25cbiAqXG4gKiBOb3RlOiBUaGlzIGlzIGEgc3R1YiBpbXBsZW1lbnRhdGlvbi4gVGhlIGFjdHVhbCBpbXBsZW1lbnRhdGlvbiB3aWxsIGJlIGF2YWlsYWJsZVxuICogYWZ0ZXIgcnVubmluZyAnY2RrdGYgZ2V0JyB0byBnZW5lcmF0ZSB0aGUgQVdTIHByb3ZpZGVyIGJpbmRpbmdzLlxuICovXG5leHBvcnQgY2xhc3MgQXdzQ29tcHV0ZUluc3RhbmNlIGV4dGVuZHMgQmFzZVJlc291cmNlIHtcbiAgcHJvdGVjdGVkIHJlYWRvbmx5IGNvbmZpZzogQ29tcHV0ZUluc3RhbmNlQ29uZmlnO1xuICBwcml2YXRlIHJlYWRvbmx5IGluc3RhbmNlSWQ6IHN0cmluZztcbiAgcHJpdmF0ZSByZWFkb25seSByZXNvdXJjZUFybjogc3RyaW5nO1xuXG4gIGNvbnN0cnVjdG9yKHNjb3BlOiBDb25zdHJ1Y3QsIGlkOiBzdHJpbmcsIGNvbmZpZzogQ29tcHV0ZUluc3RhbmNlQ29uZmlnKSB7XG4gICAgc3VwZXIoc2NvcGUsIGlkLCBjb25maWcpO1xuICAgIHRoaXMuY29uZmlnID0gY29uZmlnO1xuXG4gICAgLy8gR2VuZXJhdGUgcGxhY2Vob2xkZXIgSURzIGZvciBub3dcbiAgICB0aGlzLmluc3RhbmNlSWQgPSBgaS0ke01hdGgucmFuZG9tKCkudG9TdHJpbmcoMzYpLnN1YnN0cmluZygyLCAxMSl9YDtcbiAgICB0aGlzLnJlc291cmNlQXJuID0gYGFybjphd3M6ZWMyOiR7dGhpcy5yZWdpb259OjEyMzQ1Njc4OTAxMjppbnN0YW5jZS8ke3RoaXMuaW5zdGFuY2VJZH1gO1xuICB9XG5cbiAgLyoqXG4gICAqIENyZWF0ZXMgdGhlIEFXUyBFQzIgaW5zdGFuY2UgYW5kIHJlbGF0ZWQgcmVzb3VyY2VzXG4gICAqXG4gICAqIE5vdGU6IFRoaXMgaXMgYSBzdHViIGltcGxlbWVudGF0aW9uLiBUaGUgYWN0dWFsIEFXUyByZXNvdXJjZXMgd2lsbCBiZSBjcmVhdGVkXG4gICAqIHdoZW4gdGhlIEFXUyBwcm92aWRlciBiaW5kaW5ncyBhcmUgYXZhaWxhYmxlLlxuICAgKi9cbiAgcHJvdGVjdGVkIGNyZWF0ZVJlc291cmNlKCk6IHZvaWQge1xuICAgIGNvbnNvbGUubG9nKGBDcmVhdGluZyBBV1MgRUMyIGluc3RhbmNlOiAke3RoaXMucmVzb3VyY2VOYW1lfSBpbiByZWdpb246ICR7dGhpcy5yZWdpb259YCk7XG4gICAgY29uc29sZS5sb2coYEluc3RhbmNlIHR5cGU6ICR7dGhpcy5jb25maWcuaW5zdGFuY2VUeXBlfWApO1xuICAgIGNvbnNvbGUubG9nKGBPcGVyYXRpbmcgc3lzdGVtOiAke3RoaXMuY29uZmlnLm9wZXJhdGluZ1N5c3RlbX1gKTtcbiAgICBjb25zb2xlLmxvZyhgSW1hZ2UgSUQ6ICR7dGhpcy5jb25maWcuaW1hZ2VJZH1gKTtcblxuICAgIC8vIEluIGEgcmVhbCBpbXBsZW1lbnRhdGlvbiwgdGhpcyB3b3VsZCBjcmVhdGU6XG4gICAgLy8gLSBBV1MgUHJvdmlkZXIgY29uZmlndXJhdGlvblxuICAgIC8vIC0gVlBDIGFuZCBTdWJuZXQgKGlmIG5vdCBwcm92aWRlZClcbiAgICAvLyAtIFNlY3VyaXR5IEdyb3VwIHdpdGggYXBwcm9wcmlhdGUgcnVsZXNcbiAgICAvLyAtIEtleSBQYWlyIChpZiBTU0ggcHVibGljIGtleSBwcm92aWRlZClcbiAgICAvLyAtIEVDMiBJbnN0YW5jZVxuICAgIC8vIC0gRUJTIFZvbHVtZXMgKGlmIHNwZWNpZmllZClcbiAgfVxuXG4gIC8qKlxuICAgKiBHZXQgdGhlIEVDMiBpbnN0YW5jZSBJRFxuICAgKi9cbiAgcHVibGljIGdldFJlc291cmNlSWQoKTogc3RyaW5nIHtcbiAgICByZXR1cm4gdGhpcy5pbnN0YW5jZUlkO1xuICB9XG5cbiAgLyoqXG4gICAqIEdldCB0aGUgRUMyIGluc3RhbmNlIEFSTlxuICAgKi9cbiAgcHVibGljIGdldFJlc291cmNlQXJuKCk6IHN0cmluZyB7XG4gICAgcmV0dXJuIHRoaXMucmVzb3VyY2VBcm47XG4gIH1cblxuICAvKipcbiAgICogR2V0IGluc3RhbmNlIG91dHB1dCBpbmZvcm1hdGlvblxuICAgKi9cbiAgcHVibGljIGdldEluc3RhbmNlT3V0cHV0KCk6IENvbXB1dGVJbnN0YW5jZU91dHB1dCB7XG4gICAgcmV0dXJuIHtcbiAgICAgIGluc3RhbmNlSWQ6IHRoaXMuaW5zdGFuY2VJZCxcbiAgICAgIHB1YmxpY0lwOiB0aGlzLmNvbmZpZy5uZXR3b3JrPy5hc3NpZ25QdWJsaWNJcCA/IFwiNTQuMS4yLjNcIiA6IHVuZGVmaW5lZCxcbiAgICAgIHByaXZhdGVJcDogXCIxMC4wLjEuNFwiLFxuICAgICAgcHVibGljRG5zTmFtZTogdGhpcy5jb25maWcubmV0d29yaz8uYXNzaWduUHVibGljSXAgPyBgZWMyLTU0LTEtMi0zLmNvbXB1dGUtMS5hbWF6b25hd3MuY29tYCA6IHVuZGVmaW5lZCxcbiAgICAgIHByaXZhdGVEbnNOYW1lOiBgaXAtMTAtMC0xLTQuZWMyLmludGVybmFsYCxcbiAgICAgIHN0YXRlOiBcInJ1bm5pbmdcIixcbiAgICAgIGF2YWlsYWJpbGl0eVpvbmU6IGAke3RoaXMucmVnaW9ufWFgLFxuICAgICAgaW5zdGFuY2VUeXBlOiB0aGlzLmNvbmZpZy5pbnN0YW5jZVR5cGUsXG4gICAgICBpbWFnZUlkOiB0aGlzLmNvbmZpZy5pbWFnZUlkISxcbiAgICAgIGtleU5hbWU6IHRoaXMuY29uZmlnLmF1dGg/LnNzaEtleU5hbWUsXG4gICAgICBzZWN1cml0eUdyb3VwczogW1wic2ctMTIzNDU2Nzg5XCJdLFxuICAgICAgc3VibmV0SWQ6IHRoaXMuY29uZmlnLm5ldHdvcms/LnN1Ym5ldElkLFxuICAgICAgdnBjSWQ6IHRoaXMuY29uZmlnLm5ldHdvcms/LnZwY0lkLFxuICAgICAgbGF1bmNoVGltZTogbmV3IERhdGUoKS50b0lTT1N0cmluZygpLFxuICAgICAgYXJuOiB0aGlzLnJlc291cmNlQXJuXG4gICAgfTtcbiAgfVxuXG4gIC8qKlxuICAgKiBTdGFydCB0aGUgRUMyIGluc3RhbmNlXG4gICAqL1xuICBwdWJsaWMgc3RhcnQoKTogdm9pZCB7XG4gICAgLy8gTm90ZTogVGhpcyB3b3VsZCByZXF1aXJlIGFkZGl0aW9uYWwgVGVycmFmb3JtIHJlc291cmNlcyBvciBBV1MgQ0xJIGNhbGxzXG4gICAgLy8gRm9yIG5vdywgd2UnbGwgdGhyb3cgYW4gZXJyb3IgaW5kaWNhdGluZyB0aGlzIG5lZWRzIHRvIGJlIGltcGxlbWVudGVkXG4gICAgdGhyb3cgbmV3IEVycm9yKFwiSW5zdGFuY2Ugc3RhcnQvc3RvcCBvcGVyYXRpb25zIHJlcXVpcmUgYWRkaXRpb25hbCBpbXBsZW1lbnRhdGlvblwiKTtcbiAgfVxuXG4gIC8qKlxuICAgKiBTdG9wIHRoZSBFQzIgaW5zdGFuY2VcbiAgICovXG4gIHB1YmxpYyBzdG9wKCk6IHZvaWQge1xuICAgIC8vIE5vdGU6IFRoaXMgd291bGQgcmVxdWlyZSBhZGRpdGlvbmFsIFRlcnJhZm9ybSByZXNvdXJjZXMgb3IgQVdTIENMSSBjYWxsc1xuICAgIHRocm93IG5ldyBFcnJvcihcIkluc3RhbmNlIHN0YXJ0L3N0b3Agb3BlcmF0aW9ucyByZXF1aXJlIGFkZGl0aW9uYWwgaW1wbGVtZW50YXRpb25cIik7XG4gIH1cblxuICAvKipcbiAgICogUmVzdGFydCB0aGUgRUMyIGluc3RhbmNlXG4gICAqL1xuICBwdWJsaWMgcmVzdGFydCgpOiB2b2lkIHtcbiAgICAvLyBOb3RlOiBUaGlzIHdvdWxkIHJlcXVpcmUgYWRkaXRpb25hbCBUZXJyYWZvcm0gcmVzb3VyY2VzIG9yIEFXUyBDTEkgY2FsbHNcbiAgICB0aHJvdyBuZXcgRXJyb3IoXCJJbnN0YW5jZSBzdGFydC9zdG9wIG9wZXJhdGlvbnMgcmVxdWlyZSBhZGRpdGlvbmFsIGltcGxlbWVudGF0aW9uXCIpO1xuICB9XG59XG4iXSwidmVyc2lvbiI6M30=
