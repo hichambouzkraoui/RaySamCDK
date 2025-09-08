@@ -91,7 +91,7 @@
     "ts-jest": "^29.3.4",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5",
-    "typedoc": "^0.26.0",
+    "typedoc": "^0.28.12",
     "@microsoft/api-extractor": "^7.43.0",
     "semantic-release": "^23.0.8",
     "@semantic-release/changelog": "^6.0.3",
