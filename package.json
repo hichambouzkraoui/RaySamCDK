@@ -92,7 +92,7 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5",
     "typedoc": "^0.26.0",
-    "@microsoft/api-extractor": "^7.43.0",
+    "@microsoft/api-extractor": "^7.56.0",
     "semantic-release": "^23.0.8",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
